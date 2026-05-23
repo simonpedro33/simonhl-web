@@ -4,22 +4,48 @@ import Search from "./Search.astro";
 import Logo from "./Logo.astro";
 ---
 
-<header class="sticky top-0 z-50 w-full bg-blueprint-blue/90 backdrop-blur-md border-b border-white/10 shadow-lg">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8">
+<header
+  class="sticky top-0 z-50 w-full bg-blueprint-blue/90 backdrop-blur-md border-b border-white/10 shadow-lg"
+>
+  <nav
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8"
+  >
     <!-- 1. IDENTIDAD (Izquierda) -->
-    <div class="flex-shrink-0">
+    <div class="shrink-0">
       <Logo />
     </div>
 
     <!-- 2. NAVEGACIÓN (Centro) -->
     <div class="hidden md:flex items-center justify-center space-x-2 font-mono">
-      <HeaderLink href="/" class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all">Home</HeaderLink>
-      <HeaderLink href="/blog" class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all">Blog</HeaderLink>
-      <HeaderLink href="/about" class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all">About</HeaderLink>
+      <HeaderLink
+        href="/"
+        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
+        >Inicio</HeaderLink
+      >
+      <HeaderLink
+        href="/blog"
+        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
+        >Blog</HeaderLink
+      >
+      <HeaderLink
+        href="/about"
+        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
+        >Archivum Vitae</HeaderLink
+      >
+      <HeaderLink
+        href="/laboratorium"
+        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
+        >laboratorium</HeaderLink
+      >
+      <HeaderLink
+        href="/stack"
+        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
+        >stack</HeaderLink
+      >
     </div>
 
     <!-- 3. HERRAMIENTAS (Derecha) -->
-    <div class="flex-shrink-0 min-w-[200px] md:min-w-[250px]">
+    <div class="shrink-0 min-w-50 md:min-w-62.5">
       <Search />
     </div>
   </nav>

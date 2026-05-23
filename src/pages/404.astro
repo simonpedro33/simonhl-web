@@ -1,0 +1,89 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_TITLE } from "../consts";
+import "../styles/global.css";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <BaseHead title={`404: Nodo No Encontrado // ${SITE_TITLE}`} description="Error 404: El recurso solicitado no existe en la arquitectura del sistema." />
+  </head>
+  <body
+    class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue flex flex-col min-h-screen"
+  >
+    <Header />
+    
+    <main class="relative flex-1 overflow-hidden pt-20 pb-32 px-6 flex items-center justify-center z-10">
+      <!-- Background Blueprint Grid -->
+      <div
+        class="absolute inset-0 z-0 opacity-10 pointer-events-none"
+        style="background-image: radial-gradient(circle, #F5F5F0 1px, transparent 1px); background-size: 40px 40px;"
+      >
+      </div>
+
+      <div class="relative z-10 max-w-2xl w-full mx-auto flex flex-col items-center text-center">
+        <!-- ASCII Terminal Block -->
+        <div class="w-full bg-blueprint-blue-deep border border-white/10 p-6 md:p-8 rounded-sm relative group mb-8 shadow-2xl">
+          <div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blueprint-gold/30 group-hover:border-blueprint-gold transition-colors duration-500"></div>
+          
+          <div class="flex items-center gap-2 mb-6 border-b border-white/10 pb-3 font-mono text-xs text-blueprint-gray/60 uppercase">
+            <span class="w-2.5 h-2.5 rounded-full bg-blueprint-red animate-pulse"></span>
+            <span>SYSTEM_ALERT // RESOURCE_NOT_FOUND</span>
+          </div>
+
+          <pre class="font-mono text-blueprint-gold text-[10px] md:text-sm leading-tight overflow-x-auto text-left md:text-center block select-none">
+ ██╗  ██╗  ██████╗  ██╗  ██╗
+ ██║  ██║ ██╔═══██╗ ██║  ██║
+ ███████║ ██║   ██║ ███████║
+ ╚════██║ ██║   ██║ ╚════██║
+      ██║ ╚██████╔╝      ██║
+      ╚═╝  ╚═════╝       ╚═╝</pre>
+          
+          <div class="mt-6 pt-4 border-t border-white/10 font-mono text-sm text-blueprint-gray">
+            [ ERROR 404: EXCEPCIÓN_DE_DIRECCIONAMIENTO ]
+          </div>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-black text-blueprint-white mb-6 uppercase tracking-tight">
+          Nodo de destino <span class="text-blueprint-gold">fuera de línea</span>
+        </h1>
+
+        <p class="text-blueprint-gray font-sans mb-12 max-w-lg leading-relaxed">
+          El protocolo de enrutamiento ha fallado. La dirección solicitada no existe, ha sido descompilada o forma parte de un segmento encriptado fuera del índice público.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 w-full">
+          <a
+            href="/"
+            class="bg-blueprint-gold text-blueprint-blue px-6 py-3.5 rounded-sm font-bold uppercase tracking-widest text-xs hover:scale-105 transition-all inline-block text-center shadow-[4px_4px_0px_0px_rgba(245,245,240,0.1)] active:translate-y-1 active:shadow-none decoration-none"
+          >
+            Volver al Inicio
+          </a>
+          <a
+            href="/blog"
+            class="border border-white/20 text-blueprint-white px-6 py-3.5 rounded-sm font-bold uppercase tracking-widest text-xs hover:bg-white/5 transition-all inline-block text-center decoration-none"
+          >
+            Explorar Codex
+          </a>
+          <a
+            href="/laboratorium"
+            class="border border-white/20 text-blueprint-white px-6 py-3.5 rounded-sm font-bold uppercase tracking-widest text-xs hover:bg-white/5 transition-all inline-block text-center decoration-none"
+          >
+            Laboratorium
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .decoration-none {
+    text-decoration: none;
+  }
+</style>

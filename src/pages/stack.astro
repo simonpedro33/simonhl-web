@@ -1,0 +1,249 @@
+---
+import AboutHeroImage from "../assets/blog-placeholder-about.jpg";
+import Layout from "../layouts/BlogPost.astro";
+---
+
+<Layout
+  title="Stack"
+  description="La arquitectura técnica e infraestructura detrás de SimonHL. Herramientas ligeras, seguras y soberanas."
+  pubDate={new Date("May 2026")}
+  heroImage={AboutHeroImage}
+>
+  <div
+    class="font-mono text-blueprint-gold uppercase tracking-widest text-sm mb-4"
+  >
+    / STACK // INFRAESTRUCTURA_Y_TECNOLOGIAS
+  </div>
+
+  <h2 class="text-3xl font-black text-blueprint-white mb-6">
+    Sistemas ligeros para un <span class="text-blueprint-gold"
+      >control inalterable</span
+    >.
+  </h2>
+
+  <p>
+    La arquitectura técnica de este espacio web refleja mi filosofía general de
+    soberanía: eliminar la dependencia de servidores dinámicos propensos a
+    fallos, reducir el rastreo de terceros y optimizar el rendimiento al máximo
+    usando arquitecturas estáticas.
+  </p>
+
+  <div
+    class="bg-blueprint-blue-deep border border-white/10 p-6 my-8 rounded-sm relative group text-left"
+  >
+    <div
+      class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/20 group-hover:border-blueprint-gold transition-colors duration-300"
+    >
+    </div>
+    <h3
+      class="font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-2"
+    >
+      / NOTA_DE_DESARROLLO
+    </h3>
+    <p class="text-sm font-sans text-blueprint-gray mb-0">
+      Este módulo se encuentra actualmente en fase de <strong
+        >documentación y ampliación</strong
+      >. Aunque la infraestructura está 100% operativa, estoy integrando
+      diagramas de flujo de datos y telemetría en tiempo real de mis servidores
+      locales.
+    </p>
+  </div>
+
+  <h3
+    class="font-mono text-blueprint-white uppercase mt-12 mb-6 border-b border-white/10 pb-2"
+  >
+    / La Pila de Tecnología (The Stack)
+  </h3>
+
+  <div class="space-y-8">
+    <div class="border-l-2 border-blueprint-gold/30 pl-4 py-1">
+      <h4
+        class="text-lg font-bold text-blueprint-white font-mono uppercase tracking-tight"
+      >
+        1. Astro (v6.x) — Núcleo Generador
+      </h4>
+      <p class="text-sm text-blueprint-gray mt-1">
+        El sitio se compila por completo a HTML estático. Cero base de datos en
+        producción y cero código de servidor vulnerable. Las fuentes
+        tipográficas (como <em>Atkinson Hyperlegible</em>) se sirven de forma
+        local utilizando el subsistema de fuentes nativas de Astro para evitar
+        peticiones externas a Google Fonts.
+      </p>
+    </div>
+
+    <div class="border-l-2 border-blueprint-gold/30 pl-4 py-1">
+      <h4
+        class="text-lg font-bold text-blueprint-white font-mono uppercase tracking-tight"
+      >
+        2. Tailwind CSS (v4.0) — Sistema de Estilo
+      </h4>
+      <p class="text-sm text-blueprint-gray mt-1">
+        Estilizado mediante la versión v4 de Tailwind CSS con el nuevo
+        compilador nativo integrado a través de <code>@tailwindcss/vite</code>.
+        Todos los colores, tipografías y reglas de espaciado se estructuran
+        directamente en variables CSS dentro de <code>global.css</code>,
+        optimizando el tamaño final del bundle.
+      </p>
+    </div>
+
+    <div class="border-l-2 border-blueprint-gold/30 pl-4 py-1">
+      <h4
+        class="text-lg font-bold text-blueprint-white font-mono uppercase tracking-tight"
+      >
+        3. Pagefind — Búsqueda en el Cliente
+      </h4>
+      <p class="text-sm text-blueprint-gray mt-1">
+        En lugar de usar un servicio SaaS de búsqueda externo (que rastrea
+        consultas y añade latencia), utilizamos <strong>Pagefind</strong>. Es
+        una herramienta escrita en Rust que indexa el contenido estático
+        generado tras compilar el sitio y descarga un índice ultraligero al
+        cliente, permitiendo búsquedas instantáneas locales.
+      </p>
+    </div>
+
+    <div class="border-l-2 border-blueprint-gold/30 pl-4 py-1">
+      <h4
+        class="text-lg font-bold text-blueprint-white font-mono uppercase tracking-tight"
+      >
+        4. React (v19.x) — Interactividad Selectiva
+      </h4>
+      <p class="text-sm text-blueprint-gray mt-1">
+        Usado de forma minimalista en "islas de interactividad" (como el
+        formulario de suscripción de la newsletter). El resto de la web
+        permanece 100% libre de Javascript en el cliente para mantener el
+        rendimiento al máximo y no sobrecargar el navegador.
+      </p>
+    </div>
+
+    <div class="border-l-2 border-blueprint-gold/30 pl-4 py-1">
+      <h4
+        class="text-lg font-bold text-blueprint-white font-mono uppercase tracking-tight"
+      >
+        5. Buttondown — Transmisión de Contenido
+      </h4>
+      <p class="text-sm text-blueprint-gray mt-1">
+        Para el boletín informativo (Newsletter) de soberanía, he integrado <strong
+          >Buttondown Email</strong
+        >. Una plataforma independiente, minimalista, que prioriza el texto
+        plano, respeta la privacidad de los lectores y no incluye rastreadores
+        intrusivos de apertura de correos.
+      </p>
+    </div>
+  </div>
+
+  <h3
+    class="font-mono text-blueprint-white uppercase mt-12 mb-6 border-b border-white/10 pb-2"
+  >
+    / Capas de Soberanía Técnica
+  </h3>
+
+  <div class="overflow-x-auto my-6 border border-white/10 rounded-sm">
+    <table class="w-full text-left font-mono text-xs border-collapse">
+      <thead>
+        <tr class="bg-blueprint-blue-deep border-b border-white/10">
+          <th
+            class="p-3 text-blueprint-gold uppercase tracking-widest font-bold"
+            >Capa</th
+          >
+          <th
+            class="p-3 text-blueprint-gold uppercase tracking-widest font-bold"
+            >Tecnología</th
+          >
+          <th
+            class="p-3 text-blueprint-gold uppercase tracking-widest font-bold"
+            >Filosofía</th
+          >
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/5">
+        <tr>
+          <td class="p-3 text-blueprint-white font-bold">Generación</td>
+          <td class="p-3 text-blueprint-gray">Astro v6.x</td>
+          <td class="p-3 text-blueprint-gray"
+            >Independencia de servidores dinámicos</td
+          >
+        </tr>
+        <tr class="bg-white/[0.01]">
+          <td class="p-3 text-blueprint-white font-bold">Estilo</td>
+          <td class="p-3 text-blueprint-gray">Tailwind v4.0</td>
+          <td class="p-3 text-blueprint-gray"
+            >Contraste de precisión y bajo peso</td
+          >
+        </tr>
+        <tr>
+          <td class="p-3 text-blueprint-white font-bold">Indexación</td>
+          <td class="p-3 text-blueprint-gray">Pagefind (Rust)</td>
+          <td class="p-3 text-blueprint-gray"
+            >Privacidad de búsquedas locales</td
+          >
+        </tr>
+        <tr class="bg-white/[0.01]">
+          <td class="p-3 text-blueprint-white font-bold">Canal</td>
+          <td class="p-3 text-blueprint-gray">Buttondown</td>
+          <td class="p-3 text-blueprint-gray"
+            >Comunicación directa libre de spam</td
+          >
+        </tr>
+        <tr>
+          <td class="p-3 text-blueprint-white font-bold">Código</td>
+          <td class="p-3 text-blueprint-gray">GitHub / Git</td>
+          <td class="p-3 text-blueprint-gray"
+            >Control absoluto e inmutable de versiones</td
+          >
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <blockquote
+    class="border-l-4 border-blueprint-gold pl-4 my-8 italic text-blueprint-gray"
+  >
+    "La elegancia de un sistema digital no radica en cuántos servicios utiliza,
+    sino en cuántos ha logrado hacer redundantes."
+  </blockquote>
+
+  <div class="flex flex-wrap gap-4 mt-8">
+    <a
+      href="/blog"
+      class="bg-blueprint-gold text-blueprint-blue px-6 py-3 rounded-sm font-bold uppercase tracking-widest text-sm hover:scale-105 transition-all inline-block text-center shadow-[4px_4px_0px_0px_rgba(245,245,240,0.1)] active:translate-y-1 active:shadow-none decoration-none"
+    >
+      Volver al Codex
+    </a>
+    <a
+      href="https://github.com/simonpedro33"
+      target="_blank"
+      class="border border-white/20 text-blueprint-white px-6 py-3 rounded-sm font-bold uppercase tracking-widest text-sm hover:bg-white/5 transition-all inline-block text-center decoration-none"
+    >
+      Ver Repositorio
+    </a>
+  </div>
+
+  <div class="flex justify-center mt-16">
+    <span class="text-blueprint-gold font-black tracking-[0.5em] uppercase"
+      >Semper Plus Ultra</span
+    >
+  </div>
+</Layout>
+
+<style>
+  /* Inyectando clases de la Guía de Estilo Blueprint */
+  .text-blueprint-gold {
+    color: #d4a017;
+  }
+  .text-blueprint-white {
+    color: #f5f5f0;
+  }
+  .text-blueprint-gray {
+    color: #8a9bb0;
+  }
+  .bg-blueprint-blue-deep {
+    background-color: #0a1e3f;
+  }
+  .decoration-none {
+    text-decoration: none;
+  }
+  table th,
+  table td {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+</style>

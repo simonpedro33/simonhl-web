@@ -1,0 +1,161 @@
+---
+import AboutHeroImage from "../assets/blog-placeholder-about.jpg";
+import Layout from "../layouts/BlogPost.astro";
+---
+
+<Layout
+  title="Laboratorium"
+  description="Espacio de experimentación y desarrollo cibernético. Módulo bajo construcción y calibración."
+  pubDate={new Date("May 2026")}
+  heroImage={AboutHeroImage}
+>
+  <div
+    class="font-mono text-blueprint-gold uppercase tracking-widest text-sm mb-4"
+  >
+    / LABORATORIUM // PROTOCOLO_EN_DESARROLLO
+  </div>
+
+  <h2 class="text-3xl font-black text-blueprint-white mb-6">
+    Espacio de pruebas cibernéticas e <span class="text-blueprint-gold"
+      >infraestructura soberana</span
+    >.
+  </h2>
+
+  <p>
+    El <strong>Laboratorium</strong> es mi espacio de I+D y experimentación técnica.
+    Aquí es donde diseño, programo y pongo a prueba herramientas, scripts de automatización
+    y arquitecturas de software orientadas a maximizar la opcionalidad y soberanía
+    individual.
+  </p>
+
+  <p>
+    Actualmente, este módulo se encuentra en fase de <strong
+      >reestructuración y estabilización</strong
+    >. Estoy adaptando y migrando mis entornos experimentales anteriores a la
+    nueva arquitectura unificada del sitio.
+  </p>
+
+  <!-- Tarjeta de Estado del Sistema -->
+  <div
+    class="bg-blueprint-blue-deep border border-white/10 p-6 my-8 rounded-sm relative group text-left"
+  >
+    <div
+      class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/20 group-hover:border-blueprint-gold transition-colors duration-300"
+    >
+    </div>
+    <h3
+      class="font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-4"
+    >
+      / ESTADO_DEL_SISTEMA // MONITOREO
+    </h3>
+    <div class="space-y-3 font-mono text-sm">
+      <div
+        class="flex justify-between items-center border-b border-white/5 pb-2"
+      >
+        <span class="text-blueprint-white"
+          >1. Ordo Vivens Core (Astro/Tailwind)</span
+        >
+        <span
+          class="text-blueprint-gold px-2 py-0.5 border border-blueprint-gold/30 text-xs bg-blueprint-gold/5 uppercase font-bold"
+          >Estable</span
+        >
+      </div>
+      <div
+        class="flex justify-between items-center border-b border-white/5 pb-2"
+      >
+        <span class="text-blueprint-white"
+          >2. Sandbox de Automatización (Agentes)</span
+        >
+        <span
+          class="text-blueprint-gray px-2 py-0.5 border border-white/10 text-xs bg-white/5 uppercase"
+          >Compilando</span
+        >
+      </div>
+      <div
+        class="flex justify-between items-center border-b border-white/5 pb-2"
+      >
+        <span class="text-blueprint-white">3. Integrador de 9+1 Capitales</span>
+        <span
+          class="text-blueprint-gray px-2 py-0.5 border border-white/10 text-xs bg-white/5 uppercase"
+          >En Diseño</span
+        >
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-blueprint-white">4. API de Telemetría Soberana</span>
+        <span class="text-blueprint-gray/60 text-xs uppercase">Planificado</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Consola de Log con Micro-animación o Estilo técnico -->
+  <div
+    class="bg-blueprint-blue-deep border border-white/10 rounded-sm p-4 my-8 font-mono text-xs text-blueprint-gray space-y-1"
+  >
+    <div class="text-blueprint-gold opacity-80">
+      // CONSOLE LOG: BOOT_SEQUENCE
+    </div>
+    <div>[SYS_INIT] Cargando variables de entorno... OK</div>
+    <div>[SYS_INIT] Mapeando endpoints de experimentación... OK</div>
+    <div class="text-blueprint-white">
+      [WARN] Módulos de control expuestos: 0 / 4
+    </div>
+    <div class="text-blueprint-gold animate-pulse">
+      [WAIT] Esperando compilación del pipeline...
+    </div>
+  </div>
+
+  <blockquote
+    class="border-l-4 border-blueprint-gold pl-4 my-8 italic text-blueprint-gray"
+  >
+    "Para ser soberano en un mundo digitalizado, debes poseer las herramientas
+    de tu propia producción cognitiva."
+  </blockquote>
+
+  <p>
+    Si tienes interés en conocer los proyectos de código abierto o en colaborar
+    con las iniciativas técnicas de Simón, puedes explorar el repositorio de
+    GitHub o regresar al Codex para ver publicaciones recientes.
+  </p>
+
+  <div class="flex flex-wrap gap-4 mt-8">
+    <a
+      href="/blog"
+      class="bg-blueprint-gold text-blueprint-blue px-6 py-3 rounded-sm font-bold uppercase tracking-widest text-sm hover:scale-105 transition-all inline-block text-center shadow-[4px_4px_0px_0px_rgba(245,245,240,0.1)] active:translate-y-1 active:shadow-none decoration-none"
+    >
+      Volver al Codex
+    </a>
+    <a
+      href="https://github.com/simonpedro33"
+      target="_blank"
+      class="border border-white/20 text-blueprint-white px-6 py-3 rounded-sm font-bold uppercase tracking-widest text-sm hover:bg-white/5 transition-all inline-block text-center decoration-none"
+    >
+      Ver Repositorio
+    </a>
+  </div>
+
+  <div class="flex justify-center mt-16">
+    <span class="text-blueprint-gold font-black tracking-[0.5em] uppercase"
+      >Semper Plus Ultra</span
+    >
+  </div>
+</Layout>
+
+<style>
+  /* Inyectando clases de la Guía de Estilo Blueprint */
+  .text-blueprint-gold {
+    color: #d4a017;
+  }
+  .text-blueprint-white {
+    color: #f5f5f0;
+  }
+  .text-blueprint-gray {
+    color: #8a9bb0;
+  }
+  .bg-blueprint-blue-deep {
+    background-color: #0a1e3f;
+  }
+  .decoration-none {
+    text-decoration: none;
+  }
+</style>
