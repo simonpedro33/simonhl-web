@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import Newsletter from "../components/Newsletter.jsx";
 import OrdoVivens from "../components/OrdoVivens.astro";
+import BlueprintBackground from "../components/BlueprintBackground.astro";
 
 import "../styles/global.css";
 ---
@@ -19,12 +20,7 @@ import "../styles/global.css";
 	>
 		<Header />
 		<main class="relative overflow-hidden pt-20 pb-32 px-6">
-			<!-- Background decorative element: Blueprint Grid -->
-			<div
-				class="absolute inset-0 z-0 opacity-10 pointer-events-none"
-				style="background-image: radial-gradient(circle, #F5F5F0 1px, transparent 1px); background-size: 40px 40px;"
-			>
-			</div>
+			<BlueprintBackground />
 
 			<div
 				class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center"
