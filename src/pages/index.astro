@@ -4,7 +4,6 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import Newsletter from "../components/Newsletter.jsx";
-import OrdoVivens from "../components/OrdoVivens.astro";
 import BlueprintBackground from "../components/BlueprintBackground.astro";
 
 import "../styles/global.css";
@@ -25,6 +24,12 @@ import "../styles/global.css";
 			<div
 				class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center"
 			>
+				<div
+					class="font-mono text-blueprint-gold uppercase tracking-widest text-xs md:text-sm mb-6 border border-blueprint-gold/30 bg-blueprint-gold/5 px-4 py-1.5 rounded-sm"
+				>
+					Founder · Systems Architect · Personal Venture Factory
+				</div>
+
 				<h1
 					class="text-7xl md:text-8xl font-black tracking-tighter mb-8 leading-none"
 				>
@@ -32,29 +37,85 @@ import "../styles/global.css";
 				</h1>
 
 				<p
-					class="text-xl md:text-2xl text-blueprint-gray max-w-3xl mb-4 leading-relaxed font-mono"
+					class="text-xl md:text-2xl text-blueprint-gray max-w-3xl mb-12 leading-relaxed font-mono"
 				>
-					Maestría de <span class="text-blueprint-white font-bold"
-						>Soberanía Personal</span
-					> y sistemas digitales de alto rendimiento. Construyendo el futuro
-					de la libertad individual.
+					Emprendedor tecnológico, arquitecto de sistemas y{" "}
+					<span class="text-blueprint-white font-bold"
+						>Personal Venture Factory</span
+					>. Diseño software, agentes de IA e infraestructura de datos y
+					medición para escalar negocios digitales.
 				</p>
 
-				<OrdoVivens />
+				<!-- 3 Pilares del Laboratorio -->
+				<div
+					class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl text-left mb-14"
+				>
+					<div
+						class="bg-blueprint-blue-deep/80 border border-white/10 p-6 rounded-sm hover:border-blueprint-gold/40 transition-colors"
+					>
+						<div
+							class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+						>
+							01 / Agentes &amp; IA
+						</div>
+						<h2 class="text-lg font-bold text-blueprint-white mb-2">
+							Agentes y Automatización
+						</h2>
+						<p class="text-sm text-blueprint-gray leading-relaxed">
+							Sistemas agénticos, workflows operativos y herramientas internas
+							para multiplicar capacidad de ejecución sin añadir fricción.
+						</p>
+					</div>
 
-				<div class="flex flex-wrap justify-center gap-6 mb-20 mt-8">
+					<div
+						class="bg-blueprint-blue-deep/80 border border-white/10 p-6 rounded-sm hover:border-blueprint-gold/40 transition-colors"
+					>
+						<div
+							class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+						>
+							02 / Ingeniería &amp; Datos
+						</div>
+						<h2 class="text-lg font-bold text-blueprint-white mb-2">
+							Arquitectura y Medición
+						</h2>
+						<p class="text-sm text-blueprint-gray leading-relaxed">
+							Ingeniería Full Stack, infraestructura de datos, atribución y
+							medición técnica robusta para operaciones digitales exigentes.
+						</p>
+					</div>
+
+					<div
+						class="bg-blueprint-blue-deep/80 border border-white/10 p-6 rounded-sm hover:border-blueprint-gold/40 transition-colors"
+					>
+						<div
+							class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+						>
+							03 / Venture Factory
+						</div>
+						<h2 class="text-lg font-bold text-blueprint-white mb-2">
+							Personal Venture Factory
+						</h2>
+						<p class="text-sm text-blueprint-gray leading-relaxed">
+							Validación rápida de mercado, prototipado ágil y lanzamiento de
+							micro-activos digitales y software escalable.
+						</p>
+					</div>
+				</div>
+
+				<div class="flex flex-wrap justify-center gap-6 mb-20">
 					<a
-						href="/blog"
+						href="/laboratorium"
 						class="bg-blueprint-gold text-blueprint-blue px-10 py-5 rounded-sm font-black uppercase tracking-widest hover:scale-105 transition-all shadow-[8px_8px_0px_0px_rgba(245,245,240,0.1)] active:translate-y-1 active:shadow-none"
 					>
-						Explorar Codex
+						Ver Laboratorium
 					</a>
 					<a
-						href="https://github.com/simonpedro33"
+						href="https://www.linkedin.com/in/simonloyal/"
 						target="_blank"
+						rel="noopener noreferrer"
 						class="border border-white/20 text-blueprint-white px-10 py-5 rounded-sm font-bold uppercase tracking-widest hover:bg-white/5 transition-all"
 					>
-						Repositorio
+						LinkedIn
 					</a>
 				</div>
 
