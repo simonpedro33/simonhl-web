@@ -1,0 +1,221 @@
+---
+import ShadowLanding from '../layouts/ShadowLanding.astro';
+
+/**
+ * LANDING DE SHADOW TESTING — C4P02 (/revops)
+ * Copy maestro: C4P02-10 (10 - Copy Landing Page revops.md)
+ * ---------------------------------------------------------------------------
+ * 2 CONSTANTES A ACTUALIZAR CUANDO ESTÉN LISTAS:
+ * 1. `CTA_URL`: pegar la URL del Google Form (4 campos -> Sheet de simonpedro33@gmail.com).
+ * 2. `PRICE_AMOUNT`: ajustar el importe único cerrado tras hablar con Karina.
+ * (Opcional al grabar el vídeo: añadir `loomEmbedUrl="https://www.loom.com/embed/..."` y quitar `showLoomPlaceholder`).
+ */
+const CTA_URL = 'https://forms.gle/85Hq5yKxdo6H8soz8'; // Google Form C4P02 (simonpedro33@gmail.com)
+const PRICE_AMOUNT = '950 €'; // TODO: confirmar importe único cerrado tras hablar con Karina
+
+const CTA_LABEL = 'Solicitar revisión';
+const CTA_MICROCOPY =
+	'Sin pago inmediato · Sin llamada comercial obligatoria · Respuesta personal en 1 día laborable';
+---
+
+<ShadowLanding
+	title="Limpia tu CRM. Recorta la factura de tu flujo de leads | SimonHL"
+	description="Revisión técnica cerrada de tu flujo principal de leads hacia el CRM y el gasto real de tus herramientas. Entrega en 3–5 días laborables con acceso solo lectura."
+	lang="es"
+	noindex={true}
+	referenceCode="C4P02 // REVOPS"
+	eyebrow="Para equipos B2B (15–300 personas) con CRM y captación automatizada"
+	headline="Limpia tu CRM. Recorta la factura de tu flujo de leads."
+	subheadline="Revisamos tu flujo principal de entrada y enriquecimiento de leads hacia el CRM y el gasto real de tus herramientas (ej. HubSpot + Clay, Zapier o Make). En 3–5 días laborables sabes qué falla, dónde se quema presupuesto y en qué orden arreglarlo."
+	priceLabel={`${PRICE_AMOUNT} · Pago único · 3–5 días laborables · Acceso solo lectura`}
+	ctaLabel={CTA_LABEL}
+	ctaUrl={CTA_URL}
+	ctaMicrocopy={CTA_MICROCOPY}
+	painHeading="Esta revisión tiene sentido si…"
+	pains={[
+		{
+			title: 'Los datos sucios salen caros al automatizarlos',
+			detail: 'Entran contactos duplicados en tu CRM, tus herramientas los vuelven a enriquecer y acabas pagando tres veces: por el dato, por la automatización y por limpiarlo después.',
+		},
+		{
+			title: 'Tu factura de créditos o tareas sube sin control',
+			detail: 'Te quedas sin créditos a mitad de mes, enriqueces leads que nunca encajaron con tu perfil ideal o pagas un plan superior solo para mantener una integración encendida.',
+		},
+		{
+			title: 'Nadie se atreve a tocar un flujo heredado',
+			detail: 'Hay campos duplicados, automatizaciones que fallan en silencio y un pipeline que cuesta defender cuando dirección pide números fiables.',
+		},
+	]}
+	fitNote="Pensado para equipos B2B con al menos un flujo activo de captación o sincronización hacia su CRM (como HubSpot o similares). No es para implementaciones desde cero."
+	deliverablesHeading="Qué recibe tu equipo en 3–5 días"
+	deliverables={[
+		{
+			code: '01',
+			title: 'Mapa de higiene del CRM',
+			detail: 'Duplicados, errores de mapeo/escritura y automatizaciones en conflicto, ordenados por impacto real en el pipeline.',
+		},
+		{
+			code: '02',
+			title: 'Auditoría de costes (FinOps)',
+			detail: 'Dónde se desperdician créditos, tareas o saltos de plan —y cuánto te cuesta hoy cada contacto útil que llega a ventas.',
+		},
+		{
+			code: '03',
+			title: 'Plan de 3 mejoras priorizadas',
+			detail: 'Qué podar, qué mantener y qué simplificar, distinguiendo ahorro real en factura de costes evitados (incluyendo el coste real de mantener cualquier alternativa).',
+		},
+		{
+			code: '04',
+			title: 'Sesión de revisión (20 min)',
+			detail: 'Repaso en directo del informe para despejar dudas y decidir siguientes pasos.',
+		},
+	]}
+	exclusions="No incluye limpieza masiva en producción ni programación o migración de flujos. Si decides implementarlo con nosotros después, se presupuesta aparte a precio cerrado."
+	demoHeading="Ejemplo real de lo que encontramos"
+	demoDisclaimer="Ejemplo ilustrativo con datos reales medidos en prueba técnica sobre 1.000 leads/mes (uno de los stacks más populares: HubSpot + Clay)."
+	showLoomPlaceholder={true}
+	loomTitle="Vídeo de 90 segundos enseñando un caso real paso a paso"
+	loomNote="Próximamente — incrustar aquí el enlace embed de Loom al grabar."
+	authorLine="Revisión ejecutada a dos manos: criterio funcional y gobierno de CRM + arquitectura técnica de APIs, automatización y control de costes. Sin juniors ni plantillas automáticas."
+	stepsHeading="Cómo funciona"
+	steps={[
+		{
+			code: 'Paso 01',
+			title: 'Solicitud (2 min)',
+			detail: 'Nos indicas qué CRM y herramientas usas hoy y cuál es tu mayor cuello de botella.',
+		},
+		{
+			code: 'Paso 02',
+			title: 'Confirmación (24 h)',
+			detail: 'Revisamos si tu caso encaja, confirmamos el alcance exacto por correo y pedimos acceso de solo lectura.',
+		},
+		{
+			code: 'Paso 03',
+			title: 'Entrega (3–5 días laborables)',
+			detail: 'Recibes el informe escrito con evidencia verificada y hacemos la llamada de revisión de 20 min.',
+		},
+	]}
+	conditionsHeading="Garantías operativas"
+	conditions={[
+		{
+			title: 'Acceso solo lectura',
+			detail: 'No modificamos registros ni apagamos automatizaciones en producción.',
+		},
+		{
+			title: 'Criterio neutral',
+			detail: 'Si lo más rentable es quedarte en tu herramienta actual (ej. Clay o Zapier) y solo podar reglas, te lo diremos.',
+		},
+		{
+			title: 'Sin ataduras ni retainer',
+			detail: 'El plan es tuyo y está pensado para ejecutarse con tu equipo o con quien elijas.',
+		},
+		{
+			title: 'Alcance y precio cerrados',
+			detail: 'Sin horas abiertas ni sorpresas antes de empezar.',
+		},
+	]}
+	finalCtaHeading="Sabe exactamente qué te está costando tu flujo de leads."
+	finalCtaSubtext="Un flujo principal, alcance cerrado, entrega en 3–5 días laborables y respuesta personal en 24 h."
+>
+	<!-- Slot demo: Tabla FinOps real verificada en C4P02-08 (Micro-Sprint Clay, 2026-12-20) -->
+	<div
+		slot="demo"
+		class="bg-blueprint-blue-deep/90 border border-white/15 rounded-sm overflow-hidden"
+	>
+		<div
+			class="px-5 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/[0.02]"
+		>
+			<span class="font-mono text-xs uppercase tracking-widest text-blueprint-white">
+				Comparativa real medida · 1.000 leads/mes
+			</span>
+			<span
+				class="font-mono text-xs font-bold text-blueprint-gold bg-blueprint-gold/10 border border-blueprint-gold/30 px-2.5 py-0.5 rounded-sm"
+			>
+				~90 % sobrecoste evitable (~$8.100/año)
+			</span>
+		</div>
+
+		<div class="overflow-x-auto">
+			<table class="w-full text-left border-collapse text-sm">
+				<thead>
+					<tr class="border-b border-white/10 font-mono text-[11px] uppercase tracking-wider text-blueprint-gray">
+						<th class="py-3 px-5 font-semibold">Partida</th>
+						<th class="py-3 px-5 font-semibold">Situación habitual (Clay Growth · CRM/Webhook)</th>
+						<th class="py-3 px-5 font-semibold">Alternativa directa (n8n + APIs directas)</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-white/10">
+					<tr>
+						<td class="py-3.5 px-5 text-blueprint-white font-medium">
+							Licencia / infraestructura base
+							<span class="block text-xs text-blueprint-gray font-normal mt-0.5">
+								Conector CRM/Webhook tras paywall · Credit budgets solo en Enterprise
+							</span>
+						</td>
+						<td class="py-3.5 px-5 font-mono text-blueprint-white tabular-nums align-top">
+							$495/mes
+						</td>
+						<td class="py-3.5 px-5 font-mono text-blueprint-white tabular-nums align-top">
+							~$15/mes
+							<span class="block text-[11px] text-blueprint-gray font-sans">Infraestructura (VPS)</span>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-3.5 px-5 text-blueprint-white font-medium">
+							Cualificación web / enriquecimiento IA
+							<span class="block text-xs text-blueprint-gray font-normal mt-0.5">
+								Claygent (~$0,22/emp.) vs. modelo ligero directo
+							</span>
+						</td>
+						<td class="py-3.5 px-5 font-mono text-blueprint-white tabular-nums align-top">
+							~$217/mes
+						</td>
+						<td class="py-3.5 px-5 font-mono text-blueprint-white tabular-nums align-top">
+							~$10/mes
+						</td>
+					</tr>
+					<tr>
+						<td class="py-3.5 px-5 text-blueprint-white font-medium">
+							Email waterfall / verificación
+						</td>
+						<td class="py-3.5 px-5 font-mono text-blueprint-white tabular-nums align-top">
+							~$38/mes
+						</td>
+						<td class="py-3.5 px-5 font-mono text-blueprint-white tabular-nums align-top">
+							~$38–$49/mes
+						</td>
+					</tr>
+				</tbody>
+				<tfoot>
+					<tr class="bg-white/[0.03] border-t border-white/15">
+						<td class="py-4 px-5 font-mono text-xs uppercase tracking-wider text-blueprint-white font-bold">
+							Total estimado
+						</td>
+						<td class="py-4 px-5 font-mono tabular-nums">
+							<span class="block text-base font-bold text-blueprint-white">
+								~$750/mes
+							</span>
+							<span class="block text-xs text-blueprint-gray">
+								~$9.000/año
+							</span>
+						</td>
+						<td class="py-4 px-5 font-mono tabular-nums">
+							<span class="block text-base font-bold text-blueprint-gold">
+								~$60–$75/mes
+							</span>
+							<span class="block text-xs text-blueprint-gold/85">
+								~$720–$900/año
+							</span>
+						</td>
+					</tr>
+				</tfoot>
+			</table>
+		</div>
+
+		<div class="px-5 py-3 border-t border-white/10 bg-white/[0.02]">
+			<p class="font-mono text-[11px] text-blueprint-gray m-0 leading-relaxed">
+				Hallazgo: ~90 % de sobrecoste evitable (~$8.100/año), más errores silenciosos de mapeo y proveedores de hasta 12× el coste por ejecución en la cascada por defecto.
+			</p>
+		</div>
+	</div>
+</ShadowLanding>

@@ -1,0 +1,574 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import BlueprintBackground from '../components/BlueprintBackground.astro';
+import Logo from '../components/Logo.astro';
+import Footer from '../components/Footer.astro';
+
+export interface ShadowPain {
+	title: string;
+	detail: string;
+}
+
+export interface ShadowDeliverable {
+	code: string;
+	title: string;
+	detail: string;
+}
+
+export interface ShadowStep {
+	code?: string;
+	title: string;
+	detail: string;
+}
+
+export type ShadowCondition = string | { title: string; detail: string };
+
+export interface Props {
+	// Metadatos SEO / Head
+	title: string;
+	description: string;
+	lang?: 'es' | 'en';
+	noindex?: boolean;
+	referenceCode?: string;
+
+	// Bloque 01 · Hero
+	eyebrow: string;
+	headline: string;
+	subheadline: string;
+	priceLabel: string;
+	ctaLabel: string;
+	ctaUrl: string;
+	ctaMicrocopy: string;
+
+	// Bloque 02 · Identificación y encaje
+	painHeading: string;
+	pains: ShadowPain[];
+	fitNote: string;
+
+	// Bloque 03 · Entregables y exclusiones
+	deliverablesHeading: string;
+	deliverables: ShadowDeliverable[];
+	exclusions: string;
+
+	// Bloque 04 · Demostración y credibilidad
+	demoHeading: string;
+	demoDisclaimer: string;
+	loomEmbedUrl?: string;
+	showLoomPlaceholder?: boolean;
+	loomTitle?: string;
+	loomNote?: string;
+	authorLine: string;
+	authorMeta?: string;
+
+	// Bloque 05 · Proceso, accesos y condiciones
+	stepsHeading?: string;
+	steps: ShadowStep[];
+	conditionsHeading?: string;
+	conditions: ShadowCondition[];
+
+	// Bloque 06 · CTA de compromiso final
+	finalCtaHeading: string;
+	finalCtaSubtext: string;
+}
+
+const {
+	title,
+	description,
+	lang = 'es',
+	noindex = false,
+	referenceCode,
+	eyebrow,
+	headline,
+	subheadline,
+	priceLabel,
+	ctaLabel,
+	ctaUrl,
+	ctaMicrocopy,
+	painHeading,
+	pains,
+	fitNote,
+	deliverablesHeading,
+	deliverables,
+	exclusions,
+	demoHeading,
+	demoDisclaimer,
+	loomEmbedUrl,
+	showLoomPlaceholder = false,
+	loomTitle,
+	loomNote,
+	authorLine,
+	authorMeta,
+	stepsHeading,
+	steps,
+	conditionsHeading,
+	conditions,
+	finalCtaHeading,
+	finalCtaSubtext,
+} = Astro.props;
+
+const isEn = lang === 'en';
+const isExternalCta = /^https?:\/\//i.test(ctaUrl);
+
+const copy = isEn
+	? {
+			homeAria: 'SimonHL — Home',
+			fitLabel: 'Fit:',
+			exclusionsLabel: 'Not included:',
+			stepsDefaultHeading: 'How it works',
+			conditionsDefaultHeading: 'Access & terms',
+			loomDefaultTitle: '90-second technical walkthrough',
+			loomDefaultNote:
+				'Loom embed slot reserved — drop a loomEmbedUrl prop to activate the video player.',
+			loomBadge: 'LOOM · 90s',
+			authorLabel: 'Conducted by',
+			sec01: '01 / Overview',
+			sec02: '02 / Fit',
+			sec03: '03 / Deliverables',
+			sec04: '04 / Evidence',
+			sec05: '05 / Process & terms',
+			sec06: '06 / Next step',
+		}
+	: {
+			homeAria: 'SimonHL — Inicio',
+			fitLabel: 'Encaje:',
+			exclusionsLabel: 'Qué NO incluye:',
+			stepsDefaultHeading: 'Proceso en 3 pasos',
+			conditionsDefaultHeading: 'Accesos y condiciones',
+			loomDefaultTitle: 'Recorrido técnico en vídeo · 90 s',
+			loomDefaultNote:
+				'Hueco reservado para Loom — pasa la prop loomEmbedUrl para activar el reproductor.',
+			loomBadge: 'LOOM · 90 s',
+			authorLabel: 'Realizado por',
+			sec01: '01 / Resumen',
+			sec02: '02 / Encaje',
+			sec03: '03 / Entregables',
+			sec04: '04 / Evidencia',
+			sec05: '05 / Proceso y garantías',
+			sec06: '06 / Solicitud',
+		};
+
+const hasLoomEmbed = Boolean(loomEmbedUrl && loomEmbedUrl.trim().length > 0);
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+	<head>
+		<BaseHead title={title} description={description} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+	</head>
+	<body
+		class="min-h-screen flex flex-col bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
+	>
+		<!-- Barra superior mínima: solo Logo discreto, cero navegación distractiva -->
+		<header
+			data-pagefind-ignore
+			class="relative z-20 border-b border-white/10 bg-blueprint-blue/90"
+		>
+			<div
+				class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between gap-4"
+			>
+				<a
+					href="/"
+					aria-label={copy.homeAria}
+					class="inline-block shrink-0 opacity-90 hover:opacity-100 transition-opacity no-underline"
+				>
+					<Logo />
+				</a>
+				{
+					referenceCode && (
+						<span class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gray border border-white/10 bg-blueprint-blue-deep/70 px-2.5 py-1 rounded-sm">
+							{referenceCode}
+						</span>
+					)
+				}
+			</div>
+		</header>
+
+		<main
+			data-pagefind-ignore
+			class="relative flex-1 overflow-hidden px-6 pt-8 pb-20 md:pt-12 md:pb-24"
+		>
+			<BlueprintBackground />
+
+			<div class="relative z-10 max-w-4xl mx-auto space-y-14 md:space-y-16">
+				<!-- BLOQUE 01 · HERO (capturable en 1 pantalla para CFO/VP) -->
+				<section
+					aria-labelledby="hero-headline"
+					class="relative bg-blueprint-blue-deep/90 border border-white/15 border-t-2 border-t-blueprint-gold rounded-sm p-6 sm:p-8 md:p-10 shadow-[10px_10px_0px_0px_rgba(10,30,63,0.75)]"
+				>
+					<div
+						class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/45 pointer-events-none"
+						aria-hidden="true"
+					></div>
+					<div
+						class="flex flex-wrap items-center justify-between gap-3 mb-5"
+					>
+						<p
+							class="font-mono text-xs uppercase tracking-widest text-blueprint-gold m-0"
+						>
+							{eyebrow}
+						</p>
+						<span
+							class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gray/80"
+						>
+							{copy.sec01}
+						</span>
+					</div>
+
+					<h1
+						id="hero-headline"
+						class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-blueprint-white leading-[1.14] mb-4 max-w-3xl"
+					>
+						{headline}
+					</h1>
+
+					<p
+						class="text-base sm:text-lg text-blueprint-gray leading-relaxed max-w-2xl mb-6"
+					>
+						{subheadline}
+					</p>
+
+					<div
+						class="font-mono text-xs sm:text-sm text-blueprint-white bg-white/[0.04] border border-white/12 px-4 py-2.5 rounded-sm inline-flex items-center gap-2.5 mb-7"
+					>
+						<span
+							class="inline-block w-1.5 h-1.5 rounded-full bg-blueprint-gold shrink-0"
+							aria-hidden="true"></span>
+						<span>{priceLabel}</span>
+					</div>
+
+					<div class="flex flex-col items-start gap-3">
+						<a
+							href={ctaUrl}
+							target={isExternalCta ? '_blank' : undefined}
+							rel={isExternalCta ? 'noopener noreferrer' : undefined}
+							data-umami-event="shadow_cta_hero"
+							class="inline-flex items-center justify-center bg-blueprint-gold text-blueprint-blue hover:text-blueprint-blue hover:opacity-95 font-bold font-mono text-xs sm:text-sm uppercase tracking-wider px-7 py-4 rounded-sm transition-opacity shadow-[5px_5px_0px_0px_rgba(245,245,240,0.12)] active:translate-y-0.5 active:shadow-none"
+						>
+							{ctaLabel}
+						</a>
+						<p class="font-mono text-xs text-blueprint-gray m-0 leading-relaxed">
+							{ctaMicrocopy}
+						</p>
+					</div>
+				</section>
+
+				<!-- BLOQUE 02 · IDENTIFICACIÓN Y ENCAJE -->
+				<section
+					aria-labelledby="pain-heading"
+					class="border-t border-white/10 pt-10 md:pt-12"
+				>
+					<div
+						class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
+					>
+						{copy.sec02}
+					</div>
+					<h2
+						id="pain-heading"
+						class="text-2xl sm:text-3xl font-bold text-blueprint-white mb-6"
+					>
+						{painHeading}
+					</h2>
+
+					<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+						{
+							pains.map((pain, idx) => (
+								<article class="bg-blueprint-blue-deep/65 border border-white/10 rounded-sm p-5">
+									<div class="font-mono text-[11px] text-blueprint-gold uppercase tracking-widest mb-2">
+										{String(idx + 1).padStart(2, '0')}
+									</div>
+									<h3 class="text-base font-bold text-blueprint-white mb-2 leading-snug">
+										{pain.title}
+									</h3>
+									<p class="text-sm text-blueprint-gray leading-relaxed m-0">
+										{pain.detail}
+									</p>
+								</article>
+							))
+						}
+					</div>
+
+					<p
+						class="border-l-2 border-blueprint-gold/75 pl-4 py-1 text-sm text-blueprint-gray leading-relaxed m-0"
+					>
+						<strong class="text-blueprint-white font-semibold">
+							{copy.fitLabel}
+						</strong>{' '}
+						{fitNote}
+					</p>
+				</section>
+
+				<!-- BLOQUE 03 · ENTREGABLES Y EXCLUSIONES -->
+				<section
+					aria-labelledby="deliverables-heading"
+					class="border-t border-white/10 pt-10 md:pt-12"
+				>
+					<div
+						class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
+					>
+						{copy.sec03}
+					</div>
+					<h2
+						id="deliverables-heading"
+						class="text-2xl sm:text-3xl font-bold text-blueprint-white mb-6"
+					>
+						{deliverablesHeading}
+					</h2>
+
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+						{
+							deliverables.map((item) => (
+								<article class="bg-blueprint-blue-deep/75 border border-white/10 rounded-sm p-5 flex flex-col">
+									<div class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2">
+										{item.code}
+									</div>
+									<h3 class="text-base font-bold text-blueprint-white mb-1.5 leading-snug">
+										{item.title}
+									</h3>
+									<p class="text-sm text-blueprint-gray leading-relaxed m-0">
+										{item.detail}
+									</p>
+								</article>
+							))
+						}
+					</div>
+
+					<p
+						class="bg-white/[0.03] border border-white/10 rounded-sm px-4 py-3 text-sm text-blueprint-gray leading-relaxed m-0"
+					>
+						<strong class="text-blueprint-white font-semibold">
+							{copy.exclusionsLabel}
+						</strong>{' '}
+						{exclusions}
+					</p>
+				</section>
+
+				<!-- BLOQUE 04 · DEMOSTRACIÓN Y CREDIBILIDAD -->
+				<section
+					aria-labelledby="demo-heading"
+					class="border-t border-white/10 pt-10 md:pt-12"
+				>
+					<div
+						class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
+					>
+						{copy.sec04}
+					</div>
+					<div class="mb-6 space-y-3">
+						<h2
+							id="demo-heading"
+							class="text-2xl sm:text-3xl font-bold text-blueprint-white m-0"
+						>
+							{demoHeading}
+						</h2>
+						<p
+							class="font-mono text-xs text-blueprint-gold border border-blueprint-gold/30 bg-blueprint-gold/5 px-3.5 py-2 rounded-sm leading-relaxed m-0"
+						>
+							{demoDisclaimer}
+						</p>
+					</div>
+
+					<!-- Slot flexible: tabla FinOps, captura o preview de informe -->
+					<div class="space-y-6">
+						<slot name="demo" />
+
+						{
+							hasLoomEmbed ? (
+								<div class="bg-blueprint-blue-deep/85 border border-white/12 rounded-sm overflow-hidden">
+									<div class="flex items-center justify-between px-4 py-2.5 border-b border-white/10">
+										<span class="font-mono text-xs text-blueprint-white">
+											{loomTitle ?? copy.loomDefaultTitle}
+										</span>
+										<span class="font-mono text-[11px] text-blueprint-gold uppercase tracking-widest">
+											{copy.loomBadge}
+										</span>
+									</div>
+									<div class="relative w-full aspect-video bg-blueprint-blue-deep">
+										<iframe
+											src={loomEmbedUrl}
+											title={loomTitle ?? copy.loomDefaultTitle}
+											loading="lazy"
+											allowfullscreen
+											class="absolute inset-0 w-full h-full border-0"
+										/>
+									</div>
+								</div>
+							) : (
+								showLoomPlaceholder && (
+									<div class="border border-dashed border-white/20 bg-blueprint-blue-deep/55 rounded-sm px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+										<div class="flex items-center gap-4">
+											<div
+												class="w-11 h-11 rounded-sm border border-blueprint-gold/40 bg-blueprint-gold/10 flex items-center justify-center shrink-0"
+												aria-hidden="true"
+											>
+												<svg
+													viewBox="0 0 16 16"
+													width="16"
+													height="16"
+													fill="currentColor"
+													class="text-blueprint-gold translate-x-0.5"
+												>
+													<path d="M4 2.5v11l9-5.5-9-5.5z" />
+												</svg>
+											</div>
+											<div>
+												<p class="font-mono text-sm font-semibold text-blueprint-white m-0">
+													{loomTitle ?? copy.loomDefaultTitle}
+												</p>
+												<p class="text-xs text-blueprint-gray m-0 mt-1 leading-relaxed">
+													{loomNote ?? copy.loomDefaultNote}
+												</p>
+											</div>
+										</div>
+										<span class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold border border-blueprint-gold/30 bg-blueprint-gold/5 px-2.5 py-1 rounded-sm shrink-0">
+											{copy.loomBadge}
+										</span>
+									</div>
+								)
+							)
+						}
+					</div>
+
+					<!-- Credencial verificable (2 líneas sobrias, cero logos inventados) -->
+					<div
+						class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4"
+					>
+						<span
+							class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gray shrink-0"
+						>
+							{copy.authorLabel}
+						</span>
+						<div class="text-sm leading-relaxed">
+							<p class="text-blueprint-white font-semibold m-0">{authorLine}</p>
+							{
+								authorMeta && (
+									<p class="text-blueprint-gray m-0 mt-0.5">{authorMeta}</p>
+								)
+							}
+						</div>
+					</div>
+				</section>
+
+				<!-- BLOQUE 05 · PROCESO, ACCESOS Y CONDICIONES -->
+				<section
+					aria-labelledby="process-heading"
+					class="border-t border-white/10 pt-10 md:pt-12"
+				>
+					<div
+						class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
+					>
+						{copy.sec05}
+					</div>
+					<h2
+						id="process-heading"
+						class="text-2xl sm:text-3xl font-bold text-blueprint-white mb-6"
+					>
+						{stepsHeading ?? copy.stepsDefaultHeading}
+					</h2>
+
+					<ol class="grid grid-cols-1 md:grid-cols-3 gap-4 list-none p-0 m-0 mb-6">
+						{
+							steps.map((step, idx) => (
+								<li class="bg-blueprint-blue-deep/65 border border-white/10 rounded-sm p-5">
+									<div class="font-mono text-xs text-blueprint-gold uppercase tracking-widest mb-2">
+										{step.code ?? String(idx + 1).padStart(2, '0')}
+									</div>
+									<h3 class="text-base font-bold text-blueprint-white mb-1.5 leading-snug">
+										{step.title}
+									</h3>
+									<p class="text-sm text-blueprint-gray leading-relaxed m-0">
+										{step.detail}
+									</p>
+								</li>
+							))
+						}
+					</ol>
+
+					<div
+						class="bg-blueprint-blue-deep/50 border border-white/10 rounded-sm p-5"
+					>
+						<p
+							class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gray m-0 mb-3"
+						>
+							{conditionsHeading ?? copy.conditionsDefaultHeading}
+						</p>
+						<ul
+							class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 list-none p-0 m-0"
+						>
+							{
+								conditions.map((item) => (
+									<li class="flex items-start gap-2.5 text-sm">
+										<span
+											class="font-mono text-blueprint-gold font-bold leading-5 shrink-0"
+											aria-hidden="true"
+										>
+											✓
+										</span>
+										{typeof item === 'string' ? (
+											<span class="text-blueprint-white leading-snug">
+												{item}
+											</span>
+										) : (
+											<span class="leading-snug text-blueprint-gray">
+												<strong class="text-blueprint-white font-semibold">
+													{item.title}:
+												</strong>{' '}
+												{item.detail}
+											</span>
+										)}
+									</li>
+								))
+							}
+						</ul>
+					</div>
+				</section>
+
+				<!-- BLOQUE 06 · CTA DE COMPROMISO FINAL -->
+				<section
+					id="solicitar"
+					aria-labelledby="final-cta-heading"
+					class="relative bg-blueprint-blue-deep/90 border border-blueprint-gold/35 rounded-sm p-7 sm:p-9 md:p-10 text-center"
+				>
+					<div
+						class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/45 pointer-events-none"
+						aria-hidden="true"
+					></div>
+					<div
+						class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-3"
+					>
+						{copy.sec06}
+					</div>
+					<h2
+						id="final-cta-heading"
+						class="text-2xl sm:text-3xl font-bold text-blueprint-white mb-3 max-w-2xl mx-auto"
+					>
+						{finalCtaHeading}
+					</h2>
+					<p
+						class="text-sm sm:text-base text-blueprint-gray leading-relaxed max-w-xl mx-auto mb-7"
+					>
+						{finalCtaSubtext}
+					</p>
+
+					<div class="flex flex-col items-center gap-3">
+						<a
+							href={ctaUrl}
+							target={isExternalCta ? '_blank' : undefined}
+							rel={isExternalCta ? 'noopener noreferrer' : undefined}
+							data-umami-event="shadow_cta_final"
+							class="inline-flex items-center justify-center bg-blueprint-gold text-blueprint-blue hover:text-blueprint-blue hover:opacity-95 font-bold font-mono text-xs sm:text-sm uppercase tracking-wider px-8 py-4 rounded-sm transition-opacity shadow-[5px_5px_0px_0px_rgba(245,245,240,0.12)] active:translate-y-0.5 active:shadow-none"
+						>
+							{ctaLabel}
+						</a>
+						<p class="font-mono text-xs text-blueprint-gray m-0 leading-relaxed max-w-lg">
+							{ctaMicrocopy}
+						</p>
+					</div>
+				</section>
+			</div>
+		</main>
+
+		<div data-pagefind-ignore>
+			<Footer />
+		</div>
+	</body>
+</html>

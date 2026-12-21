@@ -1,0 +1,203 @@
+---
+import ShadowLanding from '../layouts/ShadowLanding.astro';
+
+/**
+ * LANDING DE SHADOW TESTING — C4P01 (/tracking)
+ * Copy maestro: C4P01-12 (12 - Copy Landing Page tracking.md)
+ * ---------------------------------------------------------------------------
+ * 2 CONSTANTES A ACTUALIZAR SI CAMBIAN:
+ * 1. `CTA_URL`: Google Form de C4P01 (4 campos -> Sheet `C4P01 - Solicitudes Landing tracking`).
+ * 2. `PRICE_AMOUNT`: importe único cerrado por cuenta (ref. 600–1.000 €).
+ * (Opcional al grabar el vídeo: añadir `loomEmbedUrl="https://www.loom.com/embed/..."` y quitar `showLoomPlaceholder`).
+ */
+const CTA_URL = 'https://forms.gle/KGoHXxoZ5ZjoyjQ69'; // Google Form C4P01 (simonpedro33@gmail.com)
+const PRICE_AMOUNT = '750 €'; // Referencia 600–1.000 € · pago único por cuenta
+
+const CTA_LABEL = 'Solicitar revisión';
+const CTA_MICROCOPY =
+	'Sin pago inmediato · Sin llamada comercial obligatoria · Respuesta personal en 1 día laborable';
+---
+
+<ShadowLanding
+	title="Cuando las ventas no cuadran, demuestra qué falla | SimonHL"
+	description="Revisión técnica de extremo a extremo de cómo se registra una compra en una cuenta concreta y dos herramientas acordadas. Pruebas escritas en 3–5 días laborables con acceso solo lectura."
+	lang="es"
+	noindex={true}
+	referenceCode="C4P01 // TRACKING"
+	eyebrow="Para agencias de publicidad digital y ecommerce que gestionan tiendas online"
+	headline="Cuando las ventas no cuadran, demuestra qué falla antes de tocar campañas."
+	subheadline="Revisamos cómo se registra una compra de extremo a extremo en una cuenta concreta y dos herramientas acordadas (ej. tienda + GA4 y Google Ads o Meta). En 3–5 días laborables tienes pruebas escritas de qué falló y qué corregir primero."
+	priceLabel={`${PRICE_AMOUNT} · Pago único por cuenta · 3–5 días laborables · Acceso solo lectura`}
+	ctaLabel={CTA_LABEL}
+	ctaUrl={CTA_URL}
+	ctaMicrocopy={CTA_MICROCOPY}
+	painHeading="Esta revisión tiene sentido si…"
+	pains={[
+		{
+			title: 'Todo marca «en verde», pero faltan ventas',
+			detail: 'El backend de la tienda registra 100 pedidos, la analítica marca 72 y la plataforma de anuncios 58. Los paneles se contradicen y nadie sabe qué cifra defender ante el cliente.',
+		},
+		{
+			title: 'Fallos silenciosos tras cualquier cambio web',
+			detail: 'Una actualización del checkout, una pasarela de pago (como Redsys o Bizum) o el aviso de cookies rompe el envío de compras sin lanzar ninguna alerta.',
+		},
+		{
+			title: 'Campañas pujando a ciegas y riesgo de perder la cuenta',
+			detail: 'Tu equipo pierde horas comparando tablas a mano mientras los algoritmos optimizan con señal incompleta y el cliente empieza a dudar del ROAS.',
+		},
+	]}
+	fitNote="Pensado para agencias con una tienda online concreta donde las cifras de compra no cuadran y quieren diagnóstico independiente antes de reparar o ajustar inversión. No es para gestión de campañas."
+	deliverablesHeading="Qué recibe tu agencia en 3–5 días"
+	deliverables={[
+		{
+			code: '01',
+			title: 'Compra de prueba coordinada',
+			detail: 'Comprobación práctica de extremo a extremo (con cupón, reembolso o entorno de pruebas acordado) para ver el dato real en movimiento.',
+		},
+		{
+			code: '02',
+			title: 'Tabla de evidencia por herramienta',
+			detail: 'Documento claro con qué datos se enviaron desde la tienda, qué recepción se confirmó en cada herramienta y qué quedó pendiente (con el motivo exacto).',
+		},
+		{
+			code: '03',
+			title: 'Plan de corrección priorizado (P1 / P2 / P3)',
+			detail: 'Lista ordenada de qué arreglar primero y por qué, lista para pasar directamente a tu equipo técnico o al proveedor de la tienda.',
+		},
+		{
+			code: '04',
+			title: 'Llamada de repaso (20 min)',
+			detail: 'Revisión en directo de los hallazgos para que podáis decidir si ajustáis campañas y cómo explicarlo al cliente.',
+		},
+	]}
+	exclusions="No incluye gestión de campañas, cambios en la tienda, reparación técnica ni monitorización continua (si preferís delegar la reparación, se presupuesta aparte a precio cerrado). Tampoco prometemos cifras idénticas entre plataformas."
+	demoHeading="Ejemplo de lo que encontramos en una compra de prueba"
+	demoDisclaimer="Ejemplo ilustrativo de entregable (tienda ficticia · pedido de prueba #TEST-8492 · 49,90 € · WooCommerce + GA4 + Google Ads)."
+	showLoomPlaceholder={true}
+	loomTitle="Recorrido en vídeo de 90 segundos por un informe de ejemplo"
+	loomNote="Opcional — incrustar aquí el enlace embed de Loom al grabar."
+	authorLine="Revisión técnica directa por ingeniero de sistemas y medición (sin juniors ni auditorías automáticas de plantilla). Podemos trabajar como apoyo interno de tu agencia o en marca blanca."
+	stepsHeading="Cómo funciona"
+	steps={[
+		{
+			code: 'Paso 01',
+			title: 'Solicitud (2 min)',
+			detail: 'Nos indicas la cuenta, las dos herramientas afectadas y la duda concreta que queréis aclarar.',
+		},
+		{
+			code: 'Paso 02',
+			title: 'Confirmación (24 h)',
+			detail: 'Validamos por correo que el caso encaja, confirmamos alcance y acordamos accesos de solo lectura y condiciones de la compra de prueba.',
+		},
+		{
+			code: 'Paso 03',
+			title: 'Entrega (3–5 días laborables)',
+			detail: 'Recibes el informe escrito con evidencia verificada y hacemos la llamada de repaso de 20 min.',
+		},
+	]}
+	conditionsHeading="Garantías operativas"
+	conditions={[
+		{
+			title: 'Acceso solo lectura',
+			detail: 'No tocamos la tienda, no editamos etiquetas en producción ni modificamos campañas.',
+		},
+		{
+			title: 'Evidencia honesta',
+			detail: 'Separamos fallos técnicos demostrables de discrepancias normales de atribución o consentimiento.',
+		},
+		{
+			title: 'Sin ataduras ni retainer',
+			detail: 'El diagnóstico es tuyo para ejecutarlo con tu equipo técnico, el desarrollador del cliente o con nosotros aparte.',
+		},
+		{
+			title: 'Precio y plazo cerrados por cuenta',
+			detail: 'Sin bolsas de horas abiertas ni sorpresas.',
+		},
+	]}
+	finalCtaHeading="Aclara qué está pasando con las ventas de esa cuenta esta semana."
+	finalCtaSubtext="Una tienda, dos herramientas, entrega en 3–5 días laborables y respuesta personal en 24 h."
+>
+	<!-- Slot demo: Muestra ilustrativa de hallazgos de compra de prueba (C4P01-04b / C4P01-12) -->
+	<div
+		slot="demo"
+		class="bg-blueprint-blue-deep/90 border border-white/15 rounded-sm overflow-hidden"
+	>
+		<div
+			class="px-5 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/[0.02]"
+		>
+			<span class="font-mono text-xs uppercase tracking-widest text-blueprint-white">
+				Pedido de prueba #TEST-8492 · 49,90 €
+			</span>
+			<span
+				class="font-mono text-xs font-bold text-blueprint-gold bg-blueprint-gold/10 border border-blueprint-gold/30 px-2.5 py-0.5 rounded-sm"
+			>
+				WooCommerce + GA4 + Google Ads
+			</span>
+		</div>
+
+		<div class="overflow-x-auto">
+			<table class="w-full text-left border-collapse text-sm">
+				<thead>
+					<tr class="border-b border-white/10 font-mono text-[11px] uppercase tracking-wider text-blueprint-gray">
+						<th class="py-3 px-5 font-semibold">Punto de control</th>
+						<th class="py-3 px-5 font-semibold">Estado</th>
+						<th class="py-3 px-5 font-semibold">Evidencia observada</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-white/10">
+					<tr>
+						<td class="py-3.5 px-5 text-blueprint-white font-medium align-top whitespace-nowrap">
+							Envío desde la tienda
+							<span class="block font-mono text-xs text-blueprint-gray font-normal mt-0.5">
+								purchase
+							</span>
+						</td>
+						<td class="py-3.5 px-5 align-top whitespace-nowrap">
+							<span class="inline-block font-mono text-[11px] uppercase tracking-wider text-blueprint-gold bg-blueprint-gold/10 border border-blueprint-gold/35 px-2.5 py-1 rounded-sm">
+								Fallo silencioso
+							</span>
+						</td>
+						<td class="py-3.5 px-5 text-blueprint-gray leading-relaxed align-top">
+							Solo dispara si el comprador pulsa «Continuar» al volver del banco (Redsys). Si cierra la pestaña, la venta desaparece.
+						</td>
+					</tr>
+					<tr>
+						<td class="py-3.5 px-5 text-blueprint-white font-medium align-top whitespace-nowrap">
+							Recepción en GA4
+						</td>
+						<td class="py-3.5 px-5 align-top whitespace-nowrap">
+							<span class="inline-block font-mono text-[11px] uppercase tracking-wider text-blueprint-gold bg-blueprint-gold/10 border border-blueprint-gold/35 px-2.5 py-1 rounded-sm">
+								Falso éxito
+							</span>
+						</td>
+						<td class="py-3.5 px-5 text-blueprint-gray leading-relaxed align-top">
+							El pedido entra al volver manualmente, pero en pagos con Bizum falta el campo <code class="font-mono text-xs text-blueprint-white bg-white/10 px-1.5 py-0.5 rounded-sm">currency</code> y GA4 descarta el ingreso.
+						</td>
+					</tr>
+					<tr>
+						<td class="py-3.5 px-5 text-blueprint-white font-medium align-top whitespace-nowrap">
+							Recepción en Google Ads
+						</td>
+						<td class="py-3.5 px-5 align-top whitespace-nowrap">
+							<span class="inline-block font-mono text-[11px] uppercase tracking-wider text-blueprint-white bg-blueprint-red/35 border border-blueprint-red px-2.5 py-1 rounded-sm">
+								Bloqueada
+							</span>
+						</td>
+						<td class="py-3.5 px-5 text-blueprint-gray leading-relaxed align-top">
+							La etiqueta dispara antes de actualizarse el consentimiento (<em>Consent Mode v2</em>) y no envía la conversión.
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="px-5 py-3.5 border-t border-white/10 bg-white/[0.02]">
+			<p class="font-mono text-xs text-blueprint-gray m-0 leading-relaxed">
+				<strong class="text-blueprint-gold font-semibold">Prioridad de acción:</strong>{' '}
+				<span class="text-blueprint-white">P1</span> ajustar activador de consentimiento (~1–2 h) →{' '}
+				<span class="text-blueprint-white">P2</span> retorno automático/server-side en pasarela (~2–3 h) →{' '}
+				<span class="text-blueprint-white">P3</span> inyectar <code class="font-mono text-[11px] text-blueprint-white bg-white/10 px-1 py-0.5 rounded-sm">currency</code> en Bizum (~30 min).
+			</p>
+		</div>
+	</div>
+</ShadowLanding>
