@@ -1,5 +1,5 @@
 ---
-title: 'Manifiesto Sempre Plus Ultra'
+title: 'Manifiesto Semper Plus Ultra'
 description: 'Manifiesto Sempre Plus Ultra'
 pubDate: '2026-05-24'
 ---
