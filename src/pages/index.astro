@@ -5,6 +5,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Newsletter from "../components/Newsletter.jsx";
 import BlueprintBackground from "../components/BlueprintBackground.astro";
+import LabFlaskIcon from "../components/LabFlaskIcon.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import "../styles/global.css";
 
@@ -56,7 +57,10 @@ const booksCount = allArtifacts.filter((a) => a.data.kind === "book").length;
             class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-blueprint-white max-w-4xl mb-6 leading-[1.1]"
           >
             Construyo <span class="text-blueprint-gold">microempresas</span> en
-            un laboratorio de una sola persona.
+            un laboratorio<LabFlaskIcon
+              framed={false}
+              class="inline-block w-[0.82em] h-[0.82em] ml-1.5 mr-0.5 align-[-0.12em]"
+            /> de una sola persona.
           </h1>
 
           <p
