@@ -157,6 +157,7 @@ const hasLoomEmbed = Boolean(loomEmbedUrl && loomEmbedUrl.trim().length > 0);
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 	</head>
 	<body
+		data-pagefind-ignore
 		class="min-h-screen flex flex-col bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
 	>
 		<!-- Barra superior mínima: solo Logo discreto, cero navegación distractiva -->
@@ -172,7 +173,7 @@ const hasLoomEmbed = Boolean(loomEmbedUrl && loomEmbedUrl.trim().length > 0);
 					aria-label={copy.homeAria}
 					class="inline-block shrink-0 opacity-90 hover:opacity-100 transition-opacity no-underline"
 				>
-					<Logo />
+					<Logo variant="dark" />
 				</a>
 				{
 					referenceCode && (
@@ -188,7 +189,7 @@ const hasLoomEmbed = Boolean(loomEmbedUrl && loomEmbedUrl.trim().length > 0);
 			data-pagefind-ignore
 			class="relative flex-1 overflow-hidden px-6 pt-8 pb-20 md:pt-12 md:pb-24"
 		>
-			<BlueprintBackground />
+			<BlueprintBackground variant="dark" />
 
 			<div class="relative z-10 max-w-4xl mx-auto space-y-14 md:space-y-16">
 				<!-- BLOQUE 01 · HERO (capturable en 1 pantalla para CFO/VP) -->
@@ -568,7 +569,7 @@ const hasLoomEmbed = Boolean(loomEmbedUrl && loomEmbedUrl.trim().length > 0);
 		</main>
 
 		<div data-pagefind-ignore>
-			<Footer />
+			<Footer variant="dark" />
 		</div>
 	</body>
 </html>

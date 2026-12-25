@@ -1,61 +1,223 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import BaseHead from "../../components/BaseHead.astro";
+import BlueprintBackground from "../../components/BlueprintBackground.astro";
+import Footer from "../../components/Footer.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import Header from "../../components/Header.astro";
+import { SITE_NAME } from "../../consts";
+import "../../styles/global.css";
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+const posts = (
+  await getCollection("blog", ({ data }) => data.visibility === "public")
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const maturityStages = [
+  {
+    key: "semilla",
+    emoji: "🌱",
+    label: "Semilla",
+    short: "Nota reciente",
+    badgeClasses: "border-lab-coral/35 bg-lab-coral-soft text-lab-coral-text",
+  },
+  {
+    key: "en-cultivo",
+    emoji: "🌿",
+    label: "En cultivo",
+    short: "En evolución",
+    badgeClasses: "border-lab-cobalt/30 bg-lab-cobalt-soft text-lab-cobalt",
+  },
+  {
+    key: "perenne",
+    emoji: "🌳",
+    label: "Perenne",
+    short: "Pieza madura",
+    badgeClasses: "border-lab-ink bg-lab-ink text-white",
+  },
+] as const;
+
+const maturityLookup = Object.fromEntries(
+  maturityStages.map((stage) => [stage.key, stage]),
 );
+
+const upcomingSeeds = [
+  {
+    code: "01",
+    title:
+      "Por qué rediseñé simonhl.com como un laboratorio de una sola persona (y descarté la web de consultor)",
+  },
+  {
+    code: "02",
+    title: "Cómo le di memoria operativa persistente a mi IA (Local Codex + Klaus)",
+  },
+  {
+    code: "03",
+    title: "De 5 dólares en Google Cloud a 100 ilustraciones con Python y Gemini",
+  },
+];
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue">
-		<Header />
-		<main class="max-w-7xl mx-auto py-16 px-6">
-			<section>
-				<h2 class="text-4xl font-black mb-12 tracking-tight uppercase border-l-4 border-blueprint-gold pl-6">Codex // Protocolos</h2>
-				<ul class="grid grid-cols-1 md:grid-cols-2 gap-12 list-none p-0 m-0">
-					{
-						posts.map((post, index) => (
-							<li class={index === 0 ? "md:col-span-2 group" : "group"}>
-								<a href={`/blog/${post.id}/`} class="block no-underline">
-									{post.data.heroImage && (
-										<div class="overflow-hidden rounded-sm border border-white/10 mb-6 group-hover:border-blueprint-gold/50 transition-all duration-500 shadow-xl">
-											<Image 
-												width={index === 0 ? 1200 : 720} 
-												height={index === 0 ? 600 : 360} 
-												src={post.data.heroImage} 
-												alt="" 
-												class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100"
-											/>
-										</div>
-									)}
-									<div class="space-y-3">
-										<p class="text-blueprint-gold font-mono text-xs tracking-widest uppercase">
-											<FormattedDate date={post.data.pubDate} />
-										</p>
-										<h4 class={`font-black tracking-tight group-hover:text-blueprint-gold transition-colors duration-300 ${index === 0 ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"}`}>
-											{post.data.title}
-										</h4>
-										<p class="text-blueprint-gray font-mono text-sm line-clamp-2 opacity-60 group-hover:opacity-100 transition-opacity">
-											{post.data.description}
-										</p>
-									</div>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead
+      title={`Desde el jardín · ${SITE_NAME}`}
+      description="Conversaciones de laboratorio, experimentos y notas en evolución sobre construir con palanca siendo una sola persona."
+    />
+  </head>
+  <body class="bg-lab-canvas text-lab-ink">
+    <Header />
+
+    <main data-pagefind-body>
+      <!-- CABECERA -->
+      <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-14 md:py-16 px-6">
+        <BlueprintBackground variant="light" />
+        <div class="relative z-10 max-w-5xl mx-auto">
+          <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
+            Jardín Digital · Caja negra abierta
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
+            Desde el jardín
+          </h1>
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
+            Decisiones reales, experimentos y aprendizajes en evolución desde el laboratorio.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 text-xs font-mono text-lab-muted">
+            {
+              maturityStages.map((stage) => (
+                <span class="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true">{stage.emoji}</span>
+                  <strong class="text-lab-ink font-semibold">{stage.label}</strong>
+                  <span>— {stage.short}</span>
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ENTRADAS PUBLICADAS O ESTRENO MVA -->
+      <section class="py-14 px-6">
+        <div class="max-w-5xl mx-auto space-y-8">
+          {
+            posts.length > 0 ? (
+              <div class="lab-card rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-4 mb-6">
+                  <h2 class="text-2xl font-bold text-lab-ink m-0">
+                    Notas publicadas ({posts.length})
+                  </h2>
+                  <a
+                    href="/rss.xml"
+                    class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-coral-text hover:text-lab-ink no-underline"
+                  >
+                    RSS →
+                  </a>
+                </div>
+
+                <ul class="divide-y divide-lab-ink/8 list-none p-0 m-0">
+                  {posts.map((post) => {
+                    const stage =
+                      maturityLookup[post.data.maturity ?? "semilla"] ??
+                      maturityStages[0];
+                    return (
+                      <li>
+                        <a
+                          href={`/blog/${post.id}/`}
+                          class="py-5 first:pt-1 last:pb-0 flex flex-col md:flex-row md:items-baseline md:justify-between gap-3 group no-underline"
+                        >
+                          <div class="max-w-2xl">
+                            <div class="flex items-center gap-2.5 mb-2 font-mono text-[11px] uppercase tracking-wider">
+                              <span
+                                class={`inline-flex items-center gap-1 font-semibold px-2.5 py-0.5 border rounded-full ${stage.badgeClasses}`}
+                              >
+                                <span aria-hidden="true">{stage.emoji}</span>
+                                <span>{stage.label}</span>
+                              </span>
+                              <span class="text-lab-muted">
+                                <FormattedDate date={post.data.pubDate} />
+                              </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-lab-ink group-hover:text-lab-cobalt transition-colors mb-1">
+                              {post.data.title}
+                            </h3>
+                            <p class="text-sm text-lab-muted m-0">
+                              {post.data.description}
+                            </p>
+                          </div>
+                          {post.data.heroImage && (
+                            <Image
+                              width={160}
+                              height={90}
+                              src={post.data.heroImage}
+                              alt=""
+                              class="rounded-lg border border-lab-ink/10 object-cover shrink-0"
+                            />
+                          )}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : (
+              <div class="lab-card rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                  <div>
+                    <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
+                      Estreno del jardín
+                    </div>
+                    <h2 class="text-2xl font-bold text-lab-ink m-0">
+                      Primeras tres semillas en germinación
+                    </h2>
+                  </div>
+                  <a
+                    href="/rss.xml"
+                    class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-coral-text hover:text-lab-ink no-underline"
+                  >
+                    RSS →
+                  </a>
+                </div>
+
+                <div class="divide-y divide-lab-ink/8">
+                  {upcomingSeeds.map((seed) => (
+                    <article class="py-4 first:pt-1 last:pb-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-mono text-xs text-lab-cobalt">
+                          {seed.code}
+                        </span>
+                        <h3 class="text-base font-bold text-lab-ink m-0">
+                          {seed.title}
+                        </h3>
+                      </div>
+                      <span class="font-mono text-[11px] uppercase tracking-wider text-lab-coral-text shrink-0 pl-6 sm:pl-0">
+                        🌱 Próximamente
+                      </span>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+
+          <div class="lab-card rounded-xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm text-lab-muted m-0">
+              Recibe aviso cuando brote una nueva nota.
+            </p>
+            <div class="flex flex-wrap gap-5 font-mono text-xs font-semibold uppercase tracking-wider">
+              <a href="/#seguir" class="text-lab-cobalt hover:text-lab-ink no-underline">
+                Cartas desde el jardín →
+              </a>
+              <a href="/rss.xml" class="text-lab-coral-text hover:text-lab-ink no-underline">
+                RSS →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer variant="light" />
+  </body>
 </html>

@@ -2,6 +2,8 @@
 title: 'Manifiesto Semper Plus Ultra'
 description: 'Manifiesto Semper Plus Ultra'
 pubDate: '2026-05-24'
+visibility: 'draft'
+maturity: 'en-cultivo'
 ---
 
 # 🏛️ MANIFIESTO: SEMPER PLUS ULTRA

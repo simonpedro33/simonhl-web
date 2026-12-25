@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  /* Dark Blueprint tokens (preserved for C4 shadow landings & dark contrast blocks) */
   --color-blueprint-blue: #0F2B5C;
   --color-blueprint-blue-deep: #0A1E3F;
   --color-blueprint-white: #F5F5F0;
@@ -8,50 +9,74 @@
   --color-blueprint-gray: #8A9BB0;
   --color-blueprint-red: #8B1A1A;
 
-  --font-sans: "Atkinson", ui-sans-serif, system-ui, sans-serif;
+  /* SimonHL Lab — NASA / Cloudflare Light Blueprint System */
+  --color-lab-canvas: #F8FAFC;         /* Ergonomic off-white canvas */
+  --color-lab-paper: #FFFFFF;          /* Elevated cards, sticky nav & footer */
+  --color-lab-mist: #F1F5F9;           /* Subtle neutral surface */
+  --color-lab-ink: #0F1D40;            /* Deep Blueprint Navy ink */
+  --color-lab-ink-soft: #1E3263;       /* Secondary deep navy */
+  --color-lab-muted: #475569;          /* Readable slate copy */
+  --color-lab-cobalt: #1D70D8;         /* Primary Cobalt Blue (213°) */
+  --color-lab-cobalt-soft: #EAF3FF;    /* Cobalt light tint */
+  --color-lab-coral: #EA580C;          /* Complementary Coral/Orange spark (33°) */
+  --color-lab-coral-bright: #FB923C;   /* Coral highlight on dark / logo corner */
+  --color-lab-coral-soft: #FFF3EB;     /* Coral pill background */
+  --color-lab-coral-text: #C2410C;     /* WCAG AA accessible coral text */
+
+  --font-sans: "Atkinson", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 @layer base {
   body {
-    @apply bg-blueprint-blue text-blueprint-white font-sans antialiased selection:bg-blueprint-gold selection:text-blueprint-blue;
+    @apply bg-lab-canvas text-lab-ink font-sans antialiased selection:bg-lab-cobalt/15 selection:text-lab-ink;
     margin: 0;
     padding: 0;
     line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight text-blueprint-white;
-    line-height: 1.2;
+    @apply font-bold tracking-tight;
+    line-height: 1.15;
   }
 
   a {
-    @apply text-blueprint-gold hover:opacity-80 transition-opacity;
+    @apply text-lab-cobalt hover:text-lab-ink transition-colors;
   }
 
   pre {
-    @apply bg-blueprint-blue-deep border border-white/10 rounded-lg p-4 overflow-x-auto;
+    @apply bg-lab-canvas border border-lab-ink/12 rounded-lg p-4 overflow-x-auto text-lab-ink;
   }
 
   code {
-    @apply font-mono text-sm px-1.5 py-0.5 bg-white/10 rounded;
+    @apply font-mono text-sm px-1.5 py-0.5 bg-lab-ink/6 rounded;
   }
 
   blockquote {
-    @apply border-l-4 border-blueprint-gold pl-4 italic text-blueprint-gray;
+    @apply border-l-2 border-lab-coral pl-5 italic text-lab-muted;
   }
 
   hr {
-    @apply border-white/10 my-8;
+    @apply border-lab-ink/10 my-8;
   }
 }
 
 @layer components {
-  .prose {
-    @apply max-w-2xl mx-auto;
+  .lab-card {
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(15, 29, 64, 0.08), 0 1px 3px rgba(15, 29, 64, 0.03);
   }
-  
-  .prose p {
-    @apply mb-6 leading-relaxed;
+
+  .prose-lab {
+    @apply max-w-2xl mx-auto text-lab-ink;
+  }
+
+  .prose-lab p {
+    @apply mb-6 leading-relaxed text-lab-ink/90;
+  }
+
+  .prose-lab h2,
+  .prose-lab h3 {
+    @apply text-lab-ink mt-10 mb-4;
   }
 }

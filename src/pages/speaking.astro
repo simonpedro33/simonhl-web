@@ -1,0 +1,299 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BlueprintBackground from "../components/BlueprintBackground.astro";
+import { SITE_NAME } from "../consts";
+import "../styles/global.css";
+
+const speakerBio =
+  "Simón P. Hernández Leal es antropólogo, ingeniero de software y fundador de SimonHL, su laboratorio independiente de microempresas, sistemas y agentes de IA. Antes fundó y dirigió InterEncuentros (Parque Tecnológico Sartenejas), fue CEO de Giftinion (Wayra Telefónica, Start-Up Chile) y cofundador y CTO de NeeKids (premio Fundación Santillana en los enlightED Awards 2019). Hoy construye en público su Robot Army y artefactos abiertos para multiplicar el alcance de una sola persona.";
+
+const talkTopics = [
+  {
+    code: "01",
+    title:
+      "El laboratorio de una sola persona: operar con la capacidad de una organización usando software y agentes",
+    audience: "Aceleradoras y founders",
+    focus:
+      "Qué áreas sustituir con agentes especializados, qué decisiones conservar y cómo operar sin estructura pesada.",
+  },
+  {
+    code: "02",
+    title:
+      "Del prompt al Robot Army: agentes de IA con memoria en disco, datos soberanos y control humano",
+    audience: "Ingeniería y devs",
+    focus:
+      "Local Codex, SQLite soberano, Agent Skills, evaluaciones reproducibles y límites reales de autonomía.",
+  },
+  {
+    code: "03",
+    title:
+      "Hacer simple lo complejo: lo que la antropología ve en las personas que el software suele ignorar",
+    audience: "Producto e innovación",
+    focus:
+      "Cómo el criterio antropológico y la observación real evitan construir tecnología que nadie usa.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <BaseHead
+      title={`Speaker Kit · ${SITE_NAME}`}
+      description="Speaker Kit de Simón P. Hernández Leal: bio copiable en 1 clic, 3 temas de charla, idiomas y contacto directo."
+    />
+  </head>
+  <body class="bg-lab-canvas text-lab-ink">
+    <Header />
+
+    <main data-pagefind-body>
+      <!-- CABECERA -->
+      <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-14 md:py-16 px-6">
+        <BlueprintBackground variant="light" />
+        <div class="relative z-10 max-w-5xl mx-auto">
+          <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
+            Speaking · Charlas, paneles y podcasts
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
+            Speaker Kit
+          </h1>
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
+            Software independiente, agentes de IA aplicados y sistemas de apalancamiento personal.
+          </p>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-lab-ink/10 pt-4 text-sm">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                Correo
+              </div>
+              <a
+                href="mailto:simon@simonhl.com?subject=Invitaci%C3%B3n%20a%20charla%20%2F%20podcast%20%E2%80%94%20SimonHL"
+                class="font-mono font-semibold text-lab-cobalt hover:text-lab-ink no-underline break-all"
+              >
+                simon@simonhl.com
+              </a>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                Formatos
+              </div>
+              <div class="text-lab-ink">Charlas, paneles, podcasts y mentoría</div>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                Idiomas
+              </div>
+              <div class="text-lab-ink">Español e inglés</div>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                Modalidad
+              </div>
+              <div class="text-lab-ink">Remoto (global) y presencial</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-14 px-6">
+        <div class="max-w-5xl mx-auto space-y-8">
+          <!-- BIO COPIABLE EN 1 CLIC -->
+          <div id="bio" class="lab-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+              <div>
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
+                  01 · Lista para programa
+                </div>
+                <h2 class="text-2xl font-bold text-lab-ink m-0">
+                  Bio en 3.ª persona
+                </h2>
+              </div>
+              <button
+                type="button"
+                data-copy-trigger="speaker-bio"
+                class="shrink-0 bg-lab-cobalt hover:bg-lab-ink text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                Copiar bio en 1 clic
+              </button>
+            </div>
+
+            <blockquote
+              id="speaker-bio"
+              class="border-l-2 border-lab-coral pl-5 my-0 text-base not-italic text-lab-ink/90 leading-relaxed"
+            >
+              {speakerBio}
+            </blockquote>
+          </div>
+
+          <!-- 3 TEMAS DE CHARLA -->
+          <div id="temas" class="lab-card rounded-2xl p-6 sm:p-8">
+            <div class="mb-6">
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
+                02 · Repertorio
+              </div>
+              <h2 class="text-2xl font-bold text-lab-ink m-0">
+                Tres temas de charla
+              </h2>
+            </div>
+
+            <div class="divide-y divide-lab-ink/8">
+              {
+                talkTopics.map((topic) => (
+                  <article class="py-5 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[175px_1fr] gap-2 md:gap-8">
+                    <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text pt-0.5 font-semibold">
+                      {topic.code} · {topic.audience}
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-bold text-lab-ink mb-1 leading-snug">
+                        {topic.title}
+                      </h3>
+                      <p class="text-sm text-lab-muted leading-relaxed m-0 max-w-2xl">
+                        {topic.focus}
+                      </p>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- RECURSOS + ANTECEDENTE CEUTA 2023 -->
+          <div id="recursos" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article class="lab-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-coral-text mb-1.5 font-semibold">
+                  Antecedente · Ceuta 2023
+                </div>
+                <h3 class="text-base font-bold text-lab-ink mb-1">
+                  Charla IA y ChatGPT
+                </h3>
+                <p class="text-sm text-lab-muted m-0">
+                  Biblioteca Pública Adolfo Suárez (24/11/2023).
+                </p>
+              </div>
+              <a
+                href="https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              >
+                La Verdad de Ceuta ↗
+              </a>
+            </article>
+
+            <article class="lab-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-cobalt mb-1.5">
+                  Prensa y cartel
+                </div>
+                <h3 class="text-base font-bold text-lab-ink mb-1">
+                  Retrato en alta resolución
+                </h3>
+                <p class="text-sm text-lab-muted m-0">
+                  Disponible por solicitud directa mientras se carga la descarga.
+                </p>
+              </div>
+              <a
+                href="mailto:simon@simonhl.com?subject=Solicitud%20de%20retrato%20oficial%20%E2%80%94%20Speaker%20Kit"
+                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              >
+                Solicitar retrato →
+              </a>
+            </article>
+
+            <article class="lab-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-cobalt mb-1.5">
+                  Archivo abierto
+                </div>
+                <h3 class="text-base font-bold text-lab-ink mb-1">
+                  Presentaciones y decks
+                </h3>
+                <p class="text-sm text-lab-muted m-0">
+                  Repertorio en Google Slides en preparación.
+                </p>
+              </div>
+              <a
+                href="/artefactos/#presentaciones"
+                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              >
+                Ver en Artefactos →
+              </a>
+            </article>
+          </div>
+
+          <div class="lab-card rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p class="text-sm text-lab-ink m-0">
+              Para invitarme, envíame tema, audiencia y fecha tentativa.
+            </p>
+            <div class="flex flex-wrap gap-4 font-mono text-xs font-bold uppercase tracking-wider shrink-0">
+              <a
+                href="mailto:simon@simonhl.com?subject=Invitaci%C3%B3n%20a%20charla%20%2F%20podcast%20%E2%80%94%20SimonHL"
+                class="bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white px-5 py-2.5 rounded-lg no-underline transition-colors"
+              >
+                Escribir a simon@simonhl.com →
+              </a>
+              <a
+                href="/about/"
+                class="inline-flex items-center text-lab-ink hover:text-lab-cobalt no-underline"
+              >
+                Sobre mí →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer variant="light" />
+
+    <script is:inline>
+      function bindSpeakerCopyButtons() {
+        const buttons = document.querySelectorAll("[data-copy-trigger]");
+        buttons.forEach((button) => {
+          if (button.dataset.bound === "true") return;
+          button.dataset.bound = "true";
+
+          button.addEventListener("click", async () => {
+            const targetId = button.getAttribute("data-copy-trigger");
+            const sourceEl = targetId ? document.getElementById(targetId) : null;
+            if (!sourceEl) return;
+
+            const text = (sourceEl.textContent || "").trim();
+            const originalLabel = button.textContent || "Copiar";
+
+            try {
+              if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textarea);
+              }
+
+              button.textContent = "✓ Bio copiada";
+              setTimeout(() => {
+                button.textContent = originalLabel;
+              }, 2200);
+            } catch {
+              button.textContent = "Selecciona el texto";
+              setTimeout(() => {
+                button.textContent = originalLabel;
+              }, 2600);
+            }
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", bindSpeakerCopyButtons);
+      document.addEventListener("astro:page-load", bindSpeakerCopyButtons);
+    </script>
+  </body>
+</html>

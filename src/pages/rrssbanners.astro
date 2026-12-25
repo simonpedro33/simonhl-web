@@ -10,8 +10,10 @@ import "../styles/global.css";
 <html lang="es">
   <head>
     <BaseHead title={`404: Nodo No Encontrado // ${SITE_TITLE}`} description="Error 404: El recurso solicitado no existe en la arquitectura del sistema." />
+    <meta name="robots" content="noindex, nofollow" />
   </head>
   <body
+    data-pagefind-ignore
     class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue flex flex-col min-h-screen"
   >
     <Header />

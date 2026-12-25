@@ -14,6 +14,9 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			visibility: z.enum(['public', 'draft']).default('public'),
+			maturity: z.enum(['semilla', 'en-cultivo', 'perenne']).default('semilla'),
+			tags: z.array(z.string()).default([]),
 		}),
 });
 

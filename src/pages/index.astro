@@ -4,8 +4,6 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Newsletter from "../components/Newsletter.jsx";
-import BlueprintBackground from "../components/BlueprintBackground.astro";
-import LabFlaskIcon from "../components/LabFlaskIcon.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import "../styles/global.css";
 
@@ -14,21 +12,109 @@ const allProjects = (await getCollection("projects"))
   .sort((a, b) => a.data.order - b.data.order);
 
 const agents = allProjects.filter((entry) => entry.data.kind === "agent");
-const featuredAgents = agents.filter((entry) => entry.data.featured);
-const activeAgentsCount = agents.filter((a) => a.data.stage === "activo").length;
-const buildingAgentsCount = agents.filter(
-  (a) => a.data.stage === "en-construccion",
-).length;
+const activeAgents = agents.filter((a) => a.data.stage === "activo");
+const buildingAgents = agents.filter((a) => a.data.stage === "en-construccion");
+const systems = allProjects.filter((entry) => entry.data.kind === "system");
 
 const allArtifacts = (await getCollection("artifacts"))
   .filter((entry) => entry.data.visibility === "public")
   .sort((a, b) => a.data.order - b.data.order);
-
-const raafArtifact = allArtifacts.find((a) => a.data.anchor === "raaf");
-const menteLinealArtifact = allArtifacts.find(
-  (a) => a.data.anchor === "mente-lineal",
-);
 const booksCount = allArtifacts.filter((a) => a.data.kind === "book").length;
+
+const publicPosts = (
+  await getCollection("blog", ({ data }) => data.visibility === "public")
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const tier1Cards = [
+  {
+    name: "Klaus",
+    domain: "III · Intelectual",
+    status: "Activo",
+    oneLiner: "Segundo cerebro en disco: investigación, contraste y síntesis.",
+    metric: "Uso diario",
+    bars: [35, 50, 45, 70, 65, 85, 80, 95],
+    href: "/laboratorio/#robot-army",
+  },
+  {
+    name: "Nikko",
+    domain: "VIII · Institucional",
+    status: "Activo v0.2",
+    oneLiner: "Radar de subvenciones, premios y convocatorias sin ruido.",
+    metric: "5/5 fuentes",
+    bars: [20, 30, 45, 40, 60, 75, 70, 88],
+    href: "/laboratorio/#robot-army",
+  },
+  {
+    name: "Kotori",
+    domain: "IX · Social",
+    status: "Activo v0.3",
+    oneLiner: "Distribución editorial programada con ADN de voz propio.",
+    metric: "Studio + CLI",
+    bars: [15, 25, 40, 55, 50, 68, 82, 92],
+    href: "/laboratorio/#robot-army",
+  },
+  {
+    name: "Local Codex",
+    domain: "SYS-01 · Open Source",
+    status: "Público v1",
+    oneLiner: "Plantilla abierta de segundo cerebro en Markdown + Agent Skills.",
+    metric: "GitHub ↗",
+    bars: [30, 40, 52, 60, 64, 72, 78, 84],
+    href: "https://github.com/simonpedro33/localcodex",
+    external: true,
+  },
+];
+
+const tier2Items = [
+  { name: "Herakles", badge: "En obra", oneLiner: "Entrenamiento y recuperación." },
+  { name: "Mentor", badge: "En obra", oneLiner: "Calibración diaria de foco local." },
+  { name: "Gakko", badge: "En obra", oneLiner: "Memoria relacional y vínculos." },
+  { name: "Network Atlas", badge: "SQLite", oneLiner: "Bóveda relacional soberana." },
+  { name: "NeeKids", badge: "enlightED '19", oneLiner: "SaaS EdTech · Cofundador y CTO." },
+  { name: "+6 agentes", badge: "En cola", oneLiner: "Propósito, Autoridad, Tech, Finanzas…" },
+];
+
+const artifacts = [
+  {
+    tag: "Plantilla · 1 pantalla",
+    title: "RAAF",
+    oneLiner: "Cerrar cada sesión con resultado verificable.",
+    href: "/artefactos/#raaf",
+    cta: "Copiar →",
+  },
+  {
+    tag: "Protocolo · 4 pasos",
+    title: "Mente Lineal",
+    oneLiner: "Aparcar ideas laterales sin perder el foco.",
+    href: "/artefactos/#mente-lineal",
+    cta: "Ver →",
+  },
+  {
+    tag: "Biblioteca · GitHub",
+    title: `${booksCount} Libros abiertos`,
+    oneLiner: "Foco, oportunidad, demanda y resiliencia gratis.",
+    href: "/artefactos/#libros",
+    cta: "Leer →",
+  },
+];
+
+const upcomingSeeds = [
+  {
+    emoji: "🌱",
+    title: "Por qué rediseñé simonhl.com como laboratorio (y descarté la web de consultor)",
+    status: "Próximamente",
+  },
+  {
+    emoji: "🌱",
+    title: "Cómo le di memoria operativa persistente a mi IA (Local Codex + Klaus)",
+    status: "Próximamente",
+  },
+  {
+    emoji: "🌱",
+    title: "De 5 dólares en Google Cloud a 100 ilustraciones con Python y Gemini",
+    status: "Próximamente",
+  },
+];
 ---
 
 <!doctype html>
@@ -36,315 +122,350 @@ const booksCount = allArtifacts.filter((a) => a.data.kind === "book").length;
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   </head>
-  <body
-    class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
-  >
+  <body class="bg-lab-canvas text-lab-ink">
     <Header />
 
-    <main data-pagefind-body class="relative overflow-hidden">
-      <BlueprintBackground />
+    <div data-pagefind-body class="max-w-6xl mx-auto px-5 sm:px-8 py-10 lg:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-[315px_minmax(0,1fr)] xl:grid-cols-[335px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
 
-      <div class="relative z-10 max-w-5xl mx-auto px-6">
-        <!-- BLOQUE 1 · PRIMERA PANTALLA (HERO) -->
-        <section class="pt-16 pb-20 md:pt-24 md:pb-24 border-b border-white/10">
-          <div
-            class="inline-block font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-6 border border-blueprint-gold/30 bg-blueprint-gold/5 px-3.5 py-1.5 rounded-sm"
-          >
-            SimonHL · Simón P. Hernández Leal · Personal Venture Factory
-          </div>
-
-          <h1
-            class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-blueprint-white max-w-4xl mb-6 leading-[1.1]"
-          >
-            Construyo <span class="text-blueprint-gold">microempresas</span> en
-            un laboratorio<LabFlaskIcon
-              framed={false}
-              class="inline-block w-[0.82em] h-[0.82em] ml-1.5 mr-0.5 align-[-0.12em]"
-            /> de una sola persona.
-          </h1>
-
-          <p
-            class="text-lg sm:text-xl text-blueprint-gray max-w-3xl mb-10 leading-relaxed"
-          >
-            Soy antropólogo e ingeniero de software. Transformo procesos
-            complejos en sistemas simples, software y agentes de IA para
-            multiplicar el alcance de un constructor solitario.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-4 mb-10">
-            <a
-              href="/laboratorio/"
-              class="bg-blueprint-gold text-blueprint-blue px-7 py-4 rounded-sm font-mono font-bold text-xs sm:text-sm uppercase tracking-widest hover:brightness-110 transition-all shadow-[6px_6px_0px_0px_rgba(245,245,240,0.12)] active:translate-y-0.5 active:shadow-none no-underline"
-            >
-              Explorar el laboratorio →
-            </a>
-            <a
-              href="/artefactos/"
-              class="border border-white/25 bg-blueprint-blue-deep/60 text-blueprint-white px-7 py-4 rounded-sm font-mono font-bold text-xs sm:text-sm uppercase tracking-widest hover:border-blueprint-gold/60 hover:text-blueprint-gold transition-all no-underline"
-            >
-              Usar un artefacto →
-            </a>
-          </div>
-
-          <p
-            class="text-sm sm:text-base text-blueprint-gray/90 italic max-w-3xl border-l-2 border-blueprint-gold/40 pl-4 leading-relaxed"
-          >
-            Antes fundé y dirigí la Fundación Cultural InterEncuentros (Parque
-            Tecnológico Sartenejas), fui CEO de Giftinion (Wayra Telefónica,
-            Start-Up Chile) y cofundador y CTO de NeeKids (premio de Fundación
-            Santillana en los{" "}
-            <a
-              href="https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-blueprint-gold underline decoration-blueprint-gold/40 underline-offset-4 hover:decoration-blueprint-gold"
-            >
-              enlightED Awards 2019
-            </a>
-            ).
-          </p>
-        </section>
-
-        <!-- BLOQUE 2 · AHORA EN EL LABORATORIO (ROBOT ARMY) -->
-        <section class="py-16 md:py-20 border-b border-white/10">
-          <div
-            class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8"
-          >
-            <div>
-              <div
-                class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-              >
-                / 01 // Ahora en el laboratorio
-              </div>
-              <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white">
-                El Robot Army · {agents.length} agentes en construcción
-              </h2>
-            </div>
+        <!-- COLUMNA IZQUIERDA FIJA: IDENTIDAD + ONE-LINER + CTA + NEWSLETTER -->
+        <aside class="lg:sticky lg:top-24">
+          <div class="lab-card relative rounded-2xl p-6 overflow-hidden">
+            <!-- Dot-grid azul blueprint suave arriba -->
             <div
-              class="font-mono text-xs uppercase tracking-wider text-blueprint-gold border border-blueprint-gold/30 bg-blueprint-blue-deep px-3.5 py-2 rounded-sm self-start md:self-auto"
+              class="pointer-events-none absolute top-0 left-0 right-0 h-28"
+              style="background-image: radial-gradient(circle at 1px 1px, rgba(29, 112, 216, 0.16) 1px, transparent 0); background-size: 18px 18px; mask-image: linear-gradient(to bottom, black 15%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 15%, transparent 100%);"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Onda cobalto + coral sutil en esquina inferior derecha -->
+            <svg
+              class="pointer-events-none absolute -bottom-1 -right-1 w-40 h-28 opacity-80"
+              viewBox="0 0 160 112"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
             >
-              {activeAgentsCount} activos · {buildingAgentsCount} en construcción
-              · {agents.length} en total
+              <path d="M40 112C76 86 112 70 160 28V112H40Z" fill="#EAF3FF" />
+              <path d="M78 112C108 94 132 82 160 58V112H78Z" fill="#60A5FA" fill-opacity="0.28" />
+              <path d="M108 112C128 100 144 93 160 82V112H108Z" fill="#FB923C" fill-opacity="0.42" />
+            </svg>
+
+            <div class="relative z-10">
+              <div class="flex items-center gap-3.5 mb-5">
+                <img
+                  src="/simon-avatar.jpg"
+                  alt="Simón P. Hernández Leal"
+                  width="64"
+                  height="64"
+                  loading="eager"
+                  decoding="async"
+                  class="w-16 h-16 rounded-full object-cover shrink-0 ring-2 ring-white shadow-md border border-lab-ink/10"
+                />
+                <div>
+                  <div class="font-bold text-lg tracking-tight text-lab-ink leading-tight">
+                    Simón P. Hernández
+                  </div>
+                  <div class="inline-block font-mono text-[10px] uppercase tracking-wider text-lab-cobalt border border-lab-cobalt/30 bg-lab-cobalt-soft/70 px-2 py-0.5 rounded mt-1">
+                    Personal Venture Factory
+                  </div>
+                </div>
+              </div>
+
+              <h1 class="text-[23px] sm:text-[25px] font-black tracking-[-0.03em] leading-[1.15] text-lab-ink mb-3.5">
+                Construyo <span class="text-lab-cobalt">microempresas</span> en un laboratorio de una sola persona.
+              </h1>
+
+              <p class="text-sm text-lab-muted leading-relaxed mb-3">
+                Antropólogo e ingeniero de software. Opero solo con <strong class="text-lab-ink font-semibold tabular-nums">{agents.length} agentes</strong> de IA y sistemas abiertos.
+              </p>
+
+              <p class="text-xs text-lab-muted leading-relaxed mb-5 pt-3 border-t border-lab-ink/10">
+                Antes: <strong class="text-lab-ink font-semibold">3 proyectos</strong>, <strong class="text-lab-ink font-semibold tabular-nums">+150k USD</strong> (Wayra, Start-Up Chile, CORFO),{" "}
+                <a
+                  href="https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-lab-cobalt font-semibold underline decoration-lab-cobalt/30 underline-offset-2 hover:decoration-lab-cobalt"
+                >
+                  enlightED '19
+                </a>
+                , Stellantis e Inditex.
+              </p>
+
+              <div class="flex flex-col gap-2 mb-5">
+                <a
+                  href="/laboratorio/"
+                  class="w-full text-center px-4 py-2.5 rounded-lg bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white font-mono text-xs font-bold uppercase tracking-wider no-underline transition-colors"
+                >
+                  Explorar el laboratorio →
+                </a>
+                <a
+                  href="/artefactos/"
+                  class="w-full text-center px-4 py-2 rounded-lg bg-white hover:bg-lab-cobalt-soft/70 text-lab-ink border border-lab-ink/16 font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
+                >
+                  Usar un artefacto →
+                </a>
+              </div>
+
+              <div class="mb-4 pt-4 border-t border-lab-ink/10">
+                <Newsletter client:load compact={true} />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[11px]">
+                <a href="https://www.linkedin.com/in/simonloyal/" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline">LinkedIn</a>
+                <a href="https://x.com/SimonLoyal" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline">X</a>
+                <a href="https://bsky.app/profile/simonloyal.bsky.social" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline">Bluesky</a>
+                <a href="https://mastodon.social/@simonloyal" target="_blank" rel="me noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline">Mastodon</a>
+                <a href="https://github.com/simonpedro33" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline">GitHub</a>
+                <a href="/rss.xml" class="text-lab-coral-text font-semibold hover:underline no-underline">RSS</a>
+              </div>
             </div>
           </div>
+        </aside>
 
-          <p class="text-blueprint-gray text-base sm:text-lg max-w-3xl mb-10">
-            Estoy construyendo doce agentes especializados —uno por cada área
-            clave de operación y autonomía— para que una sola persona cuente con
-            la capacidad de una organización completa.
-          </p>
+        <!-- COLUMNA DERECHA: STREAM BENTO -->
+        <main class="space-y-8">
+          <!-- 1. BARRA PILL DE MÉTRICAS -->
+          <section class="lab-card flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 rounded-xl">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm tabular-nums">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-lab-coral"></span>
+                <strong class="font-bold text-lab-ink">{activeAgents.length} activos</strong>
+                <span class="text-lab-muted">/ {agents.length} agentes</span>
+              </span>
+              <span class="text-lab-ink/15 hidden sm:inline">|</span>
+              <span>
+                <strong class="font-bold text-lab-ink">{systems.length}</strong>
+                <span class="text-lab-muted"> sistemas</span>
+              </span>
+              <span class="text-lab-ink/15 hidden sm:inline">|</span>
+              <span>
+                <strong class="font-bold text-lab-ink">{booksCount}</strong>
+                <span class="text-lab-muted"> libros abiertos</span>
+              </span>
+              <span class="text-lab-ink/15 hidden sm:inline">|</span>
+              <span>
+                <strong class="font-bold text-lab-cobalt">+150k USD</strong>
+                <span class="text-lab-muted"> en programas</span>
+              </span>
+            </div>
+            <a href="/laboratorio/" class="font-mono text-xs font-semibold text-lab-cobalt hover:text-lab-ink no-underline">
+              Matriz completa →
+            </a>
+          </section>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {
-              featuredAgents.map((agent) => (
-                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
-                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
-                  <div>
-                    <div class="flex items-center justify-between gap-2 mb-4 font-mono text-[11px] uppercase tracking-wider">
-                      <span class="text-blueprint-gray">
-                        {agent.data.roman} · {agent.data.domain}
-                      </span>
-                      <span class="px-2 py-0.5 border border-blueprint-gold/40 bg-blueprint-gold/10 text-blueprint-gold font-bold">
-                        {agent.data.stageLabel}
+          <!-- 2. BENTO TIER 1: ACTIVOS EN OPERACIÓN -->
+          <section>
+            <div class="flex items-baseline justify-between mb-3.5">
+              <h2 class="text-xs font-mono uppercase tracking-[0.14em] text-lab-muted m-0">
+                En operación ahora · Robot Army &amp; Core
+              </h2>
+              <span class="font-mono text-xs text-lab-muted tabular-nums">
+                {activeAgents.length} activos · {buildingAgents.length} en obra
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {
+                tier1Cards.map((card) => (
+                  <a
+                    href={card.href}
+                    target={card.external ? "_blank" : undefined}
+                    rel={card.external ? "noopener noreferrer" : undefined}
+                    class="lab-card group block rounded-2xl p-5 no-underline transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-lab-cobalt-soft text-lab-cobalt font-mono text-[11px] font-bold group-hover:bg-lab-cobalt group-hover:text-white transition-colors">
+                          {card.name.slice(0, 2).toUpperCase()}
+                        </span>
+                        <div>
+                          <div class="font-bold text-base text-lab-ink group-hover:text-lab-cobalt transition-colors leading-tight">
+                            {card.name}
+                          </div>
+                          <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted">
+                            {card.domain}
+                          </div>
+                        </div>
+                      </div>
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold tabular-nums bg-lab-coral-soft border border-lab-coral/35 text-lab-coral-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-lab-coral"></span>
+                        {card.status}
                       </span>
                     </div>
-                    <h3 class="text-xl font-black text-blueprint-white mb-2">
-                      {agent.data.title}
-                    </h3>
-                    <p class="text-sm text-blueprint-gray leading-relaxed m-0">
-                      {agent.data.homeSummary ?? agent.data.description}
+
+                    <p class="text-sm text-lab-muted leading-snug mb-4 m-0">
+                      {card.oneLiner}
                     </p>
+
+                    <div class="flex items-end justify-between gap-3 pt-2 border-t border-lab-ink/6">
+                      <div class="flex items-end gap-1 h-4" aria-hidden="true">
+                        {card.bars.map((h, i) => (
+                          <span
+                            class={`w-2 rounded-t-[2px] transition-colors ${i === card.bars.length - 1 ? "bg-lab-coral" : "bg-lab-cobalt/20 group-hover:bg-lab-cobalt/35"}`}
+                            style={`height: ${Math.max(20, h)}%`}
+                          />
+                        ))}
+                      </div>
+                      <span class="font-mono text-[11px] text-lab-muted group-hover:text-lab-cobalt transition-colors">
+                        {card.metric}
+                      </span>
+                    </div>
+                  </a>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 3. TIER 2 COMPACTO SIN CAJAS -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-4">
+            {
+              tier2Items.map((item) => (
+                <div class="border-t border-lab-ink/12 pt-3">
+                  <div class="flex items-center justify-between gap-2 mb-0.5">
+                    <span class="font-semibold text-sm text-lab-ink">
+                      {item.name}
+                    </span>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-lab-ink/10 text-lab-muted">
+                      {item.badge}
+                    </span>
                   </div>
-                </article>
+                  <p class="text-xs text-lab-muted leading-snug m-0">
+                    {item.oneLiner}
+                  </p>
+                </div>
               ))
             }
-          </div>
+          </section>
 
-          <a
-            href="/laboratorio/"
-            class="inline-flex items-center font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
-          >
-            Ver los {agents.length} agentes del Robot Army →
-          </a>
-        </section>
-
-        <!-- BLOQUE 3 · ARTEFACTOS QUE PUEDES USAR HOY -->
-        <section class="py-16 md:py-20 border-b border-white/10">
-          <div
-            class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-          >
-            / 02 // Core público
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-3">
-            Artefactos abiertos
-          </h2>
-          <p class="text-blueprint-gray text-base sm:text-lg max-w-3xl mb-10">
-            Métodos, plantillas y libros producidos en el laboratorio. Libres
-            para leer, copiar y usar sin registro.
-          </p>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {
-              raafArtifact && (
-                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
-                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
-                  <div>
-                    <div class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3">
-                      Método · Plantilla
-                    </div>
-                    <h3 class="text-xl font-black text-blueprint-white mb-2">
-                      {raafArtifact.data.title}
-                    </h3>
-                    <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
-                      {raafArtifact.data.description}
-                    </p>
-                  </div>
-                  <a
-                    href="/artefactos/#raaf"
-                    class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
-                  >
-                    Copiar plantilla →
-                  </a>
-                </article>
-              )
-            }
-
-            {
-              menteLinealArtifact && (
-                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
-                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
-                  <div>
-                    <div class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3">
-                      Protocolo operativo
-                    </div>
-                    <h3 class="text-xl font-black text-blueprint-white mb-2">
-                      {menteLinealArtifact.data.title}
-                    </h3>
-                    <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
-                      {menteLinealArtifact.data.description}
-                    </p>
-                  </div>
-                  <a
-                    href="/artefactos/#mente-lineal"
-                    class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
-                  >
-                    Ver protocolo →
-                  </a>
-                </article>
-              )
-            }
-
-            <article
-              class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between"
-            >
-              <div
-                class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300"
-              >
+          <!-- 4. ANCLA BLUEPRINT NAVY: LA TESIS -->
+          <section class="relative overflow-hidden rounded-2xl bg-lab-ink text-white p-7 sm:p-8">
+            <div
+              class="absolute inset-0 opacity-12 pointer-events-none"
+              style="background-image: radial-gradient(circle, #FFFFFF 1px, transparent 1px); background-size: 28px 28px;"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="pointer-events-none absolute -bottom-10 -right-10 w-56 h-56 rounded-full opacity-25 blur-2xl"
+              style="background: radial-gradient(circle, #1D70D8 0%, #FB923C 75%, transparent 100%);"
+              aria-hidden="true"
+            ></div>
+            <div class="relative z-10">
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-coral-bright mb-2.5">
+                La pregunta que investigo
               </div>
-              <div>
-                <div
-                  class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3"
-                >
-                  Biblioteca abierta
-                </div>
-                <h3 class="text-xl font-black text-blueprint-white mb-2">
-                  {booksCount} Libros abiertos
-                </h3>
-                <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
-                  <em>Tribus Enfocadas</em>, <em>Aterriza tu oportunidad</em>,{" "}
-                  <em>Aterriza la demanda</em> y{" "}
-                  <em>Motivación en Tiempos Difíciles</em> disponibles gratis en
-                  GitHub.
-                </p>
-              </div>
+              <p class="text-xl sm:text-2xl font-semibold leading-snug tracking-tight text-white mb-4 max-w-2xl">
+                «¿Cómo logra una sola persona —con software, sistemas y agentes— la capacidad operativa que antes requería una organización entera?»
+              </p>
               <a
-                href="/artefactos/#libros"
-                class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
+                href="/blog/"
+                class="font-mono text-xs font-bold uppercase tracking-widest text-lab-coral-bright hover:text-white no-underline transition-colors"
               >
-                Explorar libros →
+                Abrir caja negra en Desde el jardín →
               </a>
-            </article>
-          </div>
-        </section>
-
-        <!-- BLOQUE 4 · LA PREGUNTA QUE INVESTIGO -->
-        <section class="py-16 md:py-20 border-b border-white/10">
-          <div
-            class="bg-blueprint-blue-deep border border-white/10 p-8 sm:p-10 rounded-sm relative group"
-          >
-            <div
-              class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blueprint-gold/30 group-hover:border-blueprint-gold transition-colors duration-300"
-            >
             </div>
-            <div
-              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-4"
-            >
-              / 03 // La tesis del laboratorio
+          </section>
+
+          <!-- 5. ARTEFACTOS ABIERTOS -->
+          <section>
+            <div class="flex items-baseline justify-between mb-3.5">
+              <h2 class="text-xs font-mono uppercase tracking-[0.14em] text-lab-muted m-0">
+                Artefactos abiertos · Sin registro
+              </h2>
+              <a href="/artefactos/" class="font-mono text-xs font-semibold text-lab-cobalt hover:text-lab-ink no-underline">
+                Ver todos →
+              </a>
             </div>
-            <blockquote
-              class="border-l-4 border-blueprint-gold pl-5 sm:pl-6 my-0 mb-6 text-xl sm:text-2xl font-bold not-italic text-blueprint-white leading-snug"
-            >
-              «¿Cómo logra una sola persona —con software, sistemas y agentes—
-              la capacidad operativa que antes requería una organización
-              entera?»
-            </blockquote>
-            <p class="text-blueprint-gray text-base max-w-3xl mb-6">
-              Cada semana documento los hallazgos, decisiones y experimentos
-              reales detrás de esta pregunta en conversaciones destiladas desde
-              el laboratorio.
-            </p>
-            <a
-              href="/blog/"
-              class="inline-flex items-center font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
-            >
-              Entrar en Desde el jardín →
-            </a>
-          </div>
-        </section>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {
+                artifacts.map((art) => (
+                  <a
+                    href={art.href}
+                    class="lab-card group rounded-xl p-4 no-underline transition-all hover:-translate-y-0.5 flex flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted mb-1">
+                        {art.tag}
+                      </div>
+                      <div class="font-bold text-base text-lab-ink group-hover:text-lab-cobalt transition-colors mb-1">
+                        {art.title}
+                      </div>
+                      <p class="text-xs text-lab-muted leading-snug m-0">
+                        {art.oneLiner}
+                      </p>
+                    </div>
+                    <span class="font-mono text-xs font-semibold text-lab-cobalt">
+                      {art.cta}
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+          </section>
 
-        <!-- BLOQUE 5 · DE DÓNDE VIENE EL LABORATORIO -->
-        <section class="py-16 md:py-20 border-b border-white/10">
-          <div
-            class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-          >
-            / 04 // Origen y recorrido
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-5">
-            Trayectoria en tres etapas
-          </h2>
-          <p
-            class="text-blueprint-gray text-base sm:text-lg max-w-3xl leading-relaxed mb-8"
-          >
-            Empecé estudiando cómo deciden y actúan las personas (Antropología,
-            UCV). Fundé y dirigí tres proyectos en Venezuela, Chile y España
-            —InterEncuentros, Giftinion y NeeKids— respaldados por programas
-            como Wayra, Start-Up Chile, CORFO e ICEX. Después pasé cuatro años
-            en ingeniería de software en Europa en compañías como Stellantis e
-            Inditex antes de abrir mi propio laboratorio independiente.
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <a
-              href="/about/"
-              class="border border-white/25 bg-blueprint-blue-deep text-blueprint-white px-6 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:border-blueprint-gold/60 hover:text-blueprint-gold transition-colors no-underline"
-            >
-              Leer mi historia →
-            </a>
-            <a
-              href="/speaking/"
-              class="border border-white/25 bg-blueprint-blue-deep text-blueprint-white px-6 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:border-blueprint-gold/60 hover:text-blueprint-gold transition-colors no-underline"
-            >
-              Speaker Kit →
-            </a>
-          </div>
-        </section>
+          <!-- 6. DESDE EL JARDÍN (1 LÍNEA POR ENTRADA) -->
+          <section class="lab-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-baseline justify-between mb-3">
+              <h2 class="text-xs font-mono uppercase tracking-[0.14em] text-lab-muted m-0">
+                Desde el jardín · {publicPosts.length > 0 ? "Notas recientes" : "Próximas semillas"}
+              </h2>
+              <a href="/blog/" class="font-mono text-xs font-semibold text-lab-cobalt hover:text-lab-ink no-underline">
+                Ir al jardín →
+              </a>
+            </div>
+            <div class="divide-y divide-lab-ink/8">
+              {
+                publicPosts.length > 0
+                  ? publicPosts.slice(0, 5).map((post) => (
+                      <a
+                        href={`/blog/${post.id}/`}
+                        class="py-3 first:pt-1 last:pb-0 flex items-baseline justify-between gap-4 no-underline group"
+                      >
+                        <span class="text-sm font-medium text-lab-ink group-hover:text-lab-cobalt transition-colors">
+                          {post.data.title}
+                        </span>
+                        <span class="font-mono text-[11px] text-lab-muted shrink-0">
+                          Leer →
+                        </span>
+                      </a>
+                    ))
+                  : upcomingSeeds.map((item) => (
+                      <div class="py-3 first:pt-1 last:pb-0 flex items-baseline justify-between gap-4">
+                        <span class="text-sm font-medium text-lab-ink">
+                          <span class="mr-2" aria-hidden="true">{item.emoji}</span>
+                          {item.title}
+                        </span>
+                        <span class="font-mono text-[11px] text-lab-coral-text shrink-0">
+                          {item.status}
+                        </span>
+                      </div>
+                    ))
+              }
+            </div>
+          </section>
 
-        <!-- BLOQUE 6 · SEGUIR EL LABORATORIO (/#seguir) -->
-        <div class="py-16 md:py-20">
-          <Newsletter client:load />
-        </div>
+          <!-- 7. CIERRE SPEAKING / PRENSA -->
+          <section class="lab-card rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <span class="text-lab-ink">
+              ¿Charla, podcast o aceleradora?{" "}
+              <a href="mailto:simon@simonhl.com" class="font-mono font-semibold text-lab-cobalt no-underline hover:underline">
+                simon@simonhl.com
+              </a>
+            </span>
+            <div class="flex gap-4 font-mono uppercase tracking-wider">
+              <a href="/speaking/" class="text-lab-coral-text font-semibold hover:text-lab-ink no-underline">
+                Speaker Kit →
+              </a>
+              <a href="/about/" class="text-lab-ink hover:text-lab-cobalt no-underline">
+                Prensa verificada →
+              </a>
+            </div>
+          </section>
+        </main>
       </div>
-    </main>
+    </div>
 
-    <Footer />
+    <Footer variant="light" />
   </body>
 </html>

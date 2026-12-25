@@ -1,18 +1,37 @@
 ---
 // src/components/Logo.astro
-import LabFlaskIcon from "./LabFlaskIcon.astro";
+import LabMark from "./LabMark.astro";
+
+interface Props {
+  variant?: "light" | "dark";
+}
+
+const { variant = "light" } = Astro.props;
 ---
 
 <div class="inline-flex items-center gap-2.5 group select-none">
-  <LabFlaskIcon
-    size={32}
-    framed={true}
-    class="shrink-0 transition-transform duration-200 group-hover:scale-[1.04]"
+  <LabMark
+    size={36}
+    class="shrink-0 rounded-[8px] transition-transform duration-200 group-hover:scale-[1.04]"
   />
 
-  <span
-    class="font-mono font-bold text-lg sm:text-xl tracking-tight text-blueprint-white leading-none"
-  >
-    Simon<span class="text-blueprint-gold">HL</span>
-  </span>
+  <div class="flex flex-col leading-none">
+    <span
+      class={`font-black text-[19px] tracking-tight ${
+        variant === "dark" ? "text-blueprint-white" : "text-lab-ink"
+      }`}
+    >
+      Simon<span
+        class={variant === "dark" ? "text-blueprint-gold" : "text-lab-cobalt"}
+        >HL</span
+      >
+    </span>
+    <span
+      class={`font-mono text-[9px] font-bold uppercase tracking-[0.22em] mt-0.5 ${
+        variant === "dark" ? "text-lab-coral-bright" : "text-lab-coral"
+      }`}
+    >
+      Venture Lab
+    </span>
+  </div>
 </div>

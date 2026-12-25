@@ -1,0 +1,18 @@
+---
+interface Props {
+  size?: number | string;
+  class?: string;
+}
+
+const { size = 36, class: className = "" } = Astro.props;
+---
+
+<img
+  src="/brand-wolf.png"
+  alt="SimonHL Venture Lab"
+  width={size}
+  height={size}
+  loading="eager"
+  decoding="async"
+  class={`object-cover ${className}`}
+/>

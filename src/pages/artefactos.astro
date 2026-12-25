@@ -24,64 +24,43 @@ const books = publicArtifacts.filter((entry) => entry.data.kind === "book");
 const raafFields = [
   {
     code: "R",
-    name: "Resultado buscado",
-    prompt: "Cuando termine esta sesión, ¿qué habrá cambiado para alguien?",
-    example:
-      "Un fundador o lector decide en 30 segundos si el laboratorio le aporta valor práctico sin pedir una llamada.",
+    name: "Resultado",
+    prompt: "¿Qué habrá cambiado para alguien al cerrar la sesión?",
+    example: "Un lector entiende el laboratorio en 30 segundos sin pedir llamada.",
   },
   {
     code: "A",
-    name: "Acción habilitada",
-    prompt: "¿Qué podrá hacer esa persona que hoy le cuesta hacer?",
-    example:
-      "Copia una plantilla o revisa el estado real de un agente del Robot Army.",
+    name: "Acción",
+    prompt: "¿Qué podrá hacer que hoy le cuesta hacer?",
+    example: "Copiar una plantilla o revisar el estado real de un agente.",
   },
   {
     code: "A",
     name: "Artefacto",
     prompt: "¿Qué pieza mínima necesita para intentarlo?",
-    example:
-      "Portada y páginas de /laboratorio/ y /artefactos/ con ejemplos completos y estados honestos.",
+    example: "Portada, /laboratorio/ y /artefactos/ con estados honestos.",
   },
   {
     code: "F",
     name: "Feedback",
-    prompt:
-      "¿Qué observaré al usarla para decidir si la conservo, cambio o retiro?",
-    example:
-      "Observar si tras 30 segundos recuerda una creación propia y encuentra algo útil sin ayuda.",
+    prompt: "¿Qué observaré para conservarlo, cambiarlo o retirarlo?",
+    example: "Si tras 30 segundos recuerda una creación y encuentra algo útil.",
   },
 ];
 
 const menteLinealSteps = [
-  {
-    num: "01",
-    name: "Trazo",
-    text: "Fijar un único resultado principal y el primer movimiento concreto antes de empezar.",
-  },
-  {
-    num: "02",
-    name: "Ejecuto",
-    text: "Recorrer esa sola línea con energía acotada (WIP = 1).",
-  },
-  {
-    num: "03",
-    name: "Capturo",
-    text: "Cuando aparece una idea lateral brillante, filtrarla con una pregunta («¿Acerca el resultado de hoy o abre otra línea?»), anotarla en una frase fuera del foco (Not Today, no Nunca) y no desarrollarla en ese momento.",
-  },
-  {
-    num: "04",
-    name: "Regreso",
-    text: "Volver de inmediato al cauce sin culpa ni fricción.",
-  },
+  { num: "01", name: "Trazo", text: "1 resultado principal y 1 primer movimiento." },
+  { num: "02", name: "Ejecuto", text: "Una sola línea activa (WIP = 1)." },
+  { num: "03", name: "Capturo", text: "Anota desvíos en 1 frase (Not Today, no Nunca)." },
+  { num: "04", name: "Regreso", text: "Vuelve al cauce al instante y sin culpa." },
 ];
 
 const upcomingSlides = [
   "Tesis de Antropología de la Muerte (UCV)",
   "El Reloj de Productividad",
-  "Consumer Landing (Customer Discovery / Aterriza la Demanda)",
+  "Consumer Landing (Customer Discovery)",
   "NeeKids (EdTech e impacto social)",
-  "Giftinion (Investigación de mercados gamificada)",
+  "Giftinion (Investigación gamificada)",
 ];
 ---
 
@@ -90,130 +69,86 @@ const upcomingSlides = [
   <head>
     <BaseHead
       title={`Artefactos · ${SITE_NAME}`}
-      description="Métodos, plantillas, manifiestos y libros producidos en el laboratorio. Libres para leer, copiar y usar."
+      description="Métodos, plantillas y libros abiertos del laboratorio. Libres para leer, copiar y usar."
     />
   </head>
-  <body
-    class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
-  >
+  <body class="bg-lab-canvas text-lab-ink">
     <Header />
 
-    <main data-pagefind-body class="relative overflow-hidden py-16 md:py-20 px-6">
-      <BlueprintBackground />
-
-      <div class="relative z-10 max-w-5xl mx-auto">
-        <!-- CABECERA -->
-        <header class="pb-12 border-b border-white/10">
-          <div
-            class="font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-3"
-          >
-            / Artefactos // Core público
+    <main data-pagefind-body>
+      <!-- CABECERA -->
+      <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-14 md:py-16 px-6">
+        <BlueprintBackground variant="light" />
+        <div class="relative z-10 max-w-5xl mx-auto">
+          <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
+            Artefactos · Core público
           </div>
-          <h1
-            class="text-4xl sm:text-5xl font-black tracking-tight text-blueprint-white mb-4"
-          >
+          <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
             Artefactos
           </h1>
-          <p class="text-lg sm:text-xl text-blueprint-gray max-w-3xl mb-8">
-            Métodos, plantillas, manifiestos y libros producidos en el
-            laboratorio. Libres para leer, copiar y usar.
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
+            Métodos, plantillas y libros del laboratorio. Libres para copiar sin registro.
           </p>
 
-          <!-- Navegación rápida interna -->
           <nav
             aria-label="Secciones de Artefactos"
-            class="flex flex-wrap gap-2.5 font-mono text-xs uppercase tracking-widest"
+            class="flex flex-wrap gap-5 border-t border-lab-ink/10 pt-4 font-mono text-xs uppercase tracking-wider"
           >
-            <a
-              href="#raaf"
-              class="px-3.5 py-2 border border-blueprint-gold/40 bg-blueprint-blue-deep text-blueprint-gold hover:bg-blueprint-gold hover:text-blueprint-blue transition-colors rounded-sm no-underline"
-            >
+            <a href="#raaf" class="text-lab-cobalt hover:text-lab-ink no-underline font-semibold">
               01 · RAAF
             </a>
-            <a
-              href="#mente-lineal"
-              class="px-3.5 py-2 border border-white/15 bg-blueprint-blue-deep text-blueprint-white hover:border-blueprint-gold hover:text-blueprint-gold transition-colors rounded-sm no-underline"
-            >
+            <a href="#mente-lineal" class="text-lab-muted hover:text-lab-ink no-underline">
               02 · Mente Lineal
             </a>
-            <a
-              href="#libros"
-              class="px-3.5 py-2 border border-white/15 bg-blueprint-blue-deep text-blueprint-white hover:border-blueprint-gold hover:text-blueprint-gold transition-colors rounded-sm no-underline"
-            >
+            <a href="#libros" class="text-lab-muted hover:text-lab-ink no-underline">
               03 · Libros ({books.length})
             </a>
-            <a
-              href="#presentaciones"
-              class="px-3.5 py-2 border border-white/15 bg-blueprint-blue-deep text-blueprint-gray hover:border-blueprint-gold hover:text-blueprint-gold transition-colors rounded-sm no-underline"
-            >
-              04 · Presentaciones y Manifiesto
+            <a href="#presentaciones" class="text-lab-muted hover:text-lab-ink no-underline">
+              04 · Presentaciones
             </a>
           </nav>
-        </header>
+        </div>
+      </section>
 
-        <!-- BLOQUE 1 · MÉTODOS Y PLANTILLAS (LOTE DÍA 1) -->
-        <section class="py-14 md:py-16 border-b border-white/10 space-y-12">
-          <div>
-            <div
-              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-            >
-              / Bloque 1 // Métodos y plantillas
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white m-0">
-              Herramientas operativas listas para copiar
-            </h2>
-          </div>
-
+      <!-- BLOQUE 1 · PLANTILLAS -->
+      <section class="py-14 md:py-16 px-6">
+        <div class="max-w-5xl mx-auto space-y-6">
           <!-- 1.1 RAAF -->
-          <article
-            id="raaf"
-            class="scroll-mt-24 bg-blueprint-blue-deep border border-white/10 p-7 sm:p-10 rounded-sm relative group"
-          >
-            <div
-              class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blueprint-gold/30 group-hover:border-blueprint-gold transition-colors duration-300"
-            >
-            </div>
-
-            <div
-              class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6"
-            >
+          <article id="raaf" class="scroll-mt-24 lab-card rounded-2xl p-7 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
               <div>
-                <div
-                  class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
-                >
-                  1.1 · Plantilla en 1 pantalla
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
+                  01 · Plantilla en 1 pantalla
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
-                  RAAF — Cómo terminar una sesión con algo usable y verificable
-                </h3>
-                <p class="text-blueprint-gray max-w-2xl m-0">
-                  Una ficha de cuatro campos que cabe en una pantalla para
-                  evitar producir documentos que nadie usa.
+                <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-1">
+                  RAAF
+                </h2>
+                <p class="text-sm text-lab-muted m-0">
+                  Cuatro campos para cerrar cualquier sesión con algo usable y verificable.
                 </p>
               </div>
               <button
                 type="button"
                 data-copy-trigger="raaf-template"
-                class="shrink-0 bg-blueprint-gold text-blueprint-blue px-5 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                class="shrink-0 bg-lab-cobalt hover:bg-lab-ink text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
-                Copiar plantilla en Markdown
+                Copiar Markdown
               </button>
             </div>
 
-            <!-- 4 campos de la ficha RAAF -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
               {
                 raafFields.map((field) => (
-                  <div class="bg-blueprint-blue/70 border border-white/10 p-5 rounded-sm">
-                    <div class="flex items-center gap-2.5 mb-2">
-                      <span class="inline-flex items-center justify-center w-6 h-6 font-mono text-xs font-bold bg-blueprint-gold/15 text-blueprint-gold border border-blueprint-gold/40 rounded-sm">
+                  <div class="border-t border-lab-ink/12 pt-3.5">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="font-mono text-xs font-bold text-lab-coral-text">
                         {field.code}
                       </span>
-                      <h4 class="text-base font-bold text-blueprint-white m-0">
+                      <h3 class="text-sm font-bold text-lab-ink m-0">
                         {field.name}
-                      </h4>
+                      </h3>
                     </div>
-                    <p class="text-sm text-blueprint-gray leading-relaxed m-0">
+                    <p class="text-sm text-lab-muted leading-snug m-0">
                       {field.prompt}
                     </p>
                   </div>
@@ -221,71 +156,47 @@ const upcomingSlides = [
               }
             </div>
 
-            <!-- Ejemplo real en SimonHL -->
-            <div class="border border-white/10 rounded-sm overflow-hidden mb-6">
-              <div
-                class="bg-white/[0.04] px-4 py-3 border-b border-white/10 font-mono text-xs uppercase tracking-widest text-blueprint-gold"
-              >
-                Ejemplo real en SimonHL · Respuesta de trabajo
-              </div>
-              <div class="divide-y divide-white/10 text-sm">
-                {
-                  raafFields.map((field) => (
-                    <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 md:gap-6 px-4 py-3.5">
-                      <div class="font-bold text-blueprint-white">
-                        {field.name}
-                      </div>
-                      <div class="text-blueprint-gray leading-relaxed">
-                        {field.example}
-                      </div>
-                    </div>
-                  ))
-                }
-              </div>
+            <div class="border-t border-lab-ink/10 pt-4">
+              <details>
+                <summary class="cursor-pointer font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink select-none">
+                  Ver ejemplo real + Markdown en bruto
+                </summary>
+                <div class="mt-4 space-y-4">
+                  <div class="divide-y divide-lab-ink/10 border border-lab-ink/10 rounded-lg text-sm bg-lab-canvas">
+                    {
+                      raafFields.map((field) => (
+                        <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 px-4 py-2.5">
+                          <span class="font-semibold text-lab-ink">{field.name}</span>
+                          <span class="text-lab-muted">{field.example}</span>
+                        </div>
+                      ))
+                    }
+                  </div>
+                  {
+                    raaf?.data.copyableMarkdown && (
+                      <pre
+                        id="raaf-template"
+                        class="text-xs font-mono whitespace-pre-wrap m-0"
+                      >{raaf.data.copyableMarkdown.trim()}</pre>
+                    )
+                  }
+                </div>
+              </details>
             </div>
-
-            {
-              raaf?.data.copyableMarkdown && (
-                <details class="group/md">
-                  <summary class="cursor-pointer font-mono text-xs uppercase tracking-widest text-blueprint-gray hover:text-blueprint-gold transition-colors select-none">
-                    Ver plantilla Markdown en bruto
-                  </summary>
-                  <pre
-                    id="raaf-template"
-                    class="mt-4 text-xs sm:text-sm font-mono text-blueprint-white/90 bg-blueprint-blue border border-white/10 p-4 rounded-sm whitespace-pre-wrap"
-                  >{raaf.data.copyableMarkdown.trim()}</pre>
-                </details>
-              )
-            }
           </article>
 
           <!-- 1.2 MENTE LINEAL -->
-          <article
-            id="mente-lineal"
-            class="scroll-mt-24 bg-blueprint-blue-deep border border-white/10 p-7 sm:p-10 rounded-sm relative group"
-          >
-            <div
-              class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blueprint-gold/30 group-hover:border-blueprint-gold transition-colors duration-300"
-            >
-            </div>
-
-            <div
-              class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6"
-            >
+          <article id="mente-lineal" class="scroll-mt-24 lab-card rounded-2xl p-7 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
               <div>
-                <div
-                  class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
-                >
-                  1.2 · Protocolo experimental · Trazo → Ejecuto → Capturo →
-                  Regreso
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
+                  02 · Protocolo de foco
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
-                  Mente Lineal — Cómo aparcar una idea sin abandonar lo que
-                  construyes
-                </h3>
-                <p class="text-blueprint-gray max-w-2xl m-0">
-                  Protocolo operativo del laboratorio para proteger el foco
-                  ejecutivo sin perder buenas ideas laterales.
+                <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-1">
+                  Mente Lineal
+                </h2>
+                <p class="text-sm text-lab-muted m-0">
+                  Aparcar buenas ideas sin abandonar lo que estás construyendo.
                 </p>
               </div>
               {
@@ -293,22 +204,22 @@ const upcomingSlides = [
                   <button
                     type="button"
                     data-copy-trigger="mente-lineal-template"
-                    class="shrink-0 border border-blueprint-gold/50 bg-blueprint-gold/10 text-blueprint-gold px-5 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:bg-blueprint-gold hover:text-blueprint-blue active:scale-95 transition-all cursor-pointer"
+                    class="shrink-0 border border-lab-ink/18 bg-white text-lab-ink hover:bg-lab-cobalt hover:text-white hover:border-lab-cobalt px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
-                    Copiar protocolo en Markdown
+                    Copiar Markdown
                   </button>
                 )
               }
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
               {
                 menteLinealSteps.map((step) => (
-                  <div class="bg-blueprint-blue/70 border border-white/10 p-5 rounded-sm">
-                    <div class="font-mono text-xs text-blueprint-gold uppercase tracking-widest mb-1.5">
-                      {step.num} / {step.name}
+                  <div class="border-t border-lab-ink/12 pt-3.5">
+                    <div class="font-mono text-xs text-lab-coral-text uppercase tracking-wider mb-1 font-semibold">
+                      {step.num} · {step.name}
                     </div>
-                    <p class="text-sm text-blueprint-gray leading-relaxed m-0">
+                    <p class="text-sm text-lab-muted leading-snug m-0">
                       {step.text}
                     </p>
                   </div>
@@ -318,176 +229,128 @@ const upcomingSlides = [
 
             {
               menteLineal?.data.copyableMarkdown && (
-                <details>
-                  <summary class="cursor-pointer font-mono text-xs uppercase tracking-widest text-blueprint-gray hover:text-blueprint-gold transition-colors select-none">
-                    Ver protocolo Markdown en bruto
-                  </summary>
-                  <pre
-                    id="mente-lineal-template"
-                    class="mt-4 text-xs sm:text-sm font-mono text-blueprint-white/90 bg-blueprint-blue border border-white/10 p-4 rounded-sm whitespace-pre-wrap"
-                  >{menteLineal.data.copyableMarkdown.trim()}</pre>
-                </details>
+                <div class="border-t border-lab-ink/10 pt-4">
+                  <details>
+                    <summary class="cursor-pointer font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink select-none">
+                      Ver protocolo en Markdown
+                    </summary>
+                    <pre
+                      id="mente-lineal-template"
+                      class="mt-4 text-xs font-mono whitespace-pre-wrap m-0"
+                    >{menteLineal.data.copyableMarkdown.trim()}</pre>
+                  </details>
+                </div>
               )
             }
           </article>
-        </section>
+        </div>
+      </section>
 
-        <!-- BLOQUE 2 · LIBROS (ABIERTOS EN GITHUB + OPCIÓN DE COMPRA) -->
-        <section
-          id="libros"
-          class="scroll-mt-24 py-14 md:py-16 border-b border-white/10"
-        >
-          <div class="mb-8">
-            <div
-              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-            >
-              / Bloque 2 // Biblioteca abierta
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-3">
-              Libros abiertos en GitHub
-            </h2>
-            <p class="text-blueprint-gray italic max-w-3xl m-0">
-              Son libros escritos en etapas anteriores de mi recorrido; hoy
-              están abiertos gratis en GitHub para quien quiera leerlos (con
-              enlace a edición comercial si prefieres apoyarlos), mientras
-              preparo nuevas obras.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {
-              books.map((book, idx) => (
-                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
-                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
-                  <div>
-                    <div class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-2">
-                      Libro 0{idx + 1}
-                    </div>
-                    <h3 class="text-xl font-black text-blueprint-white mb-2">
-                      {book.data.title}
-                    </h3>
-                    <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
-                      {book.data.description}
-                    </p>
-                  </div>
-
-                  <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-                    {book.data.evidenceUrl ? (
-                      <a
-                        href={book.data.evidenceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-blueprint-gold font-bold uppercase tracking-wider hover:underline underline-offset-4 no-underline"
-                      >
-                        Leer gratis en GitHub ↗
-                      </a>
-                    ) : (
-                      <span class="px-2.5 py-1 border border-blueprint-gold/30 bg-blueprint-gold/5 text-blueprint-gold/90 uppercase tracking-wider text-[11px] rounded-sm">
-                        GitHub · enlace en carga
-                      </span>
-                    )}
-
-                    {book.data.secondaryUrl ? (
-                      <a
-                        href={book.data.secondaryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-blueprint-gray hover:text-blueprint-white uppercase tracking-wider no-underline"
-                      >
-                        {book.data.secondaryLabel ?? "Edición comercial"} ↗
-                      </a>
-                    ) : (
-                      book.data.secondaryLabel && (
-                        <span class="text-blueprint-gray/80 uppercase tracking-wider text-[11px]">
-                          Edición: {book.data.secondaryLabel}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </article>
-              ))
-            }
-          </div>
-        </section>
-
-        <!-- BLOQUE 3 · ARCHIVO DE PRESENTACIONES Y DOCUMENTOS GUÍA (EN PREPARACIÓN) -->
-        <section id="presentaciones" class="scroll-mt-24 pt-14 md:pt-16">
-          <div class="mb-8">
-            <div
-              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-            >
-              / Bloque 3 // En preparación
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
-              Archivo de presentaciones y documentos guía
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <article
-              class="lg:col-span-2 bg-blueprint-blue-deep border border-white/10 p-7 rounded-sm"
-            >
-              <div
-                class="flex flex-wrap items-center justify-between gap-2 mb-4"
-              >
-                <h3 class="text-lg font-black text-blueprint-white m-0">
-                  Presentaciones en Google Slides
-                </h3>
-                <span
-                  class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 border border-white/15 text-blueprint-gray rounded-sm"
-                >
-                  Inventario en arqueología
-                </span>
+      <!-- BLOQUE 2 · LIBROS + PRESENTACIONES -->
+      <section id="libros" class="scroll-mt-24 pb-16 px-6">
+        <div class="max-w-5xl mx-auto space-y-10">
+          <div class="lab-card rounded-2xl p-6 sm:p-8">
+            <div class="mb-6">
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+                03 · Biblioteca abierta
               </div>
+              <h2 class="text-2xl font-bold text-lab-ink mb-1">
+                Libros en GitHub
+              </h2>
+              <p class="text-sm text-lab-muted m-0">
+                Obras de etapas anteriores, abiertas gratis mientras preparo nuevas ediciones.
+              </p>
+            </div>
 
-              <ol class="space-y-3 list-none p-0 m-0 text-sm text-blueprint-gray">
+            <div class="divide-y divide-lab-ink/8">
+              {
+                books.map((book, idx) => (
+                  <article class="py-4 first:pt-1 last:pb-0 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                    <div class="max-w-2xl">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-mono text-xs text-lab-cobalt">
+                          0{idx + 1}
+                        </span>
+                        <h3 class="text-base font-bold text-lab-ink m-0">
+                          {book.data.title}
+                        </h3>
+                      </div>
+                      <p class="text-sm text-lab-muted mt-1 mb-0 pl-7">
+                        {book.data.description}
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-3 pl-7 md:pl-0 font-mono text-xs shrink-0">
+                      {book.data.evidenceUrl ? (
+                        <a
+                          href={book.data.evidenceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
+                        >
+                          GitHub ↗
+                        </a>
+                      ) : (
+                        <span class="text-lab-coral-text uppercase tracking-wider text-[11px]">
+                          GitHub · en carga
+                        </span>
+                      )}
+                      {book.data.secondaryLabel && (
+                        <span class="text-lab-muted text-[11px]">
+                          · {book.data.secondaryLabel}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <div id="presentaciones" class="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="lab-card rounded-2xl p-6">
+              <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1.5">
+                04 · En preparación
+              </div>
+              <h3 class="text-xl font-bold text-lab-ink mb-4">
+                Presentaciones (Google Slides)
+              </h3>
+              <ol class="space-y-2 list-none p-0 m-0 text-sm text-lab-muted">
                 {
                   upcomingSlides.map((slide, idx) => (
-                    <li class="flex items-start gap-3 border-b border-white/5 pb-2.5 last:border-b-0 last:pb-0">
-                      <span class="font-mono text-xs text-blueprint-gold/80 pt-0.5">
-                        0{idx + 1}
-                      </span>
-                      <span class="text-blueprint-white/90">{slide}</span>
+                    <li class="flex items-baseline gap-2.5">
+                      <span class="font-mono text-xs text-lab-cobalt">0{idx + 1}</span>
+                      <span>{slide}</span>
                     </li>
                   ))
                 }
               </ol>
-            </article>
+            </div>
 
-            <article
-              class="bg-blueprint-blue-deep border border-blueprint-gold/25 p-7 rounded-sm flex flex-col justify-between"
-            >
+            <div class="lab-card rounded-2xl p-6 flex flex-col justify-between gap-4">
               <div>
-                <div
-                  class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3"
-                >
-                  Próximo Artefacto fundador
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-text mb-1.5">
+                  Próximo artefacto fundador
                 </div>
-                <h3 class="text-xl font-black text-blueprint-white mb-3">
+                <h3 class="text-xl font-bold text-lab-ink mb-2">
                   Manifiesto Semper Plus Ultra
                 </h3>
-                <p class="text-sm text-blueprint-gray leading-relaxed m-0">
-                  Actualmente en desarrollo fuera de publicación pública. Se
-                  abrirá aquí como artefacto fundador del laboratorio cuando
-                  cierre su primera edición estable.
+                <p class="text-sm text-lab-muted leading-relaxed m-0">
+                  En edición privada. Se abrirá aquí cuando cierre su primera edición estable.
                 </p>
               </div>
-
-              <div class="pt-6 mt-6 border-t border-white/10">
-                <a
-                  href="/#seguir"
-                  class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
-                >
-                  Recibir aviso al publicarse →
-                </a>
-              </div>
-            </article>
+              <a
+                href="/#seguir"
+                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              >
+                Recibir aviso al publicarse →
+              </a>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <Footer />
+    <Footer variant="light" />
 
     <script is:inline>
       function bindCopyButtons() {
@@ -518,15 +381,15 @@ const upcomingSlides = [
                 document.body.removeChild(textarea);
               }
 
-              button.textContent = "✓ Copiado al portapapeles";
+              button.textContent = "✓ Copiado";
               setTimeout(() => {
                 button.textContent = originalLabel;
-              }, 2500);
+              }, 2200);
             } catch {
-              button.textContent = "Abre «Ver Markdown» para copiar";
+              button.textContent = "Abre Markdown para copiar";
               setTimeout(() => {
                 button.textContent = originalLabel;
-              }, 3000);
+              }, 2600);
             }
           });
         });

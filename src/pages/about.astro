@@ -1,121 +1,246 @@
 ---
-import Layout from "../layouts/BlogPost.astro";
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BlueprintBackground from "../components/BlueprintBackground.astro";
+import { SITE_NAME } from "../consts";
+import "../styles/global.css";
+
+const timeline = [
+  {
+    period: "01 · Origen",
+    title: "Antropología e investigación",
+    line: "Antropología (UCV, 2.º de promoción), cátedra de Comportamiento del Consumidor (UCAB) y dirección de proyectos en Ipsos Chile.",
+  },
+  {
+    period: "02 · 2011–2022",
+    title: "Tres proyectos fundados (+150.000 USD en programas)",
+    line: "Fundación Cultural InterEncuentros, Giftinion (CEO) y NeeKids (cofundador y CTO). Wayra Telefónica, Start-Up Chile, CORFO, ICEX Rising Up in Spain, SEK Lab, Ceuta Open Future y Parque Tecnológico Sartenejas; premio Fundación Santillana en los enlightED Awards 2019.",
+  },
+  {
+    period: "03 · 2022–2025",
+    title: "Ingeniería de software en Europa",
+    line: "Cuatro años desarrollando software en producción para compañías como Stellantis e Inditex.",
+  },
+  {
+    period: "04 · Hoy",
+    title: "SimonHL — Laboratorio independiente",
+    line: "Construyo microempresas, sistemas abiertos y mi Robot Army para operar solo con la capacidad de una organización completa.",
+  },
+];
+
+const pressItems = [
+  {
+    year: "2019",
+    title: "Premio Fundación Santillana · enlightED Awards (South Summit)",
+    note: "Impacto social en educación con NeeKids (cofundador y CTO).",
+    links: [
+      {
+        label: "Fundación Telefónica",
+        href: "https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/",
+      },
+    ],
+  },
+  {
+    year: "EdTech",
+    title: "Directorio oficial de aceleración SEK Lab",
+    note: "Ficha de NeeKids en la aceleradora EdTech de la Institución Educativa SEK.",
+    links: [
+      {
+        label: "SEK Lab",
+        href: "https://seklab.es/seklabers/",
+      },
+    ],
+  },
+  {
+    year: "Entrevista",
+    title: "Producto, tecnología e ICEX Rising Up in Spain",
+    note: "Pivote desde aulas hospitalarias hacia familias y desembarco en España.",
+    links: [
+      {
+        label: "El Referente",
+        href: "https://elreferente.es/entrevistas/neekids-plataforma-recomendaciones-recursos-educativos/",
+      },
+    ],
+  },
+  {
+    year: "2023",
+    title: "Charla pública sobre IA generativa y ChatGPT en Ceuta",
+    note: "Biblioteca Pública Adolfo Suárez de Ceuta (24/11/2023).",
+    links: [
+      {
+        label: "La Verdad de Ceuta",
+        href: "https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt",
+      },
+    ],
+  },
+  {
+    year: "2019–2022",
+    title: "Archivo histórico de NeeKids",
+    note: "Desafío Smart Salud, Premio Actitud everis, Start-Up Chile, CORFO y prensa.",
+    links: [
+      {
+        label: "Reconocimientos",
+        href: "https://www.neekids.com/reconocimientos",
+      },
+      {
+        label: "Prensa",
+        href: "https://www.neekids.com/prensa",
+      },
+    ],
+  },
+];
 ---
 
-<Layout
-  title="Sobre mí — Simón P. Hernández Leal"
-  description="Founder, Arquitecto de Sistemas y Personal Venture Factory. Ingeniería Full Stack, IA aplicada y modelos de negocio digitales."
-  pubDate={new Date("December 2026")}
->
-  <div
-    class="font-mono text-blueprint-gold uppercase tracking-widest text-sm mb-4"
-  >
-    / PERFIL EJECUTIVO // FOUNDER &amp; SYSTEMS ARCHITECT
-  </div>
+<!doctype html>
+<html lang="es">
+  <head>
+    <BaseHead
+      title={`Sobre mí · ${SITE_NAME}`}
+      description="Simón P. Hernández Leal — Antropólogo, ingeniero de software y fundador de SimonHL. Trayectoria y prensa verificada."
+    />
+  </head>
+  <body class="bg-lab-canvas text-lab-ink">
+    <Header />
 
-  <h2 class="text-3xl font-black text-blueprint-white mb-6">
-    Construyo sistemas digitales, agentes de IA y{" "}
-    <span class="text-blueprint-gold">activos tecnológicos escalables</span>.
-  </h2>
+    <main data-pagefind-body>
+      <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-14 md:py-16 px-6">
+        <BlueprintBackground variant="light" />
+        <div class="relative z-10 max-w-5xl mx-auto">
+          <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
+            Sobre mí · Trayectoria y prensa verificada
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
+            Sobre mí
+          </h1>
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl m-0">
+            Simón P. Hernández Leal — Antropólogo, ingeniero de software y
+            fundador de <strong class="text-lab-ink">SimonHL</strong>.
+          </p>
+        </div>
+      </section>
 
-  <p>
-    Soy <strong>Simón P. Hernández Leal</strong>, emprendedor tecnológico y
-    arquitecto de sistemas operando desde Ceuta, España. Combino una visión
-    profunda de comportamiento humano, mercados y modelos de negocio con
-    ejecución directa en <strong>ingeniería Full Stack, IA aplicada y
-    arquitectura de datos</strong>.
-  </p>
+      <section class="py-14 px-6">
+        <div class="max-w-5xl mx-auto space-y-8">
+          <div class="lab-card rounded-2xl p-6 sm:p-8">
+            <div class="mb-6">
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
+                01 · Recorrido
+              </div>
+              <h2 class="text-2xl font-bold text-lab-ink m-0">
+                Cuatro etapas en un vistazo
+              </h2>
+            </div>
 
-  <p>
-    Mi trabajo se articula en torno a una{" "}
-    <strong>Personal Venture Factory</strong>: un laboratorio operativo donde
-    detecto cuellos de botella reales en empresas y mercados digitales, valido
-    soluciones en contacto directo con la realidad y construyo software,
-    automatizaciones y activos replicables.
-  </p>
+            <div class="divide-y divide-lab-ink/8">
+              {
+                timeline.map((step) => (
+                  <article class="py-5 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[165px_1fr] gap-1.5 md:gap-8">
+                    <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text pt-0.5 font-semibold">
+                      {step.period}
+                    </div>
+                    <div>
+                      <h3 class="text-base sm:text-lg font-bold text-lab-ink mb-1">
+                        {step.title}
+                      </h3>
+                      <p class="text-sm text-lab-muted leading-relaxed m-0 max-w-2xl">
+                        {step.line}
+                      </p>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
 
-  <blockquote
-    class="border-l-4 border-blueprint-gold pl-4 my-8 italic text-blueprint-gray"
-  >
-    "Result first, artifact second. La tecnología solo importa cuando produce un
-    cambio medible en el negocio."
-  </blockquote>
+          <div id="prensa" class="lab-card rounded-2xl p-6 sm:p-8">
+            <div class="mb-6">
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
+                02 · Evidencia pública
+              </div>
+              <h2 class="text-2xl font-bold text-lab-ink m-0">
+                Prensa y fuentes verificadas
+              </h2>
+            </div>
 
-  <h3
-    class="font-mono text-blueprint-white uppercase mt-12 mb-4 border-b border-white/10 pb-2"
-  >
-    / Áreas de Ejecución
-  </h3>
+            <div class="divide-y divide-lab-ink/8">
+              {
+                pressItems.map((item) => (
+                  <article class="py-4 first:pt-1 last:pb-0 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+                    <div class="max-w-2xl">
+                      <div class="flex flex-wrap items-baseline gap-3">
+                        <span class="font-mono text-xs text-lab-cobalt uppercase tracking-wider w-20 shrink-0">
+                          {item.year}
+                        </span>
+                        <h3 class="text-base font-bold text-lab-ink m-0">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p class="text-sm text-lab-muted mt-1 mb-0 md:pl-[92px]">
+                        {item.note}
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap gap-4 font-mono text-xs shrink-0">
+                      {item.links.map((link) => (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
 
-  <ul class="list-none space-y-4">
-    <li class="flex items-start">
-      <span class="text-blueprint-gold mr-2">▶</span>
-      <span
-        ><strong>Sistemas Agénticos e IA Aplicada:</strong> Diseño de flujos
-        autónomos, copilotos operativos y capas de automatización orientadas a
-        velocidad y apalancamiento real.</span
-      >
-    </li>
-    <li class="flex items-start">
-      <span class="text-blueprint-gold mr-2">▶</span>
-      <span
-        ><strong>Ingeniería de Datos y Medición Técnica:</strong> Arquitecturas
-        limpias, analítica avanzada, atribución y QA técnico para equipos
-        digitales y e-commerce.</span
-      >
-    </li>
-    <li class="flex items-start">
-      <span class="text-blueprint-gold mr-2">▶</span>
-      <span
-        ><strong>Validación y Venture Building:</strong> Lanzamiento ágil de
-        productos digitales, pruebas rápidas de demanda y diseño de ofertas B2B
-        de alto retorno.</span
-      >
-    </li>
-  </ul>
+          <div class="lab-card rounded-2xl px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <div class="space-y-1">
+              <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-text font-semibold">
+                Contacto directo · Ceuta, España
+              </div>
+              <p class="text-sm text-lab-ink m-0">
+                <a
+                  href="mailto:simon@simonhl.com"
+                  class="font-mono font-semibold text-lab-cobalt hover:underline no-underline"
+                >
+                  simon@simonhl.com
+                </a>{" "}
+                ·{" "}
+                <a
+                  href="https://www.linkedin.com/in/simonloyal/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-lab-muted hover:text-lab-cobalt no-underline"
+                >
+                  LinkedIn
+                </a>{" "}
+                · <span class="font-mono text-lab-muted">ORCID 0009-0003-0956-6561</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-4 font-mono text-xs font-bold uppercase tracking-wider shrink-0">
+              <a
+                href="/speaking/"
+                class="bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white px-5 py-2.5 rounded-lg no-underline transition-colors"
+              >
+                Speaker Kit →
+              </a>
+              <a
+                href="/laboratorio/"
+                class="inline-flex items-center text-lab-ink hover:text-lab-cobalt no-underline"
+              >
+                Ver Laboratorio →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-  <div
-    class="bg-blueprint-blue-deep border border-white/10 p-6 mt-12 relative group"
-  >
-    <div
-      class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/40 group-hover:border-blueprint-gold transition-colors"
-    >
-    </div>
-    <p class="text-sm font-mono text-blueprint-gray mb-2">
-      // CONTACTO DIRECTO
-    </p>
-    <p class="text-sm text-blueprint-white mb-0">
-      Correo: <a
-        href="mailto:simon@simonhl.com"
-        class="text-blueprint-gold hover:underline">simon@simonhl.com</a
-      > · LinkedIn:{" "}
-      <a
-        href="https://www.linkedin.com/in/simonloyal/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-blueprint-gold hover:underline">linkedin.com/in/simonloyal</a
-      > · ORCID: <span class="font-mono">0009-0003-0956-6561</span>
-    </p>
-  </div>
-
-  <div class="flex justify-center mt-16">
-    <span class="text-blueprint-gold font-black tracking-[0.5em] uppercase"
-      >Semper Plus Ultra</span
-    >
-  </div>
-</Layout>
-
-<style>
-  .text-blueprint-gold {
-    color: #d4a017;
-  }
-  .text-blueprint-white {
-    color: #f5f5f0;
-  }
-  .text-blueprint-gray {
-    color: #8a9bb0;
-  }
-  .bg-blueprint-blue-deep {
-    background-color: #0a1e3f;
-  }
-</style>
+    <Footer variant="light" />
+  </body>
+</html>

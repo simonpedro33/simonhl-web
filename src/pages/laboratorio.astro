@@ -24,11 +24,11 @@ const stageBadgeClass = (stage: string) => {
   switch (stage) {
     case "activo":
     case "open-source":
-      return "border-blueprint-gold/50 bg-blueprint-gold/10 text-blueprint-gold";
+      return "border-lab-coral/35 bg-lab-coral-soft text-lab-coral-text";
     case "en-construccion":
-      return "border-white/25 bg-white/5 text-blueprint-white";
+      return "border-lab-cobalt/30 bg-lab-cobalt-soft text-lab-cobalt";
     default:
-      return "border-white/10 bg-transparent text-blueprint-gray";
+      return "border-lab-ink/12 bg-lab-canvas text-lab-muted";
   }
 };
 ---
@@ -38,149 +38,93 @@ const stageBadgeClass = (stage: string) => {
   <head>
     <BaseHead
       title={`Laboratorio · ${SITE_NAME}`}
-      description="Lo que construyo hoy en público: mi ejército de doce agentes (Robot Army) y la infraestructura técnica que lo sostiene."
+      description="Mi ejército de doce agentes (Robot Army) y la infraestructura propia que sostiene SimonHL."
     />
   </head>
-  <body
-    class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
-  >
+  <body class="bg-lab-canvas text-lab-ink">
     <Header />
 
-    <main data-pagefind-body class="relative overflow-hidden py-16 md:py-20 px-6">
-      <BlueprintBackground />
-
-      <div class="relative z-10 max-w-5xl mx-auto">
-        <!-- CABECERA -->
-        <header class="pb-12 border-b border-white/10">
-          <div
-            class="font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-3"
-          >
-            / Laboratorio // Robot Army e infraestructura propia
+    <main data-pagefind-body>
+      <!-- CABECERA -->
+      <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-14 md:py-16 px-6">
+        <BlueprintBackground variant="light" />
+        <div class="relative z-10 max-w-5xl mx-auto">
+          <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
+            Laboratorio · Robot Army e infraestructura
           </div>
-          <h1
-            class="text-4xl sm:text-5xl font-black tracking-tight text-blueprint-white mb-4"
-          >
+          <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
             Laboratorio
           </h1>
-          <p class="text-lg sm:text-xl text-blueprint-gray max-w-3xl mb-8">
-            Lo que construyo hoy en público: mi ejército de doce agentes (Robot
-            Army) y la infraestructura técnica que lo sostiene.
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
+            Doce agentes especializados y cuatro sistemas propios en construcción pública.
           </p>
 
-          <!-- Barra de telemetría viva -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
-            <div
-              class="bg-blueprint-blue-deep border border-blueprint-gold/30 p-4 rounded-sm"
-            >
-              <div class="text-2xl font-bold text-blueprint-gold">
-                {activeCount}
-              </div>
-              <div class="text-[11px] uppercase tracking-wider text-blueprint-gray">
-                Agentes activos
-              </div>
-            </div>
-            <div
-              class="bg-blueprint-blue-deep border border-white/10 p-4 rounded-sm"
-            >
-              <div class="text-2xl font-bold text-blueprint-white">
-                {buildingCount}
-              </div>
-              <div class="text-[11px] uppercase tracking-wider text-blueprint-gray">
-                En construcción
-              </div>
-            </div>
-            <div
-              class="bg-blueprint-blue-deep border border-white/10 p-4 rounded-sm"
-            >
-              <div class="text-2xl font-bold text-blueprint-gray">
-                {queuedCount}
-              </div>
-              <div class="text-[11px] uppercase tracking-wider text-blueprint-gray">
-                En cola
-              </div>
-            </div>
-            <div
-              class="bg-blueprint-blue-deep border border-white/10 p-4 rounded-sm"
-            >
-              <div class="text-2xl font-bold text-blueprint-white">
-                {systems.length}
-              </div>
-              <div class="text-[11px] uppercase tracking-wider text-blueprint-gray">
-                Sistemas propios
-              </div>
-            </div>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 font-mono text-xs text-lab-muted tabular-nums">
+            <span class="inline-flex items-center gap-2 text-lab-ink font-semibold">
+              <span class="w-2 h-2 rounded-full bg-lab-coral" aria-hidden="true"></span>
+              {activeCount} activos
+            </span>
+            <span>{buildingCount} en construcción</span>
+            <span>{queuedCount} en cola</span>
+            <span>{systems.length} sistemas propios</span>
           </div>
-        </header>
+        </div>
+      </section>
 
-        <!-- BLOQUE A · EL ROBOT ARMY (MATRIZ VIVA DE LOS 12 AGENTES) -->
-        <section id="robot-army" class="py-14 md:py-16 border-b border-white/10">
-          <div class="mb-8">
-            <div
-              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-            >
-              / Bloque A // Matriz viva
+      <!-- BLOQUE A · EL ROBOT ARMY -->
+      <section id="robot-army" class="py-14 md:py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+          <div class="mb-6">
+            <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+              01 · Matriz viva
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
               El Robot Army ({agents.length} agentes)
             </h2>
-            <p class="text-blueprint-gray max-w-3xl m-0">
-              Doce dominios operativos de una sola persona. Cada fila registra
-              el estado real del agente y la capacidad o departamento que
-              sustituye.
-            </p>
           </div>
 
-          <!-- Vista tabla en desktop -->
-          <div
-            class="hidden md:block bg-blueprint-blue-deep border border-white/10 rounded-sm overflow-hidden"
-          >
+          <div class="hidden md:block lab-card rounded-2xl overflow-hidden">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr
-                  class="border-b border-white/15 bg-white/[0.03] font-mono text-[11px] uppercase tracking-widest text-blueprint-gold"
-                >
-                  <th class="py-3.5 px-4 w-14 text-center">#</th>
-                  <th class="py-3.5 px-4 w-40">Dominio</th>
-                  <th class="py-3.5 px-4 w-36">Agente</th>
-                  <th class="py-3.5 px-4 w-52">Estado real</th>
-                  <th class="py-3.5 px-4">
-                    Qué capacidad o departamento sustituye
-                  </th>
+                <tr class="border-b border-lab-ink/10 bg-lab-canvas font-mono text-[11px] uppercase tracking-wider text-lab-muted">
+                  <th class="py-3 px-4 w-12 text-center">#</th>
+                  <th class="py-3 px-4 w-36">Dominio</th>
+                  <th class="py-3 px-4 w-32">Agente</th>
+                  <th class="py-3 px-4 w-48">Estado</th>
+                  <th class="py-3 px-4">Capacidad</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-white/10 text-sm">
+              <tbody class="divide-y divide-lab-ink/8 text-sm">
                 {
                   agents.map((agent) => {
                     const isUnnamed = agent.data.title === "Por nombrar";
                     return (
-                      <tr class="hover:bg-white/[0.02] transition-colors">
-                        <td class="py-4 px-4 font-mono text-xs text-blueprint-gold/80 text-center">
+                      <tr class="hover:bg-lab-canvas/70 transition-colors">
+                        <td class="py-3.5 px-4 font-mono text-xs text-lab-cobalt text-center">
                           {agent.data.roman}
                         </td>
-                        <td class="py-4 px-4 font-bold text-blueprint-white">
+                        <td class="py-3.5 px-4 font-semibold text-lab-ink">
                           {agent.data.domain}
                         </td>
                         <td
-                          class={`py-4 px-4 ${isUnnamed ? "italic text-blueprint-gray/70" : "font-bold text-blueprint-white"}`}
+                          class={`py-3.5 px-4 ${isUnnamed ? "italic text-lab-muted/75" : "font-bold text-lab-ink"}`}
                         >
                           {agent.data.title}
                         </td>
-                        <td class="py-4 px-4">
-                          <div class="flex flex-wrap items-center gap-1.5">
-                            <span
-                              class={`inline-block font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 border rounded-sm ${stageBadgeClass(agent.data.stage)}`}
-                            >
-                              {agent.data.stageLabel}
+                        <td class="py-3.5 px-4">
+                          <span
+                            class={`inline-block font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 border rounded-full ${stageBadgeClass(agent.data.stage)}`}
+                          >
+                            {agent.data.stageLabel}
+                          </span>
+                          {agent.data.stageNote && (
+                            <span class="ml-1.5 font-mono text-[11px] text-lab-muted">
+                              ({agent.data.stageNote})
                             </span>
-                            {agent.data.stageNote && (
-                              <span class="font-mono text-[11px] text-blueprint-gray italic">
-                                ({agent.data.stageNote})
-                              </span>
-                            )}
-                          </div>
+                          )}
                         </td>
-                        <td class="py-4 px-4 text-blueprint-gray leading-relaxed">
-                          {agent.data.description}
+                        <td class="py-3.5 px-4 text-lab-muted leading-snug">
+                          {agent.data.homeSummary ?? agent.data.description}
                         </td>
                       </tr>
                     );
@@ -190,140 +134,106 @@ const stageBadgeClass = (stage: string) => {
             </table>
           </div>
 
-          <!-- Vista tarjetas apiladas en móvil -->
-          <div class="grid grid-cols-1 gap-4 md:hidden">
+          <div class="grid grid-cols-1 gap-3 md:hidden">
             {
               agents.map((agent) => {
                 const isUnnamed = agent.data.title === "Por nombrar";
                 return (
-                  <article class="bg-blueprint-blue-deep border border-white/10 p-5 rounded-sm">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="font-mono text-xs text-blueprint-gold">
+                  <article class="lab-card p-4 rounded-xl">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="font-mono text-[11px] text-lab-cobalt">
                         {agent.data.roman} · {agent.data.domain}
                       </span>
                       <span
-                        class={`font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border rounded-sm ${stageBadgeClass(agent.data.stage)}`}
+                        class={`font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 border rounded-full ${stageBadgeClass(agent.data.stage)}`}
                       >
                         {agent.data.stageLabel}
                       </span>
                     </div>
                     <h3
-                      class={`text-lg mb-1 ${isUnnamed ? "italic font-normal text-blueprint-gray/80" : "font-black text-blueprint-white"}`}
+                      class={`text-base mb-1 ${isUnnamed ? "italic font-normal text-lab-muted" : "font-bold text-lab-ink"}`}
                     >
                       {agent.data.title}
-                      {agent.data.stageNote && (
-                        <span class="ml-2 font-mono text-xs font-normal italic text-blueprint-gray">
-                          ({agent.data.stageNote})
-                        </span>
-                      )}
                     </h3>
-                    <p class="text-sm text-blueprint-gray leading-relaxed m-0">
-                      {agent.data.description}
+                    <p class="text-sm text-lab-muted leading-snug m-0">
+                      {agent.data.homeSummary ?? agent.data.description}
                     </p>
                   </article>
                 );
               })
             }
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- BLOQUE B · INFRAESTRUCTURA Y SISTEMAS PROPIOS (4 FICHAS TÉCNICAS) -->
-        <section id="infraestructura" class="py-14 md:py-16 border-b border-white/10">
-          <div class="mb-8">
-            <div
-              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-            >
-              / Bloque B // Fichas técnicas
+      <!-- BLOQUE B · INFRAESTRUCTURA Y SISTEMAS PROPIOS -->
+      <section id="infraestructura" class="pb-16 px-6">
+        <div class="max-w-5xl mx-auto">
+          <div class="mb-6">
+            <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+              02 · Infraestructura
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
-              Infraestructura y sistemas propios
+            <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
+              Sistemas propios
             </h2>
-            <p class="text-blueprint-gray max-w-3xl m-0">
-              Las piezas de software, datos y arquitectura que sostienen el
-              laboratorio —más un caso técnico de trayectoria en producción.
-            </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
             {
               systems.map((system, idx) => (
-                <article class="bg-blueprint-blue-deep border border-white/10 p-7 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
-                  <div class="absolute top-0 right-0 w-5 h-5 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
+                <article class="lab-card rounded-2xl p-6 flex flex-col justify-between gap-4">
                   <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono text-[11px] uppercase tracking-wider">
-                      <span class="text-blueprint-gray">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 font-mono text-[11px] uppercase tracking-wider">
+                      <span class="text-lab-muted">
                         SYS-0{idx + 1}
                         {system.data.subtitle ? ` · ${system.data.subtitle}` : ""}
                       </span>
                       <span
-                        class={`px-2.5 py-0.5 border rounded-sm font-bold ${stageBadgeClass(system.data.stage)}`}
+                        class={`px-2.5 py-0.5 border rounded-full font-semibold ${stageBadgeClass(system.data.stage)}`}
                       >
                         {system.data.stageLabel}
                       </span>
                     </div>
-
-                    <h3 class="text-xl font-black text-blueprint-white mb-3">
+                    <h3 class="text-xl font-bold text-lab-ink mb-2">
                       {system.data.title}
                     </h3>
-
-                    <p class="text-sm text-blueprint-gray leading-relaxed mb-4">
+                    <p class="text-sm text-lab-muted leading-relaxed m-0">
                       {system.data.description}
                     </p>
-
-                    {system.data.stageNote && (
-                      <p class="text-xs font-mono text-blueprint-white/75 border-l-2 border-blueprint-gold/40 pl-3 mb-4 leading-relaxed">
-                        {system.data.stageNote}
-                      </p>
-                    )}
                   </div>
 
                   {system.data.evidenceUrl && (
-                    <div class="pt-4 border-t border-white/10">
-                      <a
-                        href={system.data.evidenceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-mono text-xs font-bold uppercase tracking-wider text-blueprint-gold hover:underline underline-offset-4 no-underline"
-                      >
-                        {system.data.evidenceLabel ?? "Ver evidencia"} ↗
-                      </a>
-                    </div>
+                    <a
+                      href={system.data.evidenceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+                    >
+                      {system.data.evidenceLabel ?? "Ver evidencia"} ↗
+                    </a>
                   )}
                 </article>
               ))
             }
           </div>
-        </section>
 
-        <!-- CIERRE DE EXPLORACIÓN -->
-        <section class="pt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div>
-            <p class="text-blueprint-white font-bold mb-1">
-              ¿Buscas plantillas y métodos listos para usar?
+          <div class="lab-card rounded-xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm text-lab-muted m-0">
+              ¿Buscas plantillas listas para copiar?
             </p>
-            <p class="text-sm text-blueprint-gray m-0">
-              En Artefactos tienes la ficha RAAF, el protocolo Mente Lineal y
-              los libros abiertos del laboratorio.
-            </p>
+            <div class="flex flex-wrap gap-5 font-mono text-xs font-semibold uppercase tracking-wider">
+              <a href="/artefactos/" class="text-lab-cobalt hover:text-lab-ink no-underline">
+                Ir a Artefactos →
+              </a>
+              <a href="/#seguir" class="text-lab-coral-text hover:text-lab-ink no-underline">
+                Seguir avances →
+              </a>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-3 shrink-0">
-            <a
-              href="/artefactos/"
-              class="bg-blueprint-gold text-blueprint-blue px-6 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all no-underline"
-            >
-              Ir a Artefactos →
-            </a>
-            <a
-              href="/#seguir"
-              class="border border-white/25 bg-blueprint-blue-deep text-blueprint-white px-6 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:border-blueprint-gold/60 hover:text-blueprint-gold transition-colors no-underline"
-            >
-              Seguir avances
-            </a>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <Footer />
+    <Footer variant="light" />
   </body>
 </html>

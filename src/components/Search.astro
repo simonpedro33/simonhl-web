@@ -2,10 +2,7 @@
 // src/components/Search.astro
 ---
 
-<div id="search" class="w-full font-mono group relative">
-  <!-- Accent corner -->
-  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/20 group-focus-within:border-blueprint-gold transition-colors duration-300 pointer-events-none z-10"></div>
-</div>
+<div id="search" class="w-full font-mono group relative"></div>
 
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
 <script src="/pagefind/pagefind-ui.js" is:inline></script>
@@ -13,13 +10,13 @@
 <script is:inline>
   function initPagefind() {
     if (typeof PagefindUI !== 'undefined' && !document.querySelector('.pagefind-ui')) {
-      new PagefindUI({ 
-        element: "#search", 
+      new PagefindUI({
+        element: "#search",
         showSubResults: true,
         showImages: false,
-        resetStyles: false, // Evitamos que Pagefind reaplique estilos base agresivos
+        resetStyles: false,
         translations: {
-          placeholder: "BUSCAR..."
+          placeholder: "Buscar..."
         }
       });
     } else if (typeof PagefindUI === 'undefined') {
@@ -33,14 +30,13 @@
 
 <style is:global>
   :root {
-    --pagefind-ui-primary: #D4A017;
-    --pagefind-ui-text: #F5F5F0;
-    --pagefind-ui-background: #0A1E3F;
-    --pagefind-ui-border: rgba(245, 245, 240, 0.1);
-    --pagefind-ui-font: "JetBrains Mono", monospace;
+    --pagefind-ui-primary: #1D70D8;
+    --pagefind-ui-text: #0F1D40;
+    --pagefind-ui-background: #FFFFFF;
+    --pagefind-ui-border: rgba(15, 29, 64, 0.14);
+    --pagefind-ui-font: "JetBrains Mono", ui-monospace, monospace;
   }
 
-  /* --- CONTENEDOR Y ESTRUCTURA --- */
   .pagefind-ui {
     width: 100% !important;
     font-family: var(--pagefind-ui-font) !important;
@@ -50,29 +46,32 @@
     position: relative !important;
   }
 
-  /* --- INPUT DE BÚSQUEDA --- */
   .pagefind-ui__search-input {
-    background-color: #0A1E3F !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 0 !important;
-    color: #F5F5F0 !important;
-    font-size: 0.8rem !important;
-    padding: 0.5rem 0.75rem 0.5rem 2.5rem !important; /* Espacio para la lupa */
-    height: 40px !important;
-    letter-spacing: 0.05em !important;
+    background-color: #F8FAFC !important;
+    border: 1px solid rgba(15, 29, 64, 0.14) !important;
+    border-radius: 6px !important;
+    color: #0F1D40 !important;
+    font-size: 0.78rem !important;
+    padding: 0.45rem 0.75rem 0.45rem 2.25rem !important;
+    height: 36px !important;
+  }
+
+  .pagefind-ui__search-input::placeholder {
+    color: #475569 !important;
+    opacity: 0.8 !important;
   }
 
   .pagefind-ui__search-input:focus {
-    border-color: var(--pagefind-ui-primary) !important;
+    background-color: #FFFFFF !important;
+    border-color: #1D70D8 !important;
     outline: none !important;
   }
 
-  /* --- ICONO DE LUPA (Alineación corregida) --- */
   .pagefind-ui__search-input-wrapper::before {
-    background-color: #F5F5F0 !important;
-    opacity: 0.5 !important;
-    width: 18px !important;
-    height: 18px !important;
+    background-color: #475569 !important;
+    opacity: 0.75 !important;
+    width: 15px !important;
+    height: 15px !important;
     top: 50% !important;
     left: 10px !important;
     transform: translateY(-50%) !important;
@@ -80,16 +79,14 @@
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'%3E%3C/path%3E%3C/svg%3E");
   }
 
-  /* --- BOTÓN LIMPIAR (Sin fondo blanco) --- */
   .pagefind-ui__search-clear {
     background-color: transparent !important;
     border: none !important;
-    color: #F5F5F0 !important;
-    opacity: 0.6;
+    color: #475569 !important;
     padding: 0 !important;
     margin: 0 !important;
-    width: 32px !important;
-    height: 32px !important;
+    width: 28px !important;
+    height: 28px !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
     right: 4px !important;
@@ -99,78 +96,80 @@
   }
 
   .pagefind-ui__search-clear:hover {
-    opacity: 1 !important;
-    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #0F1D40 !important;
   }
 
-  /* --- DESPLEGABLE DE RESULTADOS (Drawer flotante) --- */
   .pagefind-ui__drawer {
     position: absolute !important;
     top: 100% !important;
-    left: 0 !important;
     right: 0 !important;
-    background-color: #0A1E3F !important;
-    border: 1px solid rgba(212, 160, 23, 0.4) !important;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6) !important;
+    min-width: 300px !important;
+    max-width: 90vw !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(15, 29, 64, 0.14) !important;
+    box-shadow: 0 14px 34px rgba(15, 29, 64, 0.12) !important;
+    border-radius: 10px !important;
     z-index: 100 !important;
-    padding: 0.75rem 1.25rem !important;
-    margin-top: 4px !important;
+    padding: 0.75rem 1rem !important;
+    margin-top: 6px !important;
     max-height: 400px !important;
     overflow-y: auto !important;
   }
 
-  /* --- RESULTADOS (Compactos y Claros) --- */
   .pagefind-ui__result {
-    padding: 0.75rem 0 !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 0.7rem 0 !important;
+    border-bottom: 1px solid rgba(15, 29, 64, 0.08) !important;
     display: flex !important;
     gap: 0 !important;
   }
 
   .pagefind-ui__result-link {
-    color: #FFFFFF !important; /* Blanco puro para contraste */
-    font-size: 0.85rem !important;
-    font-weight: 600 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.025em !important;
+    color: #0F1D40 !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
     text-decoration: none !important;
   }
 
   .pagefind-ui__result-link:hover {
-    color: var(--pagefind-ui-primary) !important;
+    color: #1D70D8 !important;
   }
 
   .pagefind-ui__result-excerpt {
-    color: #A0AEC0 !important; /* Gris claro/azulado legible */
-    font-size: 0.75rem !important;
-    line-height: 1.4 !important;
+    color: #475569 !important;
+    font-size: 0.74rem !important;
+    line-height: 1.45 !important;
     margin-top: 0.25rem !important;
   }
 
-  /* --- MENSAJES Y BOTONES DE CARGA --- */
+  .pagefind-ui__result-excerpt mark {
+    background-color: #FFF3EB !important;
+    color: #C2410C !important;
+    padding: 0 2px !important;
+  }
+
   .pagefind-ui__message {
-    color: var(--pagefind-ui-text) !important;
-    font-size: 0.65rem !important;
-    font-weight: bold !important;
+    color: #475569 !important;
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.1em !important;
-    padding: 0.5rem 0 !important;
+    letter-spacing: 0.08em !important;
+    padding: 0.4rem 0 !important;
   }
 
   .pagefind-ui__button {
-    background-color: transparent !important;
-    border: 1px solid rgba(212, 160, 23, 0.3) !important;
-    color: #F5F5F0 !important;
-    font-size: 0.7rem !important;
+    background-color: #F8FAFC !important;
+    border: 1px solid rgba(15, 29, 64, 0.14) !important;
+    color: #0F1D40 !important;
+    font-size: 0.72rem !important;
     padding: 0.5rem !important;
-    margin: 1rem 0 !important;
+    margin: 0.75rem 0 0.25rem !important;
     width: 100% !important;
-    border-radius: 0 !important;
+    border-radius: 6px !important;
     text-transform: uppercase !important;
   }
 
   .pagefind-ui__button:hover {
-    background-color: rgba(212, 160, 23, 0.1) !important;
-    border-color: var(--pagefind-ui-primary) !important;
+    border-color: #1D70D8 !important;
+    color: #1D70D8 !important;
   }
 </style>

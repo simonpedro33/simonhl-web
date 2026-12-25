@@ -8,10 +8,31 @@ import tailwindcss from '@tailwindcss/vite';
 
 import react from '@astrojs/react';
 
+const EXCLUDED_SITEMAP_PATHS = [
+  '/revops/',
+  '/tracking/',
+  '/rrssbanners/',
+  '/laboratorium/',
+];
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://simonhl.com',
-  integrations: [mdx(), sitemap(), react()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !EXCLUDED_SITEMAP_PATHS.some(
+          (excluded) =>
+            pathname === excluded ||
+            pathname === excluded.slice(0, -1) ||
+            pathname.startsWith(excluded),
+        );
+      },
+    }),
+    react(),
+  ],
 
   fonts: [
       {
