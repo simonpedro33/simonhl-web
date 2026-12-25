@@ -17,4 +17,49 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		homeSummary: z.string().optional(),
+		kind: z.enum(['agent', 'system']),
+		visibility: z.enum(['public', 'draft']).default('public'),
+		stage: z.enum(['activo', 'en-construccion', 'en-cola', 'open-source', 'trayectoria']),
+		stageLabel: z.string(),
+		stageNote: z.string().optional(),
+		order: z.number(),
+		roman: z.string().optional(),
+		domain: z.string().optional(),
+		subtitle: z.string().optional(),
+		updatedDate: z.coerce.date(),
+		evidenceUrl: z.string().url().optional(),
+		evidenceLabel: z.string().optional(),
+		featured: z.boolean().default(false),
+	}),
+});
+
+const artifacts = defineCollection({
+	loader: glob({ base: './src/content/artifacts', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		subtitle: z.string().optional(),
+		anchor: z.string(),
+		description: z.string(),
+		kind: z.enum(['method', 'book', 'slides', 'manifesto']),
+		visibility: z.enum(['public', 'draft']).default('public'),
+		stage: z.enum(['activo', 'abierto', 'experimental', 'en-preparacion']),
+		stageLabel: z.string(),
+		order: z.number(),
+		updatedDate: z.coerce.date(),
+		evidenceUrl: z.string().url().optional(),
+		evidenceLabel: z.string().optional(),
+		secondaryUrl: z.string().url().optional(),
+		secondaryLabel: z.string().optional(),
+		featured: z.boolean().default(false),
+		ctaLabel: z.string().optional(),
+		copyableMarkdown: z.string().optional(),
+	}),
+});
+
+export const collections = { blog, projects, artifacts };

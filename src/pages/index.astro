@@ -1,129 +1,346 @@
 ---
+import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import Newsletter from "../components/Newsletter.jsx";
 import BlueprintBackground from "../components/BlueprintBackground.astro";
-
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import "../styles/global.css";
+
+const allProjects = (await getCollection("projects"))
+  .filter((entry) => entry.data.visibility === "public")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const agents = allProjects.filter((entry) => entry.data.kind === "agent");
+const featuredAgents = agents.filter((entry) => entry.data.featured);
+const activeAgentsCount = agents.filter((a) => a.data.stage === "activo").length;
+const buildingAgentsCount = agents.filter(
+  (a) => a.data.stage === "en-construccion",
+).length;
+
+const allArtifacts = (await getCollection("artifacts"))
+  .filter((entry) => entry.data.visibility === "public")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const raafArtifact = allArtifacts.find((a) => a.data.anchor === "raaf");
+const menteLinealArtifact = allArtifacts.find(
+  (a) => a.data.anchor === "mente-lineal",
+);
+const booksCount = allArtifacts.filter((a) => a.data.kind === "book").length;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body
-		class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
-	>
-		<Header />
-		<main class="relative overflow-hidden pt-20 pb-32 px-6">
-			<BlueprintBackground />
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body
+    class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
+  >
+    <Header />
 
-			<div
-				class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center"
-			>
-				<div
-					class="font-mono text-blueprint-gold uppercase tracking-widest text-xs md:text-sm mb-6 border border-blueprint-gold/30 bg-blueprint-gold/5 px-4 py-1.5 rounded-sm"
-				>
-					Founder · Systems Architect · Personal Venture Factory
-				</div>
+    <main data-pagefind-body class="relative overflow-hidden">
+      <BlueprintBackground />
 
-				<h1
-					class="text-7xl md:text-8xl font-black tracking-tighter mb-8 leading-none"
-				>
-					Simon<span class="text-blueprint-gold">HL</span>ᚼ
-				</h1>
+      <div class="relative z-10 max-w-5xl mx-auto px-6">
+        <!-- BLOQUE 1 · PRIMERA PANTALLA (HERO) -->
+        <section class="pt-16 pb-20 md:pt-24 md:pb-24 border-b border-white/10">
+          <div
+            class="inline-block font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-6 border border-blueprint-gold/30 bg-blueprint-gold/5 px-3.5 py-1.5 rounded-sm"
+          >
+            SimonHL · Simón P. Hernández Leal · Personal Venture Factory
+          </div>
 
-				<p
-					class="text-xl md:text-2xl text-blueprint-gray max-w-3xl mb-12 leading-relaxed font-mono"
-				>
-					Emprendedor tecnológico, arquitecto de sistemas y{" "}
-					<span class="text-blueprint-white font-bold"
-						>Personal Venture Factory</span
-					>. Diseño software, agentes de IA e infraestructura de datos y
-					medición para escalar negocios digitales.
-				</p>
+          <h1
+            class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-blueprint-white max-w-4xl mb-6 leading-[1.1]"
+          >
+            Construyo <span class="text-blueprint-gold">microempresas</span> en
+            un laboratorio de una sola persona.
+          </h1>
 
-				<!-- 3 Pilares del Laboratorio -->
-				<div
-					class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl text-left mb-14"
-				>
-					<div
-						class="bg-blueprint-blue-deep/80 border border-white/10 p-6 rounded-sm hover:border-blueprint-gold/40 transition-colors"
-					>
-						<div
-							class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-						>
-							01 / Agentes &amp; IA
-						</div>
-						<h2 class="text-lg font-bold text-blueprint-white mb-2">
-							Agentes y Automatización
-						</h2>
-						<p class="text-sm text-blueprint-gray leading-relaxed">
-							Sistemas agénticos, workflows operativos y herramientas internas
-							para multiplicar capacidad de ejecución sin añadir fricción.
-						</p>
-					</div>
+          <p
+            class="text-lg sm:text-xl text-blueprint-gray max-w-3xl mb-10 leading-relaxed"
+          >
+            Soy antropólogo e ingeniero de software. Transformo procesos
+            complejos en sistemas simples, software y agentes de IA para
+            multiplicar el alcance de un constructor solitario.
+          </p>
 
-					<div
-						class="bg-blueprint-blue-deep/80 border border-white/10 p-6 rounded-sm hover:border-blueprint-gold/40 transition-colors"
-					>
-						<div
-							class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-						>
-							02 / Ingeniería &amp; Datos
-						</div>
-						<h2 class="text-lg font-bold text-blueprint-white mb-2">
-							Arquitectura y Medición
-						</h2>
-						<p class="text-sm text-blueprint-gray leading-relaxed">
-							Ingeniería Full Stack, infraestructura de datos, atribución y
-							medición técnica robusta para operaciones digitales exigentes.
-						</p>
-					</div>
+          <div class="flex flex-wrap items-center gap-4 mb-10">
+            <a
+              href="/laboratorio/"
+              class="bg-blueprint-gold text-blueprint-blue px-7 py-4 rounded-sm font-mono font-bold text-xs sm:text-sm uppercase tracking-widest hover:brightness-110 transition-all shadow-[6px_6px_0px_0px_rgba(245,245,240,0.12)] active:translate-y-0.5 active:shadow-none no-underline"
+            >
+              Explorar el laboratorio →
+            </a>
+            <a
+              href="/artefactos/"
+              class="border border-white/25 bg-blueprint-blue-deep/60 text-blueprint-white px-7 py-4 rounded-sm font-mono font-bold text-xs sm:text-sm uppercase tracking-widest hover:border-blueprint-gold/60 hover:text-blueprint-gold transition-all no-underline"
+            >
+              Usar un artefacto →
+            </a>
+          </div>
 
-					<div
-						class="bg-blueprint-blue-deep/80 border border-white/10 p-6 rounded-sm hover:border-blueprint-gold/40 transition-colors"
-					>
-						<div
-							class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
-						>
-							03 / Venture Factory
-						</div>
-						<h2 class="text-lg font-bold text-blueprint-white mb-2">
-							Personal Venture Factory
-						</h2>
-						<p class="text-sm text-blueprint-gray leading-relaxed">
-							Validación rápida de mercado, prototipado ágil y lanzamiento de
-							micro-activos digitales y software escalable.
-						</p>
-					</div>
-				</div>
+          <p
+            class="text-sm sm:text-base text-blueprint-gray/90 italic max-w-3xl border-l-2 border-blueprint-gold/40 pl-4 leading-relaxed"
+          >
+            Antes fundé y dirigí la Fundación Cultural InterEncuentros (Parque
+            Tecnológico Sartenejas), fui CEO de Giftinion (Wayra Telefónica,
+            Start-Up Chile) y cofundador y CTO de NeeKids (premio de Fundación
+            Santillana en los{" "}
+            <a
+              href="https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-blueprint-gold underline decoration-blueprint-gold/40 underline-offset-4 hover:decoration-blueprint-gold"
+            >
+              enlightED Awards 2019
+            </a>
+            ).
+          </p>
+        </section>
 
-				<div class="flex flex-wrap justify-center gap-6 mb-20">
-					<a
-						href="/laboratorium"
-						class="bg-blueprint-gold text-blueprint-blue px-10 py-5 rounded-sm font-black uppercase tracking-widest hover:scale-105 transition-all shadow-[8px_8px_0px_0px_rgba(245,245,240,0.1)] active:translate-y-1 active:shadow-none"
-					>
-						Ver Laboratorium
-					</a>
-					<a
-						href="https://www.linkedin.com/in/simonloyal/"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="border border-white/20 text-blueprint-white px-10 py-5 rounded-sm font-bold uppercase tracking-widest hover:bg-white/5 transition-all"
-					>
-						LinkedIn
-					</a>
-				</div>
+        <!-- BLOQUE 2 · AHORA EN EL LABORATORIO (ROBOT ARMY) -->
+        <section class="py-16 md:py-20 border-b border-white/10">
+          <div
+            class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8"
+          >
+            <div>
+              <div
+                class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+              >
+                / 01 // Ahora en el laboratorio
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white">
+                El Robot Army · {agents.length} agentes en construcción
+              </h2>
+            </div>
+            <div
+              class="font-mono text-xs uppercase tracking-wider text-blueprint-gold border border-blueprint-gold/30 bg-blueprint-blue-deep px-3.5 py-2 rounded-sm self-start md:self-auto"
+            >
+              {activeAgentsCount} activos · {buildingAgentsCount} en construcción
+              · {agents.length} en total
+            </div>
+          </div>
 
-				<div class="w-full">
-					<Newsletter client:load />
-				</div>
-			</div>
-		</main>
-		<Footer />
-	</body>
+          <p class="text-blueprint-gray text-base sm:text-lg max-w-3xl mb-10">
+            Estoy construyendo doce agentes especializados —uno por cada área
+            clave de operación y autonomía— para que una sola persona cuente con
+            la capacidad de una organización completa.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {
+              featuredAgents.map((agent) => (
+                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
+                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-4 font-mono text-[11px] uppercase tracking-wider">
+                      <span class="text-blueprint-gray">
+                        {agent.data.roman} · {agent.data.domain}
+                      </span>
+                      <span class="px-2 py-0.5 border border-blueprint-gold/40 bg-blueprint-gold/10 text-blueprint-gold font-bold">
+                        {agent.data.stageLabel}
+                      </span>
+                    </div>
+                    <h3 class="text-xl font-black text-blueprint-white mb-2">
+                      {agent.data.title}
+                    </h3>
+                    <p class="text-sm text-blueprint-gray leading-relaxed m-0">
+                      {agent.data.homeSummary ?? agent.data.description}
+                    </p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+
+          <a
+            href="/laboratorio/"
+            class="inline-flex items-center font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
+          >
+            Ver los {agents.length} agentes del Robot Army →
+          </a>
+        </section>
+
+        <!-- BLOQUE 3 · ARTEFACTOS QUE PUEDES USAR HOY -->
+        <section class="py-16 md:py-20 border-b border-white/10">
+          <div
+            class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+          >
+            / 02 // Core público
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-3">
+            Artefactos abiertos
+          </h2>
+          <p class="text-blueprint-gray text-base sm:text-lg max-w-3xl mb-10">
+            Métodos, plantillas y libros producidos en el laboratorio. Libres
+            para leer, copiar y usar sin registro.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {
+              raafArtifact && (
+                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
+                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
+                  <div>
+                    <div class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3">
+                      Método · Plantilla
+                    </div>
+                    <h3 class="text-xl font-black text-blueprint-white mb-2">
+                      {raafArtifact.data.title}
+                    </h3>
+                    <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
+                      {raafArtifact.data.description}
+                    </p>
+                  </div>
+                  <a
+                    href="/artefactos/#raaf"
+                    class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
+                  >
+                    Copiar plantilla →
+                  </a>
+                </article>
+              )
+            }
+
+            {
+              menteLinealArtifact && (
+                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
+                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
+                  <div>
+                    <div class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3">
+                      Protocolo operativo
+                    </div>
+                    <h3 class="text-xl font-black text-blueprint-white mb-2">
+                      {menteLinealArtifact.data.title}
+                    </h3>
+                    <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
+                      {menteLinealArtifact.data.description}
+                    </p>
+                  </div>
+                  <a
+                    href="/artefactos/#mente-lineal"
+                    class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
+                  >
+                    Ver protocolo →
+                  </a>
+                </article>
+              )
+            }
+
+            <article
+              class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between"
+            >
+              <div
+                class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300"
+              >
+              </div>
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3"
+                >
+                  Biblioteca abierta
+                </div>
+                <h3 class="text-xl font-black text-blueprint-white mb-2">
+                  {booksCount} Libros abiertos
+                </h3>
+                <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
+                  <em>Tribus Enfocadas</em>, <em>Aterriza tu oportunidad</em>,{" "}
+                  <em>Aterriza la demanda</em> y{" "}
+                  <em>Motivación en Tiempos Difíciles</em> disponibles gratis en
+                  GitHub.
+                </p>
+              </div>
+              <a
+                href="/artefactos/#libros"
+                class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
+              >
+                Explorar libros →
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- BLOQUE 4 · LA PREGUNTA QUE INVESTIGO -->
+        <section class="py-16 md:py-20 border-b border-white/10">
+          <div
+            class="bg-blueprint-blue-deep border border-white/10 p-8 sm:p-10 rounded-sm relative group"
+          >
+            <div
+              class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blueprint-gold/30 group-hover:border-blueprint-gold transition-colors duration-300"
+            >
+            </div>
+            <div
+              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-4"
+            >
+              / 03 // La tesis del laboratorio
+            </div>
+            <blockquote
+              class="border-l-4 border-blueprint-gold pl-5 sm:pl-6 my-0 mb-6 text-xl sm:text-2xl font-bold not-italic text-blueprint-white leading-snug"
+            >
+              «¿Cómo logra una sola persona —con software, sistemas y agentes—
+              la capacidad operativa que antes requería una organización
+              entera?»
+            </blockquote>
+            <p class="text-blueprint-gray text-base max-w-3xl mb-6">
+              Cada semana documento los hallazgos, decisiones y experimentos
+              reales detrás de esta pregunta en conversaciones destiladas desde
+              el laboratorio.
+            </p>
+            <a
+              href="/blog/"
+              class="inline-flex items-center font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
+            >
+              Entrar en Desde el jardín →
+            </a>
+          </div>
+        </section>
+
+        <!-- BLOQUE 5 · DE DÓNDE VIENE EL LABORATORIO -->
+        <section class="py-16 md:py-20 border-b border-white/10">
+          <div
+            class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+          >
+            / 04 // Origen y recorrido
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-5">
+            Trayectoria en tres etapas
+          </h2>
+          <p
+            class="text-blueprint-gray text-base sm:text-lg max-w-3xl leading-relaxed mb-8"
+          >
+            Empecé estudiando cómo deciden y actúan las personas (Antropología,
+            UCV). Fundé y dirigí tres proyectos en Venezuela, Chile y España
+            —InterEncuentros, Giftinion y NeeKids— respaldados por programas
+            como Wayra, Start-Up Chile, CORFO e ICEX. Después pasé cuatro años
+            en ingeniería de software en Europa en compañías como Stellantis e
+            Inditex antes de abrir mi propio laboratorio independiente.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/about/"
+              class="border border-white/25 bg-blueprint-blue-deep text-blueprint-white px-6 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:border-blueprint-gold/60 hover:text-blueprint-gold transition-colors no-underline"
+            >
+              Leer mi historia →
+            </a>
+            <a
+              href="/speaking/"
+              class="border border-white/25 bg-blueprint-blue-deep text-blueprint-white px-6 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:border-blueprint-gold/60 hover:text-blueprint-gold transition-colors no-underline"
+            >
+              Speaker Kit →
+            </a>
+          </div>
+        </section>
+
+        <!-- BLOQUE 6 · SEGUIR EL LABORATORIO (/#seguir) -->
+        <div class="py-16 md:py-20">
+          <Newsletter client:load />
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
 </html>

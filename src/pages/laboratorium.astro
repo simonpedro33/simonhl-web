@@ -1,152 +1,31 @@
 ---
-import Layout from "../layouts/BlogPost.astro";
+// Redirección limpia desde la ruta anterior /laboratorium/ hacia /laboratorio/
+const target = "/laboratorio/";
 ---
 
-<Layout
-  title="Laboratorium"
-  description="I+D aplicado, sistemas agénticos, validación de mercado y Personal Venture Factory de SimonHL."
-  pubDate={new Date("December 2026")}
->
-  <div
-    class="font-mono text-blueprint-gold uppercase tracking-widest text-sm mb-4"
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirigiendo a /laboratorio/ · SimonHL</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href="https://simonhl.com/laboratorio/" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body
+    data-pagefind-ignore
+    style="background:#0F2B5C;color:#F5F5F0;font-family:monospace;display:grid;place-items:center;min-height:100vh;margin:0;padding:2rem;text-align:center;"
   >
-    / LABORATORIUM // PERSONAL VENTURE FACTORY
-  </div>
-
-  <h2 class="text-3xl font-black text-blueprint-white mb-6">
-    I+D aplicado, agentes de IA y{" "}
-    <span class="text-blueprint-gold">construcción de activos digitales</span>.
-  </h2>
-
-  <p>
-    El <strong>Laboratorium</strong> es el núcleo operativo donde diseño,
-    valido y construyo herramientas de software, sistemas agénticos e
-    infraestructura de datos. Cada línea de trabajo responde a un principio
-    directo: validar problemas reales en el mercado antes de escalar ingeniería.
-  </p>
-
-  <!-- Tarjeta de Estado del Sistema -->
-  <div
-    class="bg-blueprint-blue-deep border border-white/10 p-6 my-8 rounded-sm relative group text-left"
-  >
-    <div
-      class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/20 group-hover:border-blueprint-gold transition-colors duration-300"
-    >
-    </div>
-    <h3
-      class="font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-4"
-    >
-      / LÍNEAS ACTIVAS // OPERACIONES
-    </h3>
-    <div class="space-y-3 font-mono text-sm">
-      <div
-        class="flex justify-between items-center border-b border-white/5 pb-2"
+    <div>
+      <p style="margin-bottom:1rem;">
+        Esta página se ha trasladado a <strong>/laboratorio/</strong>.
+      </p>
+      <a
+        href={target}
+        style="color:#D4A017;text-decoration:underline;font-weight:bold;"
       >
-        <span class="text-blueprint-white"
-          >1. Web Core &amp; Knowledge OS (Astro / Codex)</span
-        >
-        <span
-          class="text-blueprint-gold px-2 py-0.5 border border-blueprint-gold/30 text-xs bg-blueprint-gold/5 uppercase font-bold"
-          >Activo</span
-        >
-      </div>
-      <div
-        class="flex justify-between items-center border-b border-white/5 pb-2"
-      >
-        <span class="text-blueprint-white"
-          >2. Robot Army — Agentes &amp; Automatización</span
-        >
-        <span
-          class="text-blueprint-gold px-2 py-0.5 border border-blueprint-gold/30 text-xs bg-blueprint-gold/5 uppercase font-bold"
-          >En Curso</span
-        >
-      </div>
-      <div
-        class="flex justify-between items-center border-b border-white/5 pb-2"
-      >
-        <span class="text-blueprint-white"
-          >3. Market Intelligence &amp; Shadow Validation</span
-        >
-        <span
-          class="text-blueprint-gold px-2 py-0.5 border border-blueprint-gold/30 text-xs bg-blueprint-gold/5 uppercase font-bold"
-          >Activo</span
-        >
-      </div>
-      <div class="flex justify-between items-center">
-        <span class="text-blueprint-white"
-          >4. Personal Venture Factory — Micro-Activos &amp; Medición</span
-        >
-        <span
-          class="text-blueprint-gold px-2 py-0.5 border border-blueprint-gold/30 text-xs bg-blueprint-gold/5 uppercase font-bold"
-          >En Curso</span
-        >
-      </div>
+        Ir al Laboratorio →
+      </a>
     </div>
-  </div>
-
-  <!-- Consola de Log estilo técnico -->
-  <div
-    class="bg-blueprint-blue-deep border border-white/10 rounded-sm p-4 my-8 font-mono text-xs text-blueprint-gray space-y-1"
-  >
-    <div class="text-blueprint-gold opacity-80">
-      // LAB_TELEMETRY // STATUS_CHECK
-    </div>
-    <div>[SYS_OK] Arquitectura estática Astro v6 + Pagefind... ONLINE</div>
-    <div>[SYS_OK] Líneas de validación B2B y prototipado... ACTIVAS</div>
-    <div class="text-blueprint-white">
-      [MODE] Result First · Artifact Second · Ship Fast
-    </div>
-  </div>
-
-  <p>
-    Si te interesa colaborar en un proyecto técnico, explorar una alianza o
-    contrastar ideas de producto y arquitectura, puedes escribirme directo a{" "}
-    <a
-      href="mailto:simon@simonhl.com"
-      class="text-blueprint-gold hover:underline">simon@simonhl.com</a
-    > o conectar por LinkedIn.
-  </p>
-
-  <div class="flex flex-wrap gap-4 mt-8">
-    <a
-      href="https://www.linkedin.com/in/simonloyal/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="bg-blueprint-gold text-blueprint-blue px-6 py-3 rounded-sm font-bold uppercase tracking-widest text-sm hover:scale-105 transition-all inline-block text-center shadow-[4px_4px_0px_0px_rgba(245,245,240,0.1)] active:translate-y-1 active:shadow-none decoration-none"
-    >
-      Conectar en LinkedIn
-    </a>
-    <a
-      href="https://github.com/simonpedro33"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="border border-white/20 text-blueprint-white px-6 py-3 rounded-sm font-bold uppercase tracking-widest text-sm hover:bg-white/5 transition-all inline-block text-center decoration-none"
-    >
-      Ver GitHub
-    </a>
-  </div>
-
-  <div class="flex justify-center mt-16">
-    <span class="text-blueprint-gold font-black tracking-[0.5em] uppercase"
-      >Semper Plus Ultra</span
-    >
-  </div>
-</Layout>
-
-<style>
-  .text-blueprint-gold {
-    color: #d4a017;
-  }
-  .text-blueprint-white {
-    color: #f5f5f0;
-  }
-  .text-blueprint-gray {
-    color: #8a9bb0;
-  }
-  .bg-blueprint-blue-deep {
-    background-color: #0a1e3f;
-  }
-  .decoration-none {
-    text-decoration: none;
-  }
-</style>
+  </body>
+</html>

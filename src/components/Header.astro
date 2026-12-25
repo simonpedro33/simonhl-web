@@ -2,69 +2,131 @@
 import HeaderLink from "./HeaderLink.astro";
 import Search from "./Search.astro";
 import Logo from "./Logo.astro";
+
+const navItems = [
+  { href: "/laboratorio/", label: "Laboratorio" },
+  { href: "/artefactos/", label: "Artefactos" },
+  { href: "/blog/", label: "Jardín Digital" },
+  { href: "/about/", label: "Sobre mí" },
+  { href: "/speaking/", label: "Speaking" },
+];
 ---
 
 <header
-  class="sticky top-0 z-50 w-full bg-blueprint-blue/90 backdrop-blur-md border-b border-white/10 shadow-lg"
+  class="sticky top-0 z-50 w-full bg-blueprint-blue/92 backdrop-blur-md border-b border-white/10 shadow-lg"
 >
   <nav
-    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8"
+    aria-label="Navegación principal"
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex items-center justify-between gap-4"
   >
-    <!-- 1. IDENTIDAD (Izquierda) -->
-    <div class="shrink-0">
+    <!-- 1. IDENTIDAD (Inicio) -->
+    <a
+      href="/"
+      aria-label="SimonHL — Inicio"
+      class="shrink-0 no-underline hover:opacity-100 focus:outline-none focus-visible:ring-1 focus-visible:ring-blueprint-gold"
+    >
       <Logo />
+    </a>
+
+    <!-- 2. NAVEGACIÓN DESKTOP (5 enlaces canónicos) -->
+    <div class="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1 font-mono">
+      {
+        navItems.map((item) => (
+          <HeaderLink
+            href={item.href}
+            class="nav-link px-2.5 xl:px-3 py-2 rounded-sm text-[11px] xl:text-xs uppercase tracking-widest transition-all whitespace-nowrap"
+          >
+            {item.label}
+          </HeaderLink>
+        ))
+      }
     </div>
 
-    <!-- 2. NAVEGACIÓN (Centro) -->
-    <div class="hidden md:flex items-center justify-center space-x-2 font-mono">
-      <HeaderLink
-        href="/"
-        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
-        >Inicio</HeaderLink
-      >
-      <HeaderLink
-        href="/blog"
-        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
-        >Blog</HeaderLink
-      >
-      <HeaderLink
-        href="/about"
-        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
-        >Sobre mí</HeaderLink
-      >
-      <HeaderLink
-        href="/laboratorium"
-        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
-        >laboratorium</HeaderLink
-      >
-      <HeaderLink
-        href="/stack"
-        class="px-4 py-2 rounded-lg text-sm uppercase tracking-widest transition-all"
-        >stack</HeaderLink
-      >
-    </div>
+    <!-- 3. UTILIDADES (Buscar + Seguir + Menú móvil) -->
+    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+      <div class="hidden sm:block w-40 xl:w-52">
+        <Search />
+      </div>
 
-    <!-- 3. HERRAMIENTAS (Derecha) -->
-    <div class="shrink-0 min-w-50 md:min-w-62.5">
-      <Search />
+      <a
+        href="/#seguir"
+        class="inline-flex items-center justify-center px-3.5 py-2 rounded-sm border border-blueprint-gold/50 bg-blueprint-gold/10 text-blueprint-gold font-mono text-xs font-bold uppercase tracking-widest hover:bg-blueprint-gold hover:text-blueprint-blue transition-colors no-underline whitespace-nowrap"
+      >
+        Seguir
+      </a>
+
+      <!-- Menú móvil / tablet (< lg) -->
+      <details class="relative lg:hidden">
+        <summary
+          aria-label="Abrir menú de navegación"
+          class="list-none cursor-pointer flex items-center justify-center w-10 h-10 border border-white/20 bg-blueprint-blue-deep text-blueprint-white hover:border-blueprint-gold transition-colors rounded-sm"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="square"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </summary>
+        <div
+          class="absolute right-0 mt-3 w-60 bg-blueprint-blue-deep border border-white/15 shadow-2xl p-3 rounded-sm flex flex-col gap-1 font-mono z-50"
+        >
+          <HeaderLink
+            href="/"
+            class="nav-link px-3 py-2.5 rounded-sm text-xs uppercase tracking-widest"
+          >
+            Inicio
+          </HeaderLink>
+          {
+            navItems.map((item) => (
+              <HeaderLink
+                href={item.href}
+                class="nav-link px-3 py-2.5 rounded-sm text-xs uppercase tracking-widest"
+              >
+                {item.label}
+              </HeaderLink>
+            ))
+          }
+          <div class="border-t border-white/10 mt-2 pt-2 flex items-center justify-between px-3 text-[11px] text-blueprint-gray">
+            <a href="/rss.xml" class="hover:text-blueprint-gold no-underline">
+              RSS
+            </a>
+            <a href="/#seguir" class="text-blueprint-gold no-underline">
+              Cartas desde el jardín →
+            </a>
+          </div>
+        </div>
+      </details>
     </div>
   </nav>
 </header>
 
 <style is:global>
-  /* Usamos las variables de CSS directamente para evitar problemas de resolución de Tailwind en bloques de estilo aislados */
-  nav a {
+  header a.nav-link {
     color: var(--color-blueprint-gray);
+    border: 1px solid transparent;
   }
 
-  nav a:hover {
+  header a.nav-link:hover {
     color: var(--color-blueprint-white);
     background-color: rgba(255, 255, 255, 0.05);
   }
 
-  nav a.active {
+  header a.nav-link.active {
     color: var(--color-blueprint-white);
-    border: 1px solid rgba(245, 245, 240, 0.2);
-    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(212, 160, 23, 0.45);
+    background-color: rgba(212, 160, 23, 0.08);
+  }
+
+  header summary::-webkit-details-marker {
+    display: none;
   }
 </style>

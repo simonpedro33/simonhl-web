@@ -1,0 +1,539 @@
+---
+import { getCollection } from "astro:content";
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BlueprintBackground from "../components/BlueprintBackground.astro";
+import { SITE_NAME } from "../consts";
+import "../styles/global.css";
+
+const allArtifacts = (await getCollection("artifacts")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const publicArtifacts = allArtifacts.filter(
+  (entry) => entry.data.visibility === "public",
+);
+
+const raaf = publicArtifacts.find((entry) => entry.data.anchor === "raaf");
+const menteLineal = publicArtifacts.find(
+  (entry) => entry.data.anchor === "mente-lineal",
+);
+const books = publicArtifacts.filter((entry) => entry.data.kind === "book");
+
+const raafFields = [
+  {
+    code: "R",
+    name: "Resultado buscado",
+    prompt: "Cuando termine esta sesión, ¿qué habrá cambiado para alguien?",
+    example:
+      "Un fundador o lector decide en 30 segundos si el laboratorio le aporta valor práctico sin pedir una llamada.",
+  },
+  {
+    code: "A",
+    name: "Acción habilitada",
+    prompt: "¿Qué podrá hacer esa persona que hoy le cuesta hacer?",
+    example:
+      "Copia una plantilla o revisa el estado real de un agente del Robot Army.",
+  },
+  {
+    code: "A",
+    name: "Artefacto",
+    prompt: "¿Qué pieza mínima necesita para intentarlo?",
+    example:
+      "Portada y páginas de /laboratorio/ y /artefactos/ con ejemplos completos y estados honestos.",
+  },
+  {
+    code: "F",
+    name: "Feedback",
+    prompt:
+      "¿Qué observaré al usarla para decidir si la conservo, cambio o retiro?",
+    example:
+      "Observar si tras 30 segundos recuerda una creación propia y encuentra algo útil sin ayuda.",
+  },
+];
+
+const menteLinealSteps = [
+  {
+    num: "01",
+    name: "Trazo",
+    text: "Fijar un único resultado principal y el primer movimiento concreto antes de empezar.",
+  },
+  {
+    num: "02",
+    name: "Ejecuto",
+    text: "Recorrer esa sola línea con energía acotada (WIP = 1).",
+  },
+  {
+    num: "03",
+    name: "Capturo",
+    text: "Cuando aparece una idea lateral brillante, filtrarla con una pregunta («¿Acerca el resultado de hoy o abre otra línea?»), anotarla en una frase fuera del foco (Not Today, no Nunca) y no desarrollarla en ese momento.",
+  },
+  {
+    num: "04",
+    name: "Regreso",
+    text: "Volver de inmediato al cauce sin culpa ni fricción.",
+  },
+];
+
+const upcomingSlides = [
+  "Tesis de Antropología de la Muerte (UCV)",
+  "El Reloj de Productividad",
+  "Consumer Landing (Customer Discovery / Aterriza la Demanda)",
+  "NeeKids (EdTech e impacto social)",
+  "Giftinion (Investigación de mercados gamificada)",
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <BaseHead
+      title={`Artefactos · ${SITE_NAME}`}
+      description="Métodos, plantillas, manifiestos y libros producidos en el laboratorio. Libres para leer, copiar y usar."
+    />
+  </head>
+  <body
+    class="bg-blueprint-blue text-blueprint-white selection:bg-blueprint-gold selection:text-blueprint-blue"
+  >
+    <Header />
+
+    <main data-pagefind-body class="relative overflow-hidden py-16 md:py-20 px-6">
+      <BlueprintBackground />
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <!-- CABECERA -->
+        <header class="pb-12 border-b border-white/10">
+          <div
+            class="font-mono text-blueprint-gold uppercase tracking-widest text-xs mb-3"
+          >
+            / Artefactos // Core público
+          </div>
+          <h1
+            class="text-4xl sm:text-5xl font-black tracking-tight text-blueprint-white mb-4"
+          >
+            Artefactos
+          </h1>
+          <p class="text-lg sm:text-xl text-blueprint-gray max-w-3xl mb-8">
+            Métodos, plantillas, manifiestos y libros producidos en el
+            laboratorio. Libres para leer, copiar y usar.
+          </p>
+
+          <!-- Navegación rápida interna -->
+          <nav
+            aria-label="Secciones de Artefactos"
+            class="flex flex-wrap gap-2.5 font-mono text-xs uppercase tracking-widest"
+          >
+            <a
+              href="#raaf"
+              class="px-3.5 py-2 border border-blueprint-gold/40 bg-blueprint-blue-deep text-blueprint-gold hover:bg-blueprint-gold hover:text-blueprint-blue transition-colors rounded-sm no-underline"
+            >
+              01 · RAAF
+            </a>
+            <a
+              href="#mente-lineal"
+              class="px-3.5 py-2 border border-white/15 bg-blueprint-blue-deep text-blueprint-white hover:border-blueprint-gold hover:text-blueprint-gold transition-colors rounded-sm no-underline"
+            >
+              02 · Mente Lineal
+            </a>
+            <a
+              href="#libros"
+              class="px-3.5 py-2 border border-white/15 bg-blueprint-blue-deep text-blueprint-white hover:border-blueprint-gold hover:text-blueprint-gold transition-colors rounded-sm no-underline"
+            >
+              03 · Libros ({books.length})
+            </a>
+            <a
+              href="#presentaciones"
+              class="px-3.5 py-2 border border-white/15 bg-blueprint-blue-deep text-blueprint-gray hover:border-blueprint-gold hover:text-blueprint-gold transition-colors rounded-sm no-underline"
+            >
+              04 · Presentaciones y Manifiesto
+            </a>
+          </nav>
+        </header>
+
+        <!-- BLOQUE 1 · MÉTODOS Y PLANTILLAS (LOTE DÍA 1) -->
+        <section class="py-14 md:py-16 border-b border-white/10 space-y-12">
+          <div>
+            <div
+              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+            >
+              / Bloque 1 // Métodos y plantillas
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white m-0">
+              Herramientas operativas listas para copiar
+            </h2>
+          </div>
+
+          <!-- 1.1 RAAF -->
+          <article
+            id="raaf"
+            class="scroll-mt-24 bg-blueprint-blue-deep border border-white/10 p-7 sm:p-10 rounded-sm relative group"
+          >
+            <div
+              class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blueprint-gold/30 group-hover:border-blueprint-gold transition-colors duration-300"
+            >
+            </div>
+
+            <div
+              class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6"
+            >
+              <div>
+                <div
+                  class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
+                >
+                  1.1 · Plantilla en 1 pantalla
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
+                  RAAF — Cómo terminar una sesión con algo usable y verificable
+                </h3>
+                <p class="text-blueprint-gray max-w-2xl m-0">
+                  Una ficha de cuatro campos que cabe en una pantalla para
+                  evitar producir documentos que nadie usa.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-copy-trigger="raaf-template"
+                class="shrink-0 bg-blueprint-gold text-blueprint-blue px-5 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+              >
+                Copiar plantilla en Markdown
+              </button>
+            </div>
+
+            <!-- 4 campos de la ficha RAAF -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              {
+                raafFields.map((field) => (
+                  <div class="bg-blueprint-blue/70 border border-white/10 p-5 rounded-sm">
+                    <div class="flex items-center gap-2.5 mb-2">
+                      <span class="inline-flex items-center justify-center w-6 h-6 font-mono text-xs font-bold bg-blueprint-gold/15 text-blueprint-gold border border-blueprint-gold/40 rounded-sm">
+                        {field.code}
+                      </span>
+                      <h4 class="text-base font-bold text-blueprint-white m-0">
+                        {field.name}
+                      </h4>
+                    </div>
+                    <p class="text-sm text-blueprint-gray leading-relaxed m-0">
+                      {field.prompt}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <!-- Ejemplo real en SimonHL -->
+            <div class="border border-white/10 rounded-sm overflow-hidden mb-6">
+              <div
+                class="bg-white/[0.04] px-4 py-3 border-b border-white/10 font-mono text-xs uppercase tracking-widest text-blueprint-gold"
+              >
+                Ejemplo real en SimonHL · Respuesta de trabajo
+              </div>
+              <div class="divide-y divide-white/10 text-sm">
+                {
+                  raafFields.map((field) => (
+                    <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 md:gap-6 px-4 py-3.5">
+                      <div class="font-bold text-blueprint-white">
+                        {field.name}
+                      </div>
+                      <div class="text-blueprint-gray leading-relaxed">
+                        {field.example}
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            {
+              raaf?.data.copyableMarkdown && (
+                <details class="group/md">
+                  <summary class="cursor-pointer font-mono text-xs uppercase tracking-widest text-blueprint-gray hover:text-blueprint-gold transition-colors select-none">
+                    Ver plantilla Markdown en bruto
+                  </summary>
+                  <pre
+                    id="raaf-template"
+                    class="mt-4 text-xs sm:text-sm font-mono text-blueprint-white/90 bg-blueprint-blue border border-white/10 p-4 rounded-sm whitespace-pre-wrap"
+                  >{raaf.data.copyableMarkdown.trim()}</pre>
+                </details>
+              )
+            }
+          </article>
+
+          <!-- 1.2 MENTE LINEAL -->
+          <article
+            id="mente-lineal"
+            class="scroll-mt-24 bg-blueprint-blue-deep border border-white/10 p-7 sm:p-10 rounded-sm relative group"
+          >
+            <div
+              class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-blueprint-gold/30 group-hover:border-blueprint-gold transition-colors duration-300"
+            >
+            </div>
+
+            <div
+              class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6"
+            >
+              <div>
+                <div
+                  class="font-mono text-xs uppercase tracking-widest text-blueprint-gold mb-2"
+                >
+                  1.2 · Protocolo experimental · Trazo → Ejecuto → Capturo →
+                  Regreso
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
+                  Mente Lineal — Cómo aparcar una idea sin abandonar lo que
+                  construyes
+                </h3>
+                <p class="text-blueprint-gray max-w-2xl m-0">
+                  Protocolo operativo del laboratorio para proteger el foco
+                  ejecutivo sin perder buenas ideas laterales.
+                </p>
+              </div>
+              {
+                menteLineal?.data.copyableMarkdown && (
+                  <button
+                    type="button"
+                    data-copy-trigger="mente-lineal-template"
+                    class="shrink-0 border border-blueprint-gold/50 bg-blueprint-gold/10 text-blueprint-gold px-5 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:bg-blueprint-gold hover:text-blueprint-blue active:scale-95 transition-all cursor-pointer"
+                  >
+                    Copiar protocolo en Markdown
+                  </button>
+                )
+              }
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              {
+                menteLinealSteps.map((step) => (
+                  <div class="bg-blueprint-blue/70 border border-white/10 p-5 rounded-sm">
+                    <div class="font-mono text-xs text-blueprint-gold uppercase tracking-widest mb-1.5">
+                      {step.num} / {step.name}
+                    </div>
+                    <p class="text-sm text-blueprint-gray leading-relaxed m-0">
+                      {step.text}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+
+            {
+              menteLineal?.data.copyableMarkdown && (
+                <details>
+                  <summary class="cursor-pointer font-mono text-xs uppercase tracking-widest text-blueprint-gray hover:text-blueprint-gold transition-colors select-none">
+                    Ver protocolo Markdown en bruto
+                  </summary>
+                  <pre
+                    id="mente-lineal-template"
+                    class="mt-4 text-xs sm:text-sm font-mono text-blueprint-white/90 bg-blueprint-blue border border-white/10 p-4 rounded-sm whitespace-pre-wrap"
+                  >{menteLineal.data.copyableMarkdown.trim()}</pre>
+                </details>
+              )
+            }
+          </article>
+        </section>
+
+        <!-- BLOQUE 2 · LIBROS (ABIERTOS EN GITHUB + OPCIÓN DE COMPRA) -->
+        <section
+          id="libros"
+          class="scroll-mt-24 py-14 md:py-16 border-b border-white/10"
+        >
+          <div class="mb-8">
+            <div
+              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+            >
+              / Bloque 2 // Biblioteca abierta
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-3">
+              Libros abiertos en GitHub
+            </h2>
+            <p class="text-blueprint-gray italic max-w-3xl m-0">
+              Son libros escritos en etapas anteriores de mi recorrido; hoy
+              están abiertos gratis en GitHub para quien quiera leerlos (con
+              enlace a edición comercial si prefieres apoyarlos), mientras
+              preparo nuevas obras.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {
+              books.map((book, idx) => (
+                <article class="bg-blueprint-blue-deep border border-white/10 p-6 rounded-sm relative group hover:border-blueprint-gold/40 transition-colors flex flex-col justify-between">
+                  <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-blueprint-gold/25 group-hover:border-blueprint-gold transition-colors duration-300" />
+                  <div>
+                    <div class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-2">
+                      Libro 0{idx + 1}
+                    </div>
+                    <h3 class="text-xl font-black text-blueprint-white mb-2">
+                      {book.data.title}
+                    </h3>
+                    <p class="text-sm text-blueprint-gray leading-relaxed mb-6">
+                      {book.data.description}
+                    </p>
+                  </div>
+
+                  <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                    {book.data.evidenceUrl ? (
+                      <a
+                        href={book.data.evidenceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blueprint-gold font-bold uppercase tracking-wider hover:underline underline-offset-4 no-underline"
+                      >
+                        Leer gratis en GitHub ↗
+                      </a>
+                    ) : (
+                      <span class="px-2.5 py-1 border border-blueprint-gold/30 bg-blueprint-gold/5 text-blueprint-gold/90 uppercase tracking-wider text-[11px] rounded-sm">
+                        GitHub · enlace en carga
+                      </span>
+                    )}
+
+                    {book.data.secondaryUrl ? (
+                      <a
+                        href={book.data.secondaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blueprint-gray hover:text-blueprint-white uppercase tracking-wider no-underline"
+                      >
+                        {book.data.secondaryLabel ?? "Edición comercial"} ↗
+                      </a>
+                    ) : (
+                      book.data.secondaryLabel && (
+                        <span class="text-blueprint-gray/80 uppercase tracking-wider text-[11px]">
+                          Edición: {book.data.secondaryLabel}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- BLOQUE 3 · ARCHIVO DE PRESENTACIONES Y DOCUMENTOS GUÍA (EN PREPARACIÓN) -->
+        <section id="presentaciones" class="scroll-mt-24 pt-14 md:pt-16">
+          <div class="mb-8">
+            <div
+              class="font-mono text-blueprint-gold text-xs uppercase tracking-widest mb-2"
+            >
+              / Bloque 3 // En preparación
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-blueprint-white mb-2">
+              Archivo de presentaciones y documentos guía
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <article
+              class="lg:col-span-2 bg-blueprint-blue-deep border border-white/10 p-7 rounded-sm"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-4"
+              >
+                <h3 class="text-lg font-black text-blueprint-white m-0">
+                  Presentaciones en Google Slides
+                </h3>
+                <span
+                  class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 border border-white/15 text-blueprint-gray rounded-sm"
+                >
+                  Inventario en arqueología
+                </span>
+              </div>
+
+              <ol class="space-y-3 list-none p-0 m-0 text-sm text-blueprint-gray">
+                {
+                  upcomingSlides.map((slide, idx) => (
+                    <li class="flex items-start gap-3 border-b border-white/5 pb-2.5 last:border-b-0 last:pb-0">
+                      <span class="font-mono text-xs text-blueprint-gold/80 pt-0.5">
+                        0{idx + 1}
+                      </span>
+                      <span class="text-blueprint-white/90">{slide}</span>
+                    </li>
+                  ))
+                }
+              </ol>
+            </article>
+
+            <article
+              class="bg-blueprint-blue-deep border border-blueprint-gold/25 p-7 rounded-sm flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-widest text-blueprint-gold mb-3"
+                >
+                  Próximo Artefacto fundador
+                </div>
+                <h3 class="text-xl font-black text-blueprint-white mb-3">
+                  Manifiesto Semper Plus Ultra
+                </h3>
+                <p class="text-sm text-blueprint-gray leading-relaxed m-0">
+                  Actualmente en desarrollo fuera de publicación pública. Se
+                  abrirá aquí como artefacto fundador del laboratorio cuando
+                  cierre su primera edición estable.
+                </p>
+              </div>
+
+              <div class="pt-6 mt-6 border-t border-white/10">
+                <a
+                  href="/#seguir"
+                  class="font-mono text-xs font-bold uppercase tracking-widest text-blueprint-gold hover:underline underline-offset-4 no-underline"
+                >
+                  Recibir aviso al publicarse →
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <Footer />
+
+    <script is:inline>
+      function bindCopyButtons() {
+        const buttons = document.querySelectorAll("[data-copy-trigger]");
+        buttons.forEach((button) => {
+          if (button.dataset.bound === "true") return;
+          button.dataset.bound = "true";
+
+          button.addEventListener("click", async () => {
+            const targetId = button.getAttribute("data-copy-trigger");
+            const sourceEl = targetId ? document.getElementById(targetId) : null;
+            if (!sourceEl) return;
+
+            const text = sourceEl.textContent || "";
+            const originalLabel = button.textContent || "Copiar";
+
+            try {
+              if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textarea);
+              }
+
+              button.textContent = "✓ Copiado al portapapeles";
+              setTimeout(() => {
+                button.textContent = originalLabel;
+              }, 2500);
+            } catch {
+              button.textContent = "Abre «Ver Markdown» para copiar";
+              setTimeout(() => {
+                button.textContent = originalLabel;
+              }, 3000);
+            }
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", bindCopyButtons);
+      document.addEventListener("astro:page-load", bindCopyButtons);
+    </script>
+  </body>
+</html>
