@@ -85,28 +85,30 @@ const upcomingSeeds = [
             Decisiones reales, experimentos y aprendizajes en evolución desde el laboratorio.
           </p>
 
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-t border-lab-ink/10 pt-5">
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-lab-muted">
-              {
-                maturityStages.map((stage) => (
-                  <span class="inline-flex items-center gap-1.5">
-                    <span aria-hidden="true">{stage.emoji}</span>
-                    <strong class="text-lab-ink font-semibold">{stage.label}</strong>
-                    <span>— {stage.short}</span>
-                  </span>
-                ))
-              }
-            </div>
-            <div class="w-full md:w-72 shrink-0">
-              <Search />
-            </div>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 text-xs font-mono text-lab-muted">
+            {
+              maturityStages.map((stage) => (
+                <span class="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true">{stage.emoji}</span>
+                  <strong class="text-lab-ink font-semibold">{stage.label}</strong>
+                  <span>— {stage.short}</span>
+                </span>
+              ))
+            }
           </div>
         </div>
       </section>
 
-      <!-- ENTRADAS PUBLICADAS O ESTRENO MVA -->
-      <section class="py-14 px-6">
-        <div class="max-w-5xl mx-auto space-y-8">
+      <!-- BUSCADOR Y ENTRADAS -->
+      <section class="py-12 px-6">
+        <div class="max-w-5xl mx-auto space-y-6">
+          <!-- Buscador en flujo limpio (sin overflow-hidden ni conflictos de z-index) -->
+          <div class="lab-card rounded-2xl p-5 sm:p-6">
+            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-cobalt mb-2.5">
+              Buscador del jardín y el laboratorio
+            </div>
+            <Search />
+          </div>
           {
             posts.length > 0 ? (
               <div class="lab-card rounded-2xl p-6 sm:p-8">

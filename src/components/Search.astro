@@ -16,7 +16,7 @@
         showImages: false,
         resetStyles: false,
         translations: {
-          placeholder: "Buscar en el jardín y el laboratorio..."
+          placeholder: "Buscar notas, proyectos o artefactos..."
         }
       });
     } else if (typeof PagefindUI === 'undefined') {
@@ -56,17 +56,17 @@
   .pagefind-ui__search-input {
     background-color: #F8FAFC !important;
     border: 1px solid rgba(15, 29, 64, 0.14) !important;
-    border-radius: 8px !important;
+    border-radius: 10px !important;
     color: #0F1D40 !important;
-    font-size: 0.78rem !important;
-    padding: 0.5rem 0.85rem !important;
-    height: 38px !important;
+    font-size: 0.85rem !important;
+    padding: 0.65rem 1rem !important;
+    height: 44px !important;
     width: 100% !important;
   }
 
   .pagefind-ui__search-input::placeholder {
     color: #475569 !important;
-    opacity: 0.8 !important;
+    opacity: 0.85 !important;
   }
 
   .pagefind-ui__search-input:focus {
@@ -75,33 +75,33 @@
     outline: none !important;
   }
 
+  /* Resultados en flujo normal (nunca recortados ni sepultados por z-index) */
   .pagefind-ui__drawer {
-    position: absolute !important;
-    top: 100% !important;
-    right: 0 !important;
-    left: 0 !important;
-    min-width: 280px !important;
-    background-color: #FFFFFF !important;
-    border: 1px solid rgba(15, 29, 64, 0.14) !important;
-    box-shadow: 0 14px 34px rgba(15, 29, 64, 0.12) !important;
-    border-radius: 10px !important;
-    z-index: 100 !important;
-    padding: 0.75rem 1rem !important;
-    margin-top: 6px !important;
-    max-height: 400px !important;
-    overflow-y: auto !important;
+    position: static !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 0.5rem !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .pagefind-ui__results-area {
+    margin-top: 0.5rem !important;
   }
 
   .pagefind-ui__result {
-    padding: 0.7rem 0 !important;
-    border-bottom: 1px solid rgba(15, 29, 64, 0.08) !important;
+    padding: 0.85rem 0 !important;
+    border-top: 1px solid rgba(15, 29, 64, 0.08) !important;
+    border-bottom: none !important;
     display: flex !important;
     gap: 0 !important;
   }
 
   .pagefind-ui__result-link {
     color: #0F1D40 !important;
-    font-size: 0.82rem !important;
+    font-size: 0.88rem !important;
     font-weight: 700 !important;
     text-decoration: none !important;
   }
@@ -112,24 +112,25 @@
 
   .pagefind-ui__result-excerpt {
     color: #475569 !important;
-    font-size: 0.74rem !important;
-    line-height: 1.45 !important;
-    margin-top: 0.25rem !important;
+    font-size: 0.78rem !important;
+    line-height: 1.5 !important;
+    margin-top: 0.3rem !important;
   }
 
   .pagefind-ui__result-excerpt mark {
     background-color: #FFF3EB !important;
     color: #C2410C !important;
-    padding: 0 2px !important;
+    padding: 0 3px !important;
+    border-radius: 3px !important;
   }
 
   .pagefind-ui__message {
     color: #475569 !important;
-    font-size: 0.68rem !important;
+    font-size: 0.72rem !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.08em !important;
-    padding: 0.4rem 0 !important;
+    padding: 0.5rem 0 0.25rem !important;
   }
 
   .pagefind-ui__button {
@@ -137,11 +138,12 @@
     border: 1px solid rgba(15, 29, 64, 0.14) !important;
     color: #0F1D40 !important;
     font-size: 0.72rem !important;
-    padding: 0.5rem !important;
-    margin: 0.75rem 0 0.25rem !important;
+    padding: 0.55rem !important;
+    margin: 0.75rem 0 0 !important;
     width: 100% !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
     text-transform: uppercase !important;
+    cursor: pointer !important;
   }
 
   .pagefind-ui__button:hover {
