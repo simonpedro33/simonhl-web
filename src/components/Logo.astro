@@ -2,28 +2,46 @@
 // src/components/Logo.astro
 ---
 
-<!-- Contenedor Blueprint -->
-<div class="relative group">
-  <div
-    class="px-4 py-1 border border-[#F5F5F0] bg-[#0F2B5C] relative overflow-hidden"
+<div class="inline-flex items-center gap-2.5 group select-none">
+  <svg
+    class="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+    width="30"
+    height="30"
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
   >
-    <!-- El SᚼL que pusiste, ahora con la fuente técnica -->
-    <h3 class="font-mono text-[#F5F5F0] m-0 text-xl tracking-tighter">
-      Simon<span class="text-[#D4A017]">ᚼ</span>L
-    </h3>
-  </div>
-</div>
+    <rect
+      x="1"
+      y="1"
+      width="30"
+      height="30"
+      rx="2"
+      fill="#0A1E3F"
+      stroke="rgba(245, 245, 240, 0.22)"
+      stroke-width="1.2"></rect>
+    <path
+      d="M24 1H31V8"
+      stroke="#D4A017"
+      stroke-width="1.8"
+      class="opacity-80 group-hover:opacity-100 transition-opacity"></path>
+    <path
+      d="M12.5 7.5H19.5"
+      stroke="#F5F5F0"
+      stroke-width="1.8"
+      stroke-linecap="square"></path>
+    <path
+      d="M14 7.5V13.2L8.8 22.8C8.3 23.7 8.9 24.8 10 24.8H22C23.1 24.8 23.7 23.7 23.2 22.8L18 13.2V7.5"
+      stroke="#F5F5F0"
+      stroke-width="1.8"
+      stroke-linejoin="miter"></path>
+    <path d="M11.6 19.6H20.4L21.9 22.5H10.1L11.6 19.6Z" fill="#D4A017"></path>
+  </svg>
 
-<style>
-  /* Aseguramos que JetBrains Mono esté disponible */
-  @font-face {
-    font-family: "JetBrains Mono";
-    src: url("https://fonts.gstatic.com/s/jetbrainsmono/v18/tMo4o2uE-697WSRG9-O14M4.woff2")
-      format("woff2");
-    font-weight: 400 700;
-    font-display: swap;
-  }
-  .font-mono {
-    font-family: "JetBrains Mono", monospace;
-  }
-</style>
+  <span
+    class="font-mono font-bold text-lg sm:text-xl tracking-tight text-blueprint-white leading-none"
+  >
+    Simon<span class="text-blueprint-gold">HL</span>
+  </span>
+</div>
