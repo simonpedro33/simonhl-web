@@ -16,7 +16,7 @@
         showImages: false,
         resetStyles: false,
         translations: {
-          placeholder: "Buscar..."
+          placeholder: "Buscar en el jardín y el laboratorio..."
         }
       });
     } else if (typeof PagefindUI === 'undefined') {
@@ -46,14 +46,22 @@
     position: relative !important;
   }
 
+  /* Sin lupa ni botón Limpiar para máxima limpieza visual */
+  .pagefind-ui__form::before,
+  .pagefind-ui__search-input-wrapper::before,
+  .pagefind-ui__search-clear {
+    display: none !important;
+  }
+
   .pagefind-ui__search-input {
     background-color: #F8FAFC !important;
     border: 1px solid rgba(15, 29, 64, 0.14) !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
     color: #0F1D40 !important;
     font-size: 0.78rem !important;
-    padding: 0.45rem 0.75rem 0.45rem 2.25rem !important;
-    height: 36px !important;
+    padding: 0.5rem 0.85rem !important;
+    height: 38px !important;
+    width: 100% !important;
   }
 
   .pagefind-ui__search-input::placeholder {
@@ -67,44 +75,12 @@
     outline: none !important;
   }
 
-  .pagefind-ui__search-input-wrapper::before {
-    background-color: #475569 !important;
-    opacity: 0.75 !important;
-    width: 15px !important;
-    height: 15px !important;
-    top: 50% !important;
-    left: 10px !important;
-    transform: translateY(-50%) !important;
-    margin: 0 !important;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'%3E%3C/path%3E%3C/svg%3E");
-  }
-
-  .pagefind-ui__search-clear {
-    background-color: transparent !important;
-    border: none !important;
-    color: #475569 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 28px !important;
-    height: 28px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    right: 4px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  .pagefind-ui__search-clear:hover {
-    color: #0F1D40 !important;
-  }
-
   .pagefind-ui__drawer {
     position: absolute !important;
     top: 100% !important;
     right: 0 !important;
-    min-width: 300px !important;
-    max-width: 90vw !important;
+    left: 0 !important;
+    min-width: 280px !important;
     background-color: #FFFFFF !important;
     border: 1px solid rgba(15, 29, 64, 0.14) !important;
     box-shadow: 0 14px 34px rgba(15, 29, 64, 0.12) !important;

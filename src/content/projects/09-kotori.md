@@ -10,5 +10,7 @@ order: 9
 roman: "IX"
 domain: "Social"
 updatedDate: 2026-12-25
+evidenceUrl: "https://github.com/simonpedro33/kotori"
+evidenceLabel: "github.com/simonpedro33/kotori"
 featured: true
 ---

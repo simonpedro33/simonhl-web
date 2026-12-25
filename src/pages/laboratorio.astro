@@ -124,7 +124,17 @@ const stageBadgeClass = (stage: string) => {
                           )}
                         </td>
                         <td class="py-3.5 px-4 text-lab-muted leading-snug">
-                          {agent.data.homeSummary ?? agent.data.description}
+                          <span>{agent.data.homeSummary ?? agent.data.description}</span>
+                          {agent.data.evidenceUrl && (
+                            <a
+                              href={agent.data.evidenceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="ml-2 inline-block font-mono text-[11px] font-semibold text-lab-cobalt hover:text-lab-ink no-underline"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
                         </td>
                       </tr>
                     );
@@ -157,6 +167,16 @@ const stageBadgeClass = (stage: string) => {
                     </h3>
                     <p class="text-sm text-lab-muted leading-snug m-0">
                       {agent.data.homeSummary ?? agent.data.description}
+                      {agent.data.evidenceUrl && (
+                        <a
+                          href={agent.data.evidenceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="ml-2 inline-block font-mono text-[11px] font-semibold text-lab-cobalt hover:text-lab-ink no-underline"
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
                     </p>
                   </article>
                 );
