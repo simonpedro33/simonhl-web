@@ -6,26 +6,64 @@ import BlueprintBackground from "../components/BlueprintBackground.astro";
 import { SITE_NAME } from "../consts";
 import "../styles/global.css";
 
-const timeline = [
+const trajectory = [
   {
-    period: "01 · Origen",
-    title: "Antropología e investigación",
-    line: "Antropología (UCV, 2.º de promoción), cátedra de Comportamiento del Consumidor (UCAB) y dirección de proyectos en Ipsos Chile.",
+    timeframe: "2025 — PRESENTE",
+    location: "CEUTA · REMOTO",
+    org: "SIMONHL VENTURE LAB",
+    role: "Fundador · Solopreneur Venture Builder",
+    summary:
+      "Construyo microempresas, sistemas soberanos en disco y mi Robot Army de 12 agentes de IA para operar solo con la capacidad de una organización completa.",
+    builtLabel: "CONSTRUIDO EN EL LABORATORIO",
+    badges: [
+      { name: "Local Codex", meta: "Open Source", href: "https://github.com/simonpedro33/localcodex" },
+      { name: "Kotori", meta: "Open Source", href: "https://github.com/simonpedro33/kotori" },
+      { name: "Robot Army", meta: "12 Agentes", href: "/laboratorio/#robot-army", internal: true },
+    ],
   },
   {
-    period: "02 · 2011–2022",
-    title: "Tres proyectos fundados (+150.000 USD en programas)",
-    line: "Fundación Cultural InterEncuentros, Giftinion (CEO) y NeeKids (cofundador y CTO). Wayra Telefónica, ICEX Spain (Rising Up), SEK Lab, Ceuta Open Future, Start-Up Chile y Parque Tecnológico Sartenejas; premio Fundación Santillana en los enlightED Awards 2019.",
+    timeframe: "2022 — 2025",
+    location: "EUROPA · PRODUCCIÓN",
+    org: "STELLANTIS · INDITEX",
+    role: "Ingeniería de Software Full-Stack",
+    summary:
+      "Cuatro años desarrollando software en producción para entornos europeos de gran escala, arquitectura web moderna y sistemas de datos en compañías como Stellantis e Inditex.",
+    builtLabel: null,
+    badges: [],
   },
   {
-    period: "03 · 2022–2025",
-    title: "Ingeniería de software en Europa",
-    line: "Cuatro años desarrollando software en producción para compañías como Stellantis e Inditex.",
+    timeframe: "2019 — 2022",
+    location: "ESPAÑA · CHILE",
+    org: "NEEKIDS · EDTECH SAAS",
+    role: "Cofundador & CTO",
+    summary:
+      "Construí desde cero la plataforma EdTech de recomendación educativa (React, Node.js, Strapi, MongoDB, AWS). Seleccionados en ICEX Spain (Rising Up), SEK Lab, Ceuta Open Future y Start-Up Chile; premio Fundación Santillana en los enlightED Awards 2019.",
+    builtLabel: "HITOS VERIFICADOS",
+    badges: [
+      { name: "enlightED Awards '19", meta: "F. Telefónica", href: "https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/" },
+      { name: "SEK Lab", meta: "Aceleradora", href: "https://seklab.es/seklabers/" },
+      { name: "El Referente", meta: "Entrevista", href: "https://elreferente.es/entrevistas/neekids-plataforma-recomendaciones-recursos-educativos/" },
+    ],
   },
   {
-    period: "04 · Hoy",
-    title: "SimonHL — Laboratorio independiente",
-    line: "Construyo microempresas, sistemas abiertos y mi Robot Army para operar solo con la capacidad de una organización completa.",
+    timeframe: "2011 — 2018",
+    location: "VENEZUELA · CHILE",
+    org: "GIFTINION · INTERENCUENTROS",
+    role: "Fundador & CEO",
+    summary:
+      "Fundé y dirigí la Fundación Cultural InterEncuentros (Parque Tecnológico Sartenejas) y fui cofundador y CEO de Giftinion (Wayra Telefónica, Start-Up Chile). En conjunto con NeeKids, más de 150.000 USD captados en subvenciones, premios y programas de aceleración.",
+    builtLabel: null,
+    badges: [],
+  },
+  {
+    timeframe: "ORIGEN",
+    location: "UCV · UCAB · IPSOS CHILE",
+    org: "ANTROPOLOGÍA & COMPORTAMIENTO",
+    role: "Antropólogo · Cátedra & Research",
+    summary:
+      "Graduado en Antropología en la Universidad Central de Venezuela (2.º de promoción), profesor de Comportamiento del Consumidor en la UCAB y director de proyectos de investigación de mercados en Ipsos Chile.",
+    builtLabel: null,
+    badges: [],
   },
 ];
 
@@ -97,13 +135,14 @@ const pressItems = [
   <head>
     <BaseHead
       title={`Sobre mí · ${SITE_NAME}`}
-      description="Simón P. Hernández Leal — Antropólogo, ingeniero de software y fundador de SimonHL. Trayectoria y prensa verificada."
+      description="Simón P. Hernández Leal — Antropólogo, ingeniero de software y fundador de SimonHL. Trayectoria profesional y prensa verificada."
     />
   </head>
   <body class="bg-lab-canvas text-lab-ink">
     <Header />
 
     <main data-pagefind-body>
+      <!-- CABECERA -->
       <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-14 md:py-16 px-6">
         <BlueprintBackground variant="light" />
         <div class="relative z-10 max-w-5xl mx-auto">
@@ -115,37 +154,78 @@ const pressItems = [
           </h1>
           <p class="text-base sm:text-lg text-lab-muted max-w-2xl m-0">
             Simón P. Hernández Leal — Antropólogo, ingeniero de software y
-            fundador de <strong class="text-lab-ink">SimonHL</strong>.
+            fundador de <strong class="text-lab-ink">SimonHL Venture Lab</strong>.
           </p>
         </div>
       </section>
 
       <section class="py-14 px-6">
         <div class="max-w-5xl mx-auto space-y-8">
-          <div class="lab-card rounded-2xl p-6 sm:p-8">
-            <div class="mb-6">
-              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
-                01 · Recorrido
+          <!-- BLOQUE 1 · TRAYECTORIA PERSONAL (ASIMÉTRICO 2 COLUMNAS estilo Alfredo) -->
+          <div class="lab-card rounded-2xl p-6 sm:p-10">
+            <div class="mb-8">
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+                01 · Trayectoria personal
               </div>
-              <h2 class="text-2xl font-bold text-lab-ink m-0">
-                Cuatro etapas en un vistazo
+              <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-3">
+                Recorrido profesional
               </h2>
+              <div class="w-16 h-0.5 bg-lab-coral"></div>
             </div>
 
-            <div class="divide-y divide-lab-ink/8">
+            <div>
               {
-                timeline.map((step) => (
-                  <article class="py-5 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[165px_1fr] gap-1.5 md:gap-8">
-                    <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text pt-0.5 font-semibold">
-                      {step.period}
+                trajectory.map((step) => (
+                  <article class="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-3 md:gap-10 py-7 border-t border-lab-ink/10 first:pt-6">
+                    <!-- Left rail: timeframe + location -->
+                    <div class="space-y-1 pt-0.5">
+                      <div class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-lab-coral-text">
+                        {step.timeframe}
+                      </div>
+                      <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted">
+                        {step.location}
+                      </div>
                     </div>
+
+                    <!-- Right rail: org + role + summary + proof badges -->
                     <div>
-                      <h3 class="text-base sm:text-lg font-bold text-lab-ink mb-1">
-                        {step.title}
+                      <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-cobalt font-semibold mb-1">
+                        {step.org}
+                      </div>
+                      <h3 class="text-xl sm:text-2xl font-black tracking-tight text-lab-ink mb-2.5">
+                        {step.role}
                       </h3>
-                      <p class="text-sm text-lab-muted leading-relaxed m-0 max-w-2xl">
-                        {step.line}
+                      <p class="text-sm sm:text-base text-lab-muted leading-relaxed m-0 max-w-2xl">
+                        {step.summary}
                       </p>
+
+                      {step.badges.length > 0 && (
+                        <div class="mt-4 pt-3">
+                          {step.builtLabel && (
+                            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-lab-muted mb-2">
+                              {step.builtLabel}
+                            </div>
+                          )}
+                          <div class="flex flex-wrap gap-2">
+                            {step.badges.map((badge) => (
+                              <a
+                                href={badge.href}
+                                target={badge.internal ? undefined : "_blank"}
+                                rel={badge.internal ? undefined : "noopener noreferrer"}
+                                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-lab-canvas border border-lab-ink/14 hover:border-lab-cobalt hover:bg-lab-cobalt-soft/50 text-xs no-underline transition-colors"
+                              >
+                                <span class="font-semibold text-lab-ink">{badge.name}</span>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-lab-muted">
+                                  {badge.meta}
+                                </span>
+                                <span class="font-mono text-lab-cobalt font-bold">
+                                  {badge.internal ? "→" : "↗"}
+                                </span>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </article>
                 ))
@@ -153,6 +233,7 @@ const pressItems = [
             </div>
           </div>
 
+          <!-- BLOQUE 2 · PRENSA Y FUENTES VERIFICADAS -->
           <div id="prensa" class="lab-card rounded-2xl p-6 sm:p-8">
             <div class="mb-6">
               <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
@@ -198,6 +279,7 @@ const pressItems = [
             </div>
           </div>
 
+          <!-- CONTACTO -->
           <div class="lab-card rounded-2xl px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div class="space-y-1">
               <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-text font-semibold">

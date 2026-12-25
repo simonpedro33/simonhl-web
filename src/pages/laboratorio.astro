@@ -31,6 +31,29 @@ const stageBadgeClass = (stage: string) => {
       return "border-lab-ink/12 bg-lab-canvas text-lab-muted";
   }
 };
+
+const systemMeta: Record<string, { kindTag: string; tech: string; footer: string }> = {
+  "Local Codex": {
+    kindTag: "REPOSITORY · OPEN SOURCE",
+    tech: "MARKDOWN · AGENT SKILLS · NODE.JS · QMD",
+    footer: "v1 pública · Memoria persistente en disco",
+  },
+  "Network Atlas (Lab-Data-Vault)": {
+    kindTag: "INFRASTRUCTURE · INTERNAL",
+    tech: "SQLITE STRICT · POSTGRESQL · NODE.JS",
+    footer: "Operación interna · Alimenta a Nikko y Gakko",
+  },
+  "simonhl.com (Arquitectura Blueprint)": {
+    kindTag: "WEB PLATFORM · LIVE",
+    tech: "ASTRO 6 · TAILWIND 4 · PAGEFIND · MDX",
+    footer: "Producción · 0 fugas · RSS estilizado",
+  },
+  NeeKids: {
+    kindTag: "PRODUCT · CTO (2019–2022)",
+    tech: "REACT · NODE.JS · STRAPI · MONGODB · AWS",
+    footer: "Premio Fundación Santillana · enlightED 2019",
+  },
+};
 ---
 
 <!doctype html>
@@ -71,19 +94,94 @@ const stageBadgeClass = (stage: string) => {
         </div>
       </section>
 
-      <!-- BLOQUE A · EL ROBOT ARMY -->
-      <section id="robot-army" class="py-14 md:py-16 px-6">
+      <!-- BLOQUE A · INFRAESTRUCTURA Y PROYECTOS (4-BAND NUMBERED CARDS estilo Alfredo) -->
+      <section id="infraestructura" class="py-14 md:py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+          <div class="mb-7">
+            <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+              01 · Proyectos e infraestructura
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
+              Sistemas y código propio
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {
+              systems.map((system, idx) => {
+                const extra = systemMeta[system.data.title] ?? {
+                  kindTag: system.data.subtitle ?? "SYSTEM",
+                  tech: "TYPESCRIPT · NODE.JS",
+                  footer: system.data.stageLabel,
+                };
+                const CardTag = system.data.evidenceUrl ? "a" : "article";
+                return (
+                  <CardTag
+                    href={system.data.evidenceUrl}
+                    target={system.data.evidenceUrl ? "_blank" : undefined}
+                    rel={system.data.evidenceUrl ? "noopener noreferrer" : undefined}
+                    class="lab-card group rounded-2xl p-6 flex flex-col justify-between no-underline transition-all duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-lab-cobalt/35"
+                  >
+                    <div>
+                      <!-- Band 1: Eyebrow bar -->
+                      <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-lab-ink/8 font-mono text-[11px] uppercase tracking-wider">
+                        <span class="text-lab-coral-text font-semibold">
+                          NO. 0{idx + 1} / {extra.kindTag}
+                        </span>
+                        {system.data.evidenceUrl ? (
+                          <span class="text-lab-cobalt font-bold group-hover:translate-x-0.5 transition-transform">
+                            {system.data.evidenceLabel?.includes("github") ? "GITHUB ↗" : "VER ↗"}
+                          </span>
+                        ) : (
+                          <span class="text-lab-muted">{system.data.stageLabel}</span>
+                        )}
+                      </div>
+
+                      <!-- Band 2: Identity -->
+                      <h3 class="text-2xl font-black tracking-tight text-lab-ink group-hover:text-lab-cobalt transition-colors mb-2">
+                        {system.data.title}
+                      </h3>
+                      <p class="text-sm text-lab-muted leading-relaxed mb-5 line-clamp-3">
+                        {system.data.description}
+                      </p>
+
+                      <!-- Band 3: Inset Tech Strip -->
+                      <div class="rounded-lg bg-lab-canvas border border-lab-ink/10 px-3.5 py-2.5 mb-5 font-mono text-[11px] uppercase tracking-wider text-lab-ink/85">
+                        <span class="text-lab-muted mr-1.5">STACK:</span>
+                        {extra.tech}
+                      </div>
+                    </div>
+
+                    <!-- Band 4: Footer proof -->
+                    <div class="pt-3.5 border-t border-lab-ink/8 flex items-center justify-between gap-2 font-mono text-[11px]">
+                      <span class="text-lab-muted">{extra.footer}</span>
+                      <span
+                        class={`px-2 py-0.5 border rounded-full font-semibold ${stageBadgeClass(system.data.stage)}`}
+                      >
+                        {system.data.stageLabel}
+                      </span>
+                    </div>
+                  </CardTag>
+                );
+              })
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOQUE B · EL ROBOT ARMY (MATRIZ VIVA DE 12 AGENTES) -->
+      <section id="robot-army" class="pb-16 px-6">
         <div class="max-w-5xl mx-auto">
           <div class="mb-6">
             <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
-              01 · Matriz viva
+              02 · Matriz viva
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
               El Robot Army ({agents.length} agentes)
             </h2>
           </div>
 
-          <div class="hidden md:block lab-card rounded-2xl overflow-hidden">
+          <div class="hidden md:block lab-card rounded-2xl overflow-hidden mb-10">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-lab-ink/10 bg-lab-canvas font-mono text-[11px] uppercase tracking-wider text-lab-muted">
@@ -144,7 +242,7 @@ const stageBadgeClass = (stage: string) => {
             </table>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 md:hidden">
+          <div class="grid grid-cols-1 gap-3 md:hidden mb-10">
             {
               agents.map((agent) => {
                 const isUnnamed = agent.data.title === "Por nombrar";
@@ -183,70 +281,17 @@ const stageBadgeClass = (stage: string) => {
               })
             }
           </div>
-        </div>
-      </section>
-
-      <!-- BLOQUE B · INFRAESTRUCTURA Y SISTEMAS PROPIOS -->
-      <section id="infraestructura" class="pb-16 px-6">
-        <div class="max-w-5xl mx-auto">
-          <div class="mb-6">
-            <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
-              02 · Infraestructura
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
-              Sistemas propios
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
-            {
-              systems.map((system, idx) => (
-                <article class="lab-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-                  <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 font-mono text-[11px] uppercase tracking-wider">
-                      <span class="text-lab-muted">
-                        SYS-0{idx + 1}
-                        {system.data.subtitle ? ` · ${system.data.subtitle}` : ""}
-                      </span>
-                      <span
-                        class={`px-2.5 py-0.5 border rounded-full font-semibold ${stageBadgeClass(system.data.stage)}`}
-                      >
-                        {system.data.stageLabel}
-                      </span>
-                    </div>
-                    <h3 class="text-xl font-bold text-lab-ink mb-2">
-                      {system.data.title}
-                    </h3>
-                    <p class="text-sm text-lab-muted leading-relaxed m-0">
-                      {system.data.description}
-                    </p>
-                  </div>
-
-                  {system.data.evidenceUrl && (
-                    <a
-                      href={system.data.evidenceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
-                    >
-                      {system.data.evidenceLabel ?? "Ver evidencia"} ↗
-                    </a>
-                  )}
-                </article>
-              ))
-            }
-          </div>
 
           <div class="lab-card rounded-xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">
             <p class="text-sm text-lab-muted m-0">
-              ¿Buscas plantillas listas para copiar?
+              ¿Buscas plantillas y decks listos para abrir?
             </p>
             <div class="flex flex-wrap gap-5 font-mono text-xs font-semibold uppercase tracking-wider">
               <a href="/artefactos/" class="text-lab-cobalt hover:text-lab-ink no-underline">
                 Ir a Artefactos →
               </a>
-              <a href="/#seguir" class="text-lab-coral-text hover:text-lab-ink no-underline">
-                Seguir avances →
+              <a href="/speaking/" class="text-lab-coral-text hover:text-lab-ink no-underline">
+                Conferencias →
               </a>
             </div>
           </div>
