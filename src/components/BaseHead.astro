@@ -4,18 +4,24 @@
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/og-blueprint.png';
-import { SITE_NAME, SITE_TITLE } from '../consts';
+import { PERSON_WEBSITE_JSON_LD, SITE_NAME, SITE_TITLE } from '../consts';
 import { Font } from 'astro:assets';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	includePersonSchema?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const {
+	title,
+	description,
+	image = FallbackImage,
+	includePersonSchema = true,
+} = Astro.props;
 const socialImageURL = new URL(image.src, Astro.site ?? Astro.url);
 ---
 
@@ -63,5 +69,14 @@ const socialImageURL = new URL(image.src, Astro.site ?? Astro.url);
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImageURL} />
+
+{
+	includePersonSchema && (
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify(PERSON_WEBSITE_JSON_LD)}
+		/>
+	)
+}
 
 <script defer src="https://cloud.umami.is/script.js" data-website-id="e44faa29-7bc0-4ad5-9ca0-bc65b3ce4b5a"></script>

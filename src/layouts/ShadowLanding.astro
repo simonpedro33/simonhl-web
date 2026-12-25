@@ -153,7 +153,11 @@ const hasLoomEmbed = Boolean(loomEmbedUrl && loomEmbedUrl.trim().length > 0);
 <!doctype html>
 <html lang={lang} class="scroll-smooth">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={title}
+			description={description}
+			includePersonSchema={!noindex}
+		/>
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 	</head>
 	<body

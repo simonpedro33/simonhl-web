@@ -6,3 +6,62 @@ export const SITE_TITLE =
 	'SimonHL · Laboratorio independiente de software, microempresas y agentes de IA';
 export const SITE_DESCRIPTION =
 	'Simón P. Hernández Leal — Antropólogo e ingeniero de software. Construyo microempresas, agentes de IA (Robot Army) y artefactos abiertos en un laboratorio de una sola persona.';
+
+export const SITE_URL = 'https://simonhl.com';
+
+export const PERSON_SAME_AS = [
+	'https://www.linkedin.com/in/simonloyal/',
+	'https://github.com/simonpedro33',
+	'https://x.com/SimonLoyal',
+	'https://www.youtube.com/@SimonHernandez',
+	'https://bsky.app/profile/simonloyal.bsky.social',
+	'https://mastodon.social/@simonloyal',
+	'https://adplist.org/mentors/simon-hernandez-mqglmyfp',
+] as const;
+
+export const PERSON_WEBSITE_JSON_LD = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': `${SITE_URL}/#person`,
+			name: 'Simón P. Hernández Leal',
+			alternateName: ['SimonHL', 'Simón Hernández', 'SimonLoyal'],
+			url: `${SITE_URL}/`,
+			image: `${SITE_URL}/simon-avatar.jpg`,
+			jobTitle: 'Fundador · Solopreneur Venture Builder & Arquitecto de Sistemas de IA',
+			description:
+				'Antropólogo tecnológico y constructor de microempresas, sistemas soberanos en disco y agentes de IA (Robot Army) en SimonHL Venture Lab.',
+			email: 'mailto:simon@simonhl.com',
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Universidad Central de Venezuela',
+			},
+			worksFor: {
+				'@type': 'Organization',
+				name: 'SimonHL Venture Lab',
+				url: `${SITE_URL}/`,
+			},
+			knowsAbout: [
+				'Agentes de IA',
+				'Inteligencia Artificial Aplicada',
+				'Arquitectura de Software',
+				'Automatización',
+				'Antropología Aplicada',
+				'Microempresas',
+				'Personal Venture Factory',
+			],
+			sameAs: [...PERSON_SAME_AS],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${SITE_URL}/#website`,
+			url: `${SITE_URL}/`,
+			name: SITE_NAME,
+			description: SITE_DESCRIPTION,
+			inLanguage: 'es-ES',
+			author: { '@id': `${SITE_URL}/#person` },
+			publisher: { '@id': `${SITE_URL}/#person` },
+		},
+	],
+};
