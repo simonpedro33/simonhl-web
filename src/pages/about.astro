@@ -20,6 +20,9 @@ const trajectory = [
       { name: "Nikko", meta: "Open Source", href: "https://github.com/simonpedro33/nikko" },
       { name: "Robot Army", meta: "12 Agentes", href: "/laboratorio/#robot-army", internal: true },
     ],
+    photos: [
+      { src: "/trayectoria/venture-lab-2025.jpg", caption: "SimonHL Venture Lab · Ceuta (2025)", highlight: true },
+    ],
   },
   {
     timeframe: "2022 — 2025",
@@ -30,6 +33,10 @@ const trajectory = [
       "Cuatro años desarrollando software en producción para entornos europeos de gran escala, arquitectura web moderna y sistemas de datos en compañías como Stellantis e Inditex.",
     builtLabel: null,
     badges: [],
+    photos: [
+      { src: "/trayectoria/software-1.jpg", caption: "Charla IA & ChatGPT · Biblioteca Adolfo Suárez (2023)" },
+      { src: "/trayectoria/software-2.jpg", caption: "Ciencia de la Felicidad y Tecnología · Ceuta (2023)" },
+    ],
   },
   {
     timeframe: "2019 — 2022",
@@ -44,6 +51,10 @@ const trajectory = [
       { name: "SEK Lab", meta: "Aceleradora", href: "https://seklab.es/seklabers/" },
       { name: "El Referente", meta: "Entrevista", href: "https://elreferente.es/entrevistas/neekids-plataforma-recomendaciones-recursos-educativos/" },
     ],
+    photos: [
+      { src: "/trayectoria/enlighted-2019.jpg", caption: "enlightED · South Summit (2019)" },
+      { src: "/trayectoria/open-future-ceuta-2022.jpg", caption: "Ceuta Open Future (2022)" },
+    ],
   },
   {
     timeframe: "2011 — 2018",
@@ -54,6 +65,10 @@ const trajectory = [
       "Fundé y dirigí la Fundación Cultural InterEncuentros (Parque Tecnológico Sartenejas) y fui cofundador y CEO de Giftinion (Wayra Telefónica, Start-Up Chile). En conjunto con NeeKids, más de 150.000 USD captados en subvenciones, premios y programas de aceleración.",
     builtLabel: null,
     badges: [],
+    photos: [
+      { src: "/trayectoria/wayra-2015.jpg", caption: "Wayra Telefónica (2015)" },
+      { src: "/trayectoria/startup-chile-2016.jpg", caption: "Start-Up Chile (2016)" },
+    ],
   },
   {
     timeframe: "ORIGEN",
@@ -64,6 +79,10 @@ const trajectory = [
       "Graduado en Antropología en la Universidad Central de Venezuela (2.º de promoción), profesor de Comportamiento del Consumidor en la UCAB y director de proyectos de investigación de mercados en Ipsos Chile.",
     builtLabel: null,
     badges: [],
+    photos: [
+      { src: "/trayectoria/origen.jpg", caption: "Antropometría y Medicina · UCV" },
+      { src: "/trayectoria/origen-2.jpg", caption: "Graduación de Antropología · 2008" },
+    ],
   },
 ];
 
@@ -224,6 +243,35 @@ const pressItems = [
                               </a>
                             ))}
                           </div>
+                        </div>
+                      )}
+                      {step.photos && step.photos.length > 0 && (
+                        <div class={`mt-5 grid gap-3 ${step.photos.length === 1 ? "grid-cols-1 max-w-xs" : "grid-cols-1 sm:grid-cols-2 max-w-xl"}`}>
+                          {step.photos.map((photo) => (
+                            <a
+                              href={photo.src}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class={`group block overflow-hidden rounded-xl bg-lab-canvas no-underline transition-colors ${
+                                photo.highlight
+                                  ? "border-2 border-lab-coral shadow-sm hover:border-lab-cobalt"
+                                  : "border border-lab-ink/12 hover:border-lab-cobalt"
+                              }`}
+                            >
+                              <div class="aspect-[4/3] overflow-hidden bg-lab-paper">
+                                <img
+                                  src={photo.src}
+                                  alt={photo.caption}
+                                  loading="lazy"
+                                  decoding="async"
+                                  class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                                />
+                              </div>
+                              <div class="px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-lab-muted group-hover:text-lab-cobalt transition-colors">
+                                {photo.caption}
+                              </div>
+                            </a>
+                          ))}
                         </div>
                       )}
                     </div>

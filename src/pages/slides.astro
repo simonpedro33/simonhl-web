@@ -1,0 +1,184 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BlueprintBackground from "../components/BlueprintBackground.astro";
+import { SITE_NAME } from "../consts";
+import { workshopResources, workshopCategories } from "../data/presentations";
+import "../styles/global.css";
+
+const slideCount = workshopResources.filter((r) => r.code === "SLD").length;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <BaseHead
+      title={`Slides y Presentaciones · ${SITE_NAME}`}
+      description="Archivo público de presentaciones en Google Slides: charlas, tesis de antropología, pitches de startups y curso universitario."
+    />
+  </head>
+  <body class="bg-lab-canvas text-lab-ink">
+    <Header />
+
+    <main data-pagefind-body>
+      <!-- CABECERA -->
+      <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-14 md:py-16 px-6">
+        <BlueprintBackground variant="light" />
+        <div class="relative z-10 max-w-5xl mx-auto">
+          <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
+            Slides · Archivo público ({slideCount} decks en Google Slides)
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
+            Presentaciones
+          </h1>
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-5 m-0">
+            Charlas, tesis de antropología, pitches y clases universitarias alojadas en Google Slides. Puedes abrirlas en pantalla completa o desplegar el visor aquí mismo.
+          </p>
+          <a
+            href="/artefactos/#presentaciones"
+            class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline font-semibold"
+          >
+            ← Volver a Artefactos
+          </a>
+        </div>
+      </section>
+
+      <!-- FILTROS + TARJETAS CON VISOR EMBEBIDO BAJO DEMANDA -->
+      <section class="py-12 px-6">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filtrar presentaciones por categoría">
+            {
+              workshopCategories.map((cat, idx) => (
+                <button
+                  type="button"
+                  data-slide-filter={cat}
+                  class={`px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
+                    idx === 0
+                      ? "bg-lab-cobalt text-white border-lab-cobalt font-bold"
+                      : "bg-white text-lab-muted border-lab-ink/14 hover:border-lab-cobalt hover:text-lab-ink"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="space-y-4" id="slides-list">
+            {
+              workshopResources.map((item) => {
+                const isSlide = Boolean(item.embedUrl);
+                return (
+                  <article
+                    data-slide-card={item.category}
+                    class="lab-card rounded-2xl p-5 sm:p-6 transition-all"
+                  >
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                      <div class="flex items-start gap-3.5 min-w-0">
+                        <span
+                          class={`shrink-0 mt-0.5 font-mono text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                            item.code === "SLD"
+                              ? "bg-lab-coral-soft border-lab-coral/30 text-lab-coral-text"
+                              : "bg-lab-cobalt-soft border-lab-cobalt/25 text-lab-cobalt"
+                          }`}
+                        >
+                          {item.code}
+                        </span>
+                        <div class="min-w-0">
+                          <h2 class="text-lg font-bold text-lab-ink leading-snug m-0">
+                            {item.title}
+                          </h2>
+                          <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mt-1">
+                            {item.tags}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-2.5 shrink-0 pl-11 sm:pl-0">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-lab-cobalt hover:bg-lab-ink text-white font-mono text-xs font-bold uppercase tracking-wider no-underline transition-colors"
+                        >
+                          Abrir ↗
+                        </a>
+                      </div>
+                    </div>
+
+                    {isSlide && item.embedUrl && (
+                      <details class="mt-4 border-t border-lab-ink/10 pt-3.5 group" data-embed-details>
+                        <summary class="cursor-pointer font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink select-none">
+                          Ver presentación embebida aquí
+                        </summary>
+                        <div class="mt-3.5 rounded-xl overflow-hidden border border-lab-ink/12 bg-lab-canvas aspect-[4/3] w-full">
+                          <iframe
+                            data-src={item.embedUrl}
+                            title={item.title}
+                            class="w-full h-full border-0"
+                            allowfullscreen="true"
+                            loading="lazy"
+                          />
+                        </div>
+                      </details>
+                    )}
+                  </article>
+                );
+              })
+            }
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer variant="light" />
+
+    <script is:inline>
+      function bindSlidesPage() {
+        const filterBtns = document.querySelectorAll("[data-slide-filter]");
+        const cards = document.querySelectorAll("[data-slide-card]");
+
+        filterBtns.forEach((btn) => {
+          if (btn.dataset.bound === "true") return;
+          btn.dataset.bound = "true";
+
+          btn.addEventListener("click", () => {
+            const selected = btn.getAttribute("data-slide-filter");
+            cards.forEach((card) => {
+              const cat = card.getAttribute("data-slide-card");
+              const show = selected === "Todas" || cat === selected;
+              card.classList.toggle("hidden", !show);
+            });
+
+            filterBtns.forEach((b) => {
+              const active = b === btn;
+              b.className = `px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
+                active
+                  ? "bg-lab-cobalt text-white border-lab-cobalt font-bold"
+                  : "bg-white text-lab-muted border-lab-ink/14 hover:border-lab-cobalt hover:text-lab-ink"
+              }`;
+            });
+          });
+        });
+
+        // Lazy-load Google Slides iframe only when user opens <details>
+        document.querySelectorAll("[data-embed-details]").forEach((det) => {
+          if (det.dataset.bound === "true") return;
+          det.dataset.bound = "true";
+
+          det.addEventListener("toggle", () => {
+            if (!det.open) return;
+            const iframe = det.querySelector("iframe[data-src]");
+            if (iframe && !iframe.getAttribute("src")) {
+              iframe.setAttribute("src", iframe.getAttribute("data-src") || "");
+            }
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", bindSlidesPage);
+      document.addEventListener("astro:page-load", bindSlidesPage);
+    </script>
+  </body>
+</html>

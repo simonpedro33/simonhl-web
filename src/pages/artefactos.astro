@@ -5,6 +5,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BlueprintBackground from "../components/BlueprintBackground.astro";
 import { SITE_NAME } from "../consts";
+import { workshopResources, workshopCategories } from "../data/presentations";
 import "../styles/global.css";
 
 const allArtifacts = (await getCollection("artifacts")).sort(
@@ -54,62 +55,6 @@ const menteLinealSteps = [
   { num: "03", name: "Capturo", text: "Anota desvíos en 1 frase (Not Today, no Nunca)." },
   { num: "04", name: "Regreso", text: "Vuelve al cauce al instante y sin culpa." },
 ];
-
-// Cards estilo Alfredo: código 3 letras (SLD = Google Slides, SHT = Google Sheets, LAB = Workshop) + filtro por categoría
-// Pega la URL real en `url` para activar el clic directo a Google Slides / Google Sheets
-const workshopResources = [
-  {
-    code: "SLD",
-    title: "IA Generativa y ChatGPT en la práctica",
-    category: "IA",
-    tags: "IA · CONFERENCIA · CEUTA 2023",
-    url: "https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt",
-  },
-  {
-    code: "SLD",
-    title: "El Reloj de Productividad",
-    category: "Sistemas",
-    tags: "SISTEMAS · FOCO · GOOGLE SLIDES",
-    url: "",
-  },
-  {
-    code: "SLD",
-    title: "Consumer Landing (Customer Discovery)",
-    category: "Producto",
-    tags: "PRODUCTO · DEMANDA · GOOGLE SLIDES",
-    url: "",
-  },
-  {
-    code: "SLD",
-    title: "NeeKids — EdTech e impacto social",
-    category: "Producto",
-    tags: "EDTECH · STARTUPS · GOOGLE SLIDES",
-    url: "",
-  },
-  {
-    code: "SLD",
-    title: "Giftinion — Investigación gamificada",
-    category: "Producto",
-    tags: "RESEARCH · PRODUCTO · GOOGLE SLIDES",
-    url: "",
-  },
-  {
-    code: "SLD",
-    title: "Tesis de Antropología de la Muerte (UCV)",
-    category: "Antropología",
-    tags: "ANTROPOLOGÍA · UCV · GOOGLE SLIDES",
-    url: "",
-  },
-  {
-    code: "SHT",
-    title: "Plantilla RAAF & Scorecard de Pilotos",
-    category: "Sistemas",
-    tags: "SISTEMAS · GOOGLE SHEETS",
-    url: "",
-  },
-];
-
-const workshopCategories = ["Todas", "IA", "Producto", "Sistemas", "Antropología"];
 ---
 
 <!doctype html>
@@ -301,12 +246,22 @@ const workshopCategories = ["Todas", "IA", "Producto", "Sistemas", "Antropologí
             <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
               03 · Slides, Workshops &amp; Sheets
             </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-2">
-              Presentaciones y hojas de trabajo
-            </h2>
-            <p class="text-sm text-lab-muted max-w-2xl m-0">
-              Materiales en Google Slides (<span class="font-mono text-lab-coral-text font-semibold">SLD</span>) y Google Sheets (<span class="font-mono text-lab-cobalt font-semibold">SHT</span>). Filtra por tema:
-            </p>
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-2">
+                  Presentaciones y hojas de trabajo
+                </h2>
+                <p class="text-sm text-lab-muted max-w-2xl m-0">
+                  Decks públicos en Google Slides (<span class="font-mono text-lab-coral-text font-semibold">SLD</span>) y referencias de charlas (<span class="font-mono text-lab-cobalt font-semibold">PRN</span>). Filtra por tema:
+                </p>
+              </div>
+              <a
+                href="/slides/"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-lab-ink/14 bg-white hover:border-lab-cobalt text-lab-ink hover:text-lab-cobalt font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
+              >
+                Abrir visor /slides/ →
+              </a>
+            </div>
           </div>
 
           <!-- Filtros interactivos -->
