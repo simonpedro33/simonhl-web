@@ -388,16 +388,26 @@ const workshopCategories = ["Todas", "IA", "Producto", "Sistemas", "Antropologí
       <section id="libros" class="scroll-mt-24 pb-16 px-6">
         <div class="max-w-5xl mx-auto space-y-6">
           <div class="lab-card rounded-2xl p-6 sm:p-8">
-            <div class="mb-6">
-              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
-                04 · Biblioteca abierta
+            <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+                  04 · Biblioteca &amp; Publicaciones
+                </div>
+                <h2 class="text-2xl font-bold text-lab-ink mb-1">
+                  Libros
+                </h2>
+                <p class="text-sm text-lab-muted m-0">
+                  Obras en Amazon Kindle y ediciones abiertas en Markdown en GitHub.
+                </p>
               </div>
-              <h2 class="text-2xl font-bold text-lab-ink mb-1">
-                Libros en GitHub
-              </h2>
-              <p class="text-sm text-lab-muted m-0">
-                Obras de etapas anteriores, abiertas gratis mientras preparo nuevas ediciones.
-              </p>
+              <a
+                href="https://www.amazon.com/stores/author/B07JLLBY1B/allbooks"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-lab-ink/14 bg-lab-canvas hover:border-lab-cobalt text-lab-ink hover:text-lab-cobalt font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
+              >
+                Autor en Amazon ↗
+              </a>
             </div>
 
             <div class="divide-y divide-lab-ink/8">
@@ -417,7 +427,7 @@ const workshopCategories = ["Todas", "IA", "Producto", "Sistemas", "Antropologí
                         {book.data.description}
                       </p>
                     </div>
-                    <div class="flex items-center gap-3 pl-7 md:pl-0 font-mono text-xs shrink-0">
+                    <div class="flex flex-wrap items-center gap-3 pl-7 md:pl-0 font-mono text-xs shrink-0">
                       {book.data.evidenceUrl ? (
                         <a
                           href={book.data.evidenceUrl}
@@ -425,17 +435,28 @@ const workshopCategories = ["Todas", "IA", "Producto", "Sistemas", "Antropologí
                           rel="noopener noreferrer"
                           class="text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
                         >
-                          GitHub ↗
+                          {book.data.evidenceLabel || "GitHub"} ↗
                         </a>
                       ) : (
                         <span class="text-lab-coral-text uppercase tracking-wider text-[11px]">
-                          GitHub · en carga
+                          {book.data.stageLabel}
                         </span>
                       )}
-                      {book.data.secondaryLabel && (
-                        <span class="text-lab-muted text-[11px]">
-                          · {book.data.secondaryLabel}
-                        </span>
+                      {book.data.secondaryUrl ? (
+                        <a
+                          href={book.data.secondaryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-lab-muted hover:text-lab-cobalt uppercase tracking-wider text-[11px] no-underline transition-colors"
+                        >
+                          · {book.data.secondaryLabel || "Amazon"} ↗
+                        </a>
+                      ) : (
+                        book.data.secondaryLabel && (
+                          <span class="text-lab-muted text-[11px]">
+                            · {book.data.secondaryLabel}
+                          </span>
+                        )
                       )}
                     </div>
                   </article>

@@ -4,10 +4,12 @@ anchor: "libros"
 description: "Cómo sostener claridad mental y empuje cuando el entorno juega en contra."
 kind: "book"
 visibility: "public"
-stage: "abierto"
-stageLabel: "Abierto en GitHub"
+stage: "activo"
+stageLabel: "Disponible en Amazon"
 order: 6
 updatedDate: 2026-12-25
-secondaryLabel: "Amazon / Smashwords"
+evidenceUrl: "https://www.amazon.com/stores/author/B07JLLBY1B/allbooks"
+evidenceLabel: "Amazon Kindle"
+secondaryLabel: "Página de autor"
 featured: false
 ---

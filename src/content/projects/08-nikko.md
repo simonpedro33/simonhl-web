@@ -6,10 +6,11 @@ kind: "agent"
 visibility: "public"
 stage: "activo"
 stageLabel: "Activo v0.2"
-stageNote: "uso interno"
 order: 8
 roman: "VIII"
 domain: "Institucional"
 updatedDate: 2026-12-25
+evidenceUrl: "https://github.com/simonpedro33/nikko"
+evidenceLabel: "github.com/simonpedro33/nikko"
 featured: true
 ---
