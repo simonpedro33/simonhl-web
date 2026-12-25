@@ -1,6 +1,5 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
-import Search from "./Search.astro";
 import Logo from "./Logo.astro";
 
 const navItems = [
@@ -42,18 +41,32 @@ const navItems = [
       }
     </div>
 
-    <!-- 3. UTILIDADES (Buscar + Seguir + Menú móvil) -->
-    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-      <div class="hidden sm:block w-36 xl:w-44">
-        <Search />
-      </div>
-
-      <a
-        href="/#seguir"
-        class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-lab-cobalt text-white hover:text-white hover:bg-lab-ink font-mono text-xs font-bold uppercase tracking-wider transition-colors no-underline whitespace-nowrap"
+    <!-- 3. NEWSLETTER COMPACTO EN BARRA + MENÚ MÓVIL -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <form
+        action="https://buttondown.email/api/emails/embed-subscribe/simonhl"
+        method="post"
+        target="popupwindow"
+        aria-label="Suscripción a Cartas desde el jardín"
+        class="hidden sm:flex items-center gap-1 p-1 rounded-lg border border-lab-ink/15 bg-lab-canvas focus-within:bg-white focus-within:border-lab-cobalt transition-colors"
       >
-        Seguir
-      </a>
+        <label for="header-email" class="sr-only">Correo para la newsletter</label>
+        <input
+          id="header-email"
+          type="email"
+          name="email"
+          placeholder="Newsletter · tu@correo.com"
+          required
+          class="w-40 xl:w-48 px-2.5 py-1 text-xs bg-transparent text-lab-ink placeholder:text-lab-muted/80 outline-none"
+        />
+        <input type="hidden" value="1" name="embed" />
+        <button
+          type="submit"
+          class="px-3 py-1.5 rounded-md bg-lab-cobalt hover:bg-lab-ink text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
+        >
+          Unirme
+        </button>
+      </form>
 
       <!-- Menú móvil / tablet (< lg) -->
       <details class="relative lg:hidden">
@@ -77,7 +90,7 @@ const navItems = [
           </svg>
         </summary>
         <div
-          class="absolute right-0 mt-2 w-56 bg-lab-paper border border-lab-ink/12 shadow-lg p-2.5 rounded-xl flex flex-col gap-0.5 z-50"
+          class="absolute right-0 mt-2 w-64 bg-lab-paper border border-lab-ink/12 shadow-lg p-3 rounded-xl flex flex-col gap-0.5 z-50"
         >
           <HeaderLink
             href="/"
@@ -95,12 +108,42 @@ const navItems = [
               </HeaderLink>
             ))
           }
+
+          <!-- Newsletter inline en móvil (< sm) -->
+          <form
+            action="https://buttondown.email/api/emails/embed-subscribe/simonhl"
+            method="post"
+            target="popupwindow"
+            class="sm:hidden mt-2 pt-2.5 border-t border-lab-ink/10 space-y-1.5"
+          >
+            <label for="mobile-header-email" class="block px-1 font-mono text-[10px] uppercase tracking-wider text-lab-muted">
+              Newsletter · Cartas desde el jardín
+            </label>
+            <div class="flex items-center gap-1 p-1 rounded-lg border border-lab-ink/15 bg-lab-canvas focus-within:bg-white focus-within:border-lab-cobalt">
+              <input
+                id="mobile-header-email"
+                type="email"
+                name="email"
+                placeholder="tu@correo.com"
+                required
+                class="flex-1 min-w-0 px-2 py-1 text-xs bg-transparent text-lab-ink outline-none"
+              />
+              <input type="hidden" value="1" name="embed" />
+              <button
+                type="submit"
+                class="px-2.5 py-1 rounded-md bg-lab-cobalt text-white font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer shrink-0"
+              >
+                Unirme
+              </button>
+            </div>
+          </form>
+
           <div class="border-t border-lab-ink/10 mt-2 pt-2 flex items-center justify-between px-3 font-mono text-[11px] uppercase tracking-wider text-lab-muted">
             <a href="/rss.xml" class="text-lab-coral-text hover:text-lab-ink no-underline font-semibold">
               RSS
             </a>
-            <a href="/#seguir" class="text-lab-cobalt hover:text-lab-ink no-underline">
-              Cartas →
+            <a href="/speaking/" class="text-lab-cobalt hover:text-lab-ink no-underline">
+              Speaker Kit →
             </a>
           </div>
         </div>
