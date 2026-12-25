@@ -48,7 +48,7 @@ export default function Newsletter() {
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-wider text-blueprint-gray">
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-wider text-blueprint-gray">
           <a
             href="/rss.xml"
             className="text-blueprint-white/80 hover:text-blueprint-gold transition-colors no-underline"
@@ -63,6 +63,33 @@ export default function Newsletter() {
             className="text-blueprint-white/80 hover:text-blueprint-gold transition-colors no-underline"
           >
             LinkedIn
+          </a>
+          <span className="text-white/20" aria-hidden="true">·</span>
+          <a
+            href="https://x.com/SimonLoyal"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blueprint-white/80 hover:text-blueprint-gold transition-colors no-underline"
+          >
+            X.com
+          </a>
+          <span className="text-white/20" aria-hidden="true">·</span>
+          <a
+            href="https://bsky.app/profile/simonloyal.bsky.social"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blueprint-white/80 hover:text-blueprint-gold transition-colors no-underline"
+          >
+            Bluesky
+          </a>
+          <span className="text-white/20" aria-hidden="true">·</span>
+          <a
+            href="https://mastodon.social/@simonloyal"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="text-blueprint-white/80 hover:text-blueprint-gold transition-colors no-underline"
+          >
+            Mastodon
           </a>
           <span className="text-white/20" aria-hidden="true">·</span>
           <a
