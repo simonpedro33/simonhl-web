@@ -4,6 +4,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BlueprintBackground from "../components/BlueprintBackground.astro";
+import labMetrics from "../data/lab_metrics.json";
 import { SITE_NAME } from "../consts";
 import "../styles/global.css";
 
@@ -19,6 +20,14 @@ const buildingCount = agents.filter(
   (a) => a.data.stage === "en-construccion",
 ).length;
 const queuedCount = agents.filter((a) => a.data.stage === "en-cola").length;
+
+const slugifyAgent = (title: string) =>
+  title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 const stageBadgeClass = (stage: string) => {
   switch (stage) {
@@ -61,7 +70,7 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
   <head>
     <BaseHead
       title={`Laboratorio · ${SITE_NAME}`}
-      description="Mi ejército de doce agentes (Robot Army) y la infraestructura propia que sostiene SimonHL."
+      description="Los 12 generales de mi Robot Army y la infraestructura propia que sostiene SimonHL."
     />
   </head>
   <body class="bg-lab-canvas text-lab-ink">
@@ -79,7 +88,7 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
             Laboratorio
           </h1>
           <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
-            Doce agentes especializados y cuatro sistemas propios en construcción pública.
+            Los 12 generales del Robot Army y cuatro sistemas propios en construcción pública.
           </p>
 
           <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 font-mono text-xs text-lab-muted tabular-nums">
@@ -90,12 +99,18 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
             <span>{buildingCount} en construcción</span>
             <span>{queuedCount} en cola</span>
             <span>{systems.length} sistemas propios</span>
+            <a
+              href="/laboratorio/metricas/"
+              class="sm:ml-auto font-semibold text-lab-cobalt hover:text-lab-ink no-underline"
+            >
+              Reporte semanal →
+            </a>
           </div>
         </div>
       </section>
 
       <!-- BLOQUE A · INFRAESTRUCTURA Y PROYECTOS (4-BAND NUMBERED CARDS estilo Alfredo) -->
-      <section id="infraestructura" class="py-14 md:py-16 px-6">
+      <section id="infraestructura" class="scroll-mt-24 py-14 md:py-16 px-6">
         <div class="max-w-5xl mx-auto">
           <div class="mb-7">
             <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
@@ -169,16 +184,19 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
         </div>
       </section>
 
-      <!-- BLOQUE B · EL ROBOT ARMY (MATRIZ VIVA DE 12 AGENTES) -->
-      <section id="robot-army" class="pb-16 px-6">
+      <!-- BLOQUE B · EL ROBOT ARMY (MATRIZ VIVA DE 12 GENERALES) -->
+      <section id="robot-army" class="scroll-mt-24 pb-16 px-6">
         <div class="max-w-5xl mx-auto">
           <div class="mb-6">
             <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
               02 · Matriz viva
             </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
-              El Robot Army ({agents.length} agentes)
+            <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-2">
+              Los {agents.length} generales del Robot Army
             </h2>
+            <p class="text-sm text-lab-muted m-0 max-w-2xl">
+              Mi equipo de {agents.length} agentes de IA especializados: {activeCount} están operativos hoy, {buildingCount} en desarrollo y {queuedCount} en hoja de ruta.
+            </p>
           </div>
 
           <div class="hidden md:block lab-card rounded-2xl overflow-hidden mb-10">
@@ -187,7 +205,7 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
                 <tr class="border-b border-lab-ink/10 bg-lab-canvas font-mono text-[11px] uppercase tracking-wider text-lab-muted">
                   <th class="py-3 px-4 w-12 text-center">#</th>
                   <th class="py-3 px-4 w-36">Dominio</th>
-                  <th class="py-3 px-4 w-32">Agente</th>
+                  <th class="py-3 px-4 w-32">General</th>
                   <th class="py-3 px-4 w-48">Estado</th>
                   <th class="py-3 px-4">Capacidad</th>
                 </tr>
@@ -196,8 +214,13 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
                 {
                   agents.map((agent) => {
                     const isUnnamed = agent.data.title === "Por nombrar";
+                    const slug = isUnnamed ? undefined : slugifyAgent(agent.data.title);
                     return (
-                      <tr class="hover:bg-lab-canvas/70 transition-colors">
+                      <tr
+                        id={slug}
+                        data-agent-target={slug}
+                        class="scroll-mt-28 hover:bg-lab-canvas/70 transition-colors"
+                      >
                         <td class="py-3.5 px-4 font-mono text-xs text-lab-cobalt text-center">
                           {agent.data.roman}
                         </td>
@@ -246,8 +269,12 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
             {
               agents.map((agent) => {
                 const isUnnamed = agent.data.title === "Por nombrar";
+                const slug = isUnnamed ? undefined : slugifyAgent(agent.data.title);
                 return (
-                  <article class="lab-card p-4 rounded-xl">
+                  <article
+                    data-agent-target={slug}
+                    class="scroll-mt-28 lab-card p-4 rounded-xl transition-colors"
+                  >
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="font-mono text-[11px] text-lab-cobalt">
                         {agent.data.roman} · {agent.data.domain}
@@ -282,6 +309,37 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
             }
           </div>
 
+          <div class="lab-card rounded-2xl px-6 py-5 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="min-w-0">
+              <div class="font-mono text-lab-cobalt text-[11px] uppercase tracking-[0.14em] mb-1">
+                03 · Telemetría pública · Corte {labMetrics.cutoff_date}
+              </div>
+              <p class="text-sm text-lab-muted m-0">
+                Conteos agregados de producción técnica, reutilización y calidad editorial (cero datos personales).
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 shrink-0 font-mono text-xs tabular-nums">
+              <span class="text-lab-ink">
+                <strong>{labMetrics.snapshot.core_artifacts_validated}</strong> Core
+              </span>
+              <span class="text-lab-ink">
+                <strong>{labMetrics.snapshot.missions_closed_total}</strong> misiones
+              </span>
+              <span class="text-lab-cobalt">
+                <strong>{String(labMetrics.snapshot.knowledge_reuse_rate_pct).replace(".", ",")}%</strong> reuse
+              </span>
+              <span class="text-lab-coral-text">
+                <strong>{labMetrics.editorial_engineering.slop_hits_total}</strong> AI-slop
+              </span>
+              <a
+                href="/laboratorio/metricas/"
+                class="font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline whitespace-nowrap"
+              >
+                Ver reporte semanal →
+              </a>
+            </div>
+          </div>
+
           <div class="lab-card rounded-xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">
             <p class="text-sm text-lab-muted m-0">
               ¿Buscas plantillas y decks listos para abrir?
@@ -291,7 +349,7 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
                 Ir a Artefactos →
               </a>
               <a href="/speaking/" class="text-lab-coral-text hover:text-lab-ink no-underline">
-                Conferencias →
+                Charlas →
               </a>
             </div>
           </div>
@@ -300,5 +358,26 @@ const systemMeta: Record<string, { kindTag: string; tech: string; footer: string
     </main>
 
     <Footer variant="light" />
+
+    <script is:inline>
+      function focusAgentFromHash() {
+        const hash = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+        if (!hash) return;
+        const candidates = Array.from(
+          document.querySelectorAll(`[data-agent-target="${CSS.escape(hash)}"]`)
+        );
+        const visible = candidates.find((el) => el.offsetParent !== null);
+        if (!visible) return;
+        visible.scrollIntoView({ behavior: "smooth", block: "center" });
+        visible.classList.add("bg-lab-cobalt-soft", "ring-2", "ring-lab-cobalt/40");
+        setTimeout(() => {
+          visible.classList.remove("bg-lab-cobalt-soft", "ring-2", "ring-lab-cobalt/40");
+        }, 2600);
+      }
+
+      document.addEventListener("DOMContentLoaded", focusAgentFromHash);
+      window.addEventListener("hashchange", focusAgentFromHash);
+      document.addEventListener("astro:page-load", focusAgentFromHash);
+    </script>
   </body>
 </html>

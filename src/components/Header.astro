@@ -6,8 +6,7 @@ const navItems = [
   { href: "/laboratorio/", label: "Laboratorio" },
   { href: "/artefactos/", label: "Artefactos" },
   { href: "/blog/", label: "Jardín" },
-  { href: "/about/", label: "Sobre mí" },
-  { href: "/speaking/", label: "Conferencias" },
+  { href: "/speaking/", label: "Charlas" },
 ];
 ---
 
@@ -50,51 +49,66 @@ const navItems = [
         aria-label="Suscripción a Cartas desde el jardín"
         class="hidden sm:flex items-center gap-1 p-1 rounded-lg border border-lab-ink/15 bg-lab-canvas focus-within:bg-white focus-within:border-lab-cobalt transition-colors"
       >
-        <label for="header-email" class="sr-only">Correo para la newsletter</label>
+        <label for="header-email" class="sr-only">Correo para Cartas desde el jardín</label>
         <input
           id="header-email"
           type="email"
           name="email"
-          placeholder="Newsletter · tu@correo.com"
+          placeholder="Tu correo electrónico"
           required
-          class="w-40 xl:w-48 px-2.5 py-1 text-xs bg-transparent text-lab-ink placeholder:text-lab-muted/80 outline-none"
+          class="w-40 xl:w-48 px-2.5 py-1.5 text-xs bg-transparent text-lab-ink placeholder:text-lab-muted/80 outline-none"
         />
         <input type="hidden" value="1" name="embed" />
         <button
           type="submit"
           class="px-3 py-1.5 rounded-md bg-lab-cobalt hover:bg-lab-ink text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
         >
-          Unirme
+          Suscribirme
         </button>
       </form>
 
       <!-- Menú móvil / tablet (< lg) -->
-      <details class="relative lg:hidden">
+      <details data-mobile-menu class="group relative lg:hidden">
         <summary
-          aria-label="Abrir menú de navegación"
-          class="list-none cursor-pointer flex items-center justify-center w-9 h-9 border border-lab-ink/15 bg-lab-canvas text-lab-ink hover:border-lab-cobalt transition-colors rounded-md"
+          aria-label="Abrir o cerrar menú de navegación"
+          class="list-none cursor-pointer flex items-center justify-center w-11 h-11 border border-lab-ink/15 bg-lab-canvas text-lab-ink hover:border-lab-cobalt transition-colors rounded-lg"
         >
           <svg
-            width="18"
-            height="18"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
             stroke-linecap="square"
             aria-hidden="true"
+            class="group-open:hidden"
           >
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="square"
+            aria-hidden="true"
+            class="hidden group-open:block"
+          >
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
         </summary>
         <div
-          class="absolute right-0 mt-2 w-64 bg-lab-paper border border-lab-ink/12 shadow-lg p-3 rounded-xl flex flex-col gap-0.5 z-50"
+          class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2.5rem)] bg-lab-paper border border-lab-ink/12 shadow-lg p-3 rounded-xl flex flex-col gap-0.5 z-50"
         >
           <HeaderLink
             href="/"
-            class="nav-link px-3 py-2 rounded-md text-sm font-medium"
+            class="nav-link px-3 py-3 rounded-md text-sm font-medium min-h-[44px] flex items-center"
           >
             Inicio
           </HeaderLink>
@@ -102,7 +116,7 @@ const navItems = [
             navItems.map((item) => (
               <HeaderLink
                 href={item.href}
-                class="nav-link px-3 py-2 rounded-md text-sm font-medium"
+                class="nav-link px-3 py-3 rounded-md text-sm font-medium min-h-[44px] flex items-center"
               >
                 {item.label}
               </HeaderLink>
@@ -114,36 +128,36 @@ const navItems = [
             action="https://buttondown.email/api/emails/embed-subscribe/simonhl"
             method="post"
             target="popupwindow"
-            class="sm:hidden mt-2 pt-2.5 border-t border-lab-ink/10 space-y-1.5"
+            class="sm:hidden mt-2 pt-3 border-t border-lab-ink/10 space-y-2"
           >
-            <label for="mobile-header-email" class="block px-1 font-mono text-[10px] uppercase tracking-wider text-lab-muted">
-              Newsletter · Cartas desde el jardín
+            <label for="mobile-header-email" class="block px-1 font-mono text-[11px] uppercase tracking-wider text-lab-muted">
+              Cartas desde el jardín
             </label>
             <div class="flex items-center gap-1 p-1 rounded-lg border border-lab-ink/15 bg-lab-canvas focus-within:bg-white focus-within:border-lab-cobalt">
               <input
                 id="mobile-header-email"
                 type="email"
                 name="email"
-                placeholder="tu@correo.com"
+                placeholder="Tu correo electrónico"
                 required
-                class="flex-1 min-w-0 px-2 py-1 text-xs bg-transparent text-lab-ink outline-none"
+                class="flex-1 min-w-0 px-2.5 py-2 text-xs bg-transparent text-lab-ink outline-none min-h-[40px]"
               />
               <input type="hidden" value="1" name="embed" />
               <button
                 type="submit"
-                class="px-2.5 py-1 rounded-md bg-lab-cobalt text-white font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer shrink-0"
+                class="px-3 py-2 rounded-md bg-lab-cobalt text-white font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer shrink-0 min-h-[40px]"
               >
-                Unirme
+                Suscribirme
               </button>
             </div>
           </form>
 
-          <div class="border-t border-lab-ink/10 mt-2 pt-2 flex items-center justify-between px-3 font-mono text-[11px] uppercase tracking-wider text-lab-muted">
-            <a href="/rss.xml" class="text-lab-coral-text hover:text-lab-ink no-underline font-semibold">
+          <div class="border-t border-lab-ink/10 mt-2 pt-2 flex items-center justify-between px-3 py-1 font-mono text-xs uppercase tracking-wider text-lab-muted">
+            <a href="/rss.xml" class="text-lab-coral-text hover:text-lab-ink no-underline font-semibold py-1.5">
               RSS
             </a>
-            <a href="/speaking/" class="text-lab-cobalt hover:text-lab-ink no-underline">
-              Conferencias →
+            <a href="/about/" class="text-lab-muted hover:text-lab-cobalt no-underline py-1.5">
+              Sobre mí →
             </a>
           </div>
         </div>
@@ -151,6 +165,32 @@ const navItems = [
     </div>
   </nav>
 </header>
+
+<script is:inline>
+  function bindMobileMenuDismiss() {
+    if (window.__simonhlMenuBound) return;
+    window.__simonhlMenuBound = true;
+
+    document.addEventListener("click", (event) => {
+      const openMenus = document.querySelectorAll("details[data-mobile-menu][open]");
+      openMenus.forEach((menu) => {
+        if (!menu.contains(event.target)) {
+          menu.removeAttribute("open");
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      document
+        .querySelectorAll("details[data-mobile-menu][open]")
+        .forEach((menu) => menu.removeAttribute("open"));
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", bindMobileMenuDismiss);
+  document.addEventListener("astro:page-load", bindMobileMenuDismiss);
+</script>
 
 <style is:global>
   header a.nav-link {

@@ -1,0 +1,912 @@
+---
+import BaseHead from "../../components/BaseHead.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import BlueprintBackground from "../../components/BlueprintBackground.astro";
+import labMetrics from "../../data/lab_metrics.json";
+import { SITE_NAME } from "../../consts";
+import "../../styles/global.css";
+
+const {
+  cutoff_date: cutoffDate,
+  cutoff_iso_week: cutoffWeek,
+  snapshot,
+  knowledge_reuse_by_kind: reuseByKind,
+  editorial_engineering: editorial,
+  undated_baseline: undatedBaseline,
+  monthly_series: monthlySeries,
+  weekly_series: weeklySeries,
+} = labMetrics;
+
+const fmtInt = (n: number) => new Intl.NumberFormat("es-ES").format(n);
+const fmtDec = (n: number, digits = 1) =>
+  new Intl.NumberFormat("es-ES", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(n);
+
+const shortMonth = (ym: string) => {
+  const [y, m] = ym.split("-");
+  const names = [
+    "ene",
+    "feb",
+    "mar",
+    "abr",
+    "may",
+    "jun",
+    "jul",
+    "ago",
+    "sep",
+    "oct",
+    "nov",
+    "dic",
+  ];
+  const idx = Number(m) - 1;
+  return `${names[idx] ?? m} ${y.slice(2)}`;
+};
+
+const shortWeek = (yw: string) => {
+  const parts = yw.split("-W");
+  return parts.length === 2 ? `W${parts[1]}` : yw;
+};
+
+const kpiCards = [
+  {
+    code: "KPI-01",
+    label: "Zettels atómicos",
+    value: fmtInt(snapshot.zettels_total),
+    sub: "Notas permanentes conectadas",
+    accent: "text-lab-cobalt",
+  },
+  {
+    code: "KPI-02",
+    label: "Sources y Repo ADRs",
+    value: fmtInt(snapshot.sources_total),
+    sub: `${fmtInt(snapshot.repo_adrs_total)} ADRs técnicos destilados`,
+    accent: "text-lab-cobalt",
+  },
+  {
+    code: "KPI-03",
+    label: "Artefactos Core validados",
+    value: fmtInt(snapshot.core_artifacts_validated),
+    sub: `${fmtInt(snapshot.core_validation_errors)} errores de esquema`,
+    accent: "text-lab-ink",
+  },
+  {
+    code: "KPI-04",
+    label: "ADRs",
+    value: fmtInt(snapshot.art_decisions_total),
+    sub: `Architecture Decision Records (${fmtInt(snapshot.memory_docs_total)} docs)`,
+    accent: "text-lab-ink",
+  },
+  {
+    code: "KPI-05",
+    label: "Misiones cerradas",
+    value: fmtInt(snapshot.missions_closed_total),
+    sub: "Tickets archivados con evidencia",
+    accent: "text-lab-ink",
+  },
+  {
+    code: "KPI-06",
+    label: "Piezas editoriales",
+    value: fmtInt(snapshot.editorial_published_total),
+    sub: `publicadas · ${fmtInt(snapshot.editorial_drafting_total)} en borrador`,
+    accent: "text-lab-coral-text",
+  },
+  {
+    code: "KPI-07",
+    label: "Commits Git",
+    value: fmtInt(snapshot.git_commits_total),
+    sub: `${fmtDec(snapshot.git_commits_per_week)}/sem · ${fmtInt(snapshot.git_commits_codex)} Codex / ${fmtInt(snapshot.git_commits_core)} Core`,
+    accent: "text-lab-coral-text",
+  },
+  {
+    code: "KPI-08",
+    label: "Knowledge Reuse Rate",
+    value: `${fmtDec(snapshot.knowledge_reuse_rate_pct)}%`,
+    sub: `${fmtInt(snapshot.knowledge_reused_assets)}/${fmtInt(snapshot.knowledge_total_assets)} activos reutilizados`,
+    accent: "text-lab-cobalt",
+  },
+];
+
+// --- SVG 1: Cumulative Growth (Monthly Series) ---
+const cumW = 760;
+const cumH = 268;
+const cumPad = { top: 20, right: 20, bottom: 38, left: 46 };
+const cumPlotW = cumW - cumPad.left - cumPad.right;
+const cumPlotH = cumH - cumPad.top - cumPad.bottom;
+
+const rawMaxCum = Math.max(
+  10,
+  ...monthlySeries.map((d) => d.cumulative.total_dated_assets),
+);
+const cumYMax = Math.ceil(rawMaxCum / 50) * 50;
+const cumTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(cumYMax * t));
+
+const cumX = (i: number) =>
+  monthlySeries.length <= 1
+    ? cumPad.left + cumPlotW / 2
+    : cumPad.left + (i / (monthlySeries.length - 1)) * cumPlotW;
+const cumY = (v: number) => cumPad.top + cumPlotH - (v / cumYMax) * cumPlotH;
+
+const makePolyline = (selector: (d: (typeof monthlySeries)[number]) => number) =>
+  monthlySeries.map((d, i) => `${cumX(i).toFixed(1)},${cumY(selector(d)).toFixed(1)}`).join(" ");
+
+const totalLinePts = makePolyline((d) => d.cumulative.total_dated_assets);
+const coreLinePts = makePolyline((d) => d.cumulative.core_artifacts);
+const artLinePts = makePolyline((d) => d.cumulative.art_decisions);
+const missionsLinePts = makePolyline((d) => d.cumulative.missions_closed);
+
+const totalAreaPath =
+  monthlySeries.length > 0
+    ? `M ${cumX(0).toFixed(1)},${cumY(0).toFixed(1)} ` +
+      monthlySeries
+        .map((d, i) => `L ${cumX(i).toFixed(1)},${cumY(d.cumulative.total_dated_assets).toFixed(1)}`)
+        .join(" ") +
+      ` L ${cumX(monthlySeries.length - 1).toFixed(1)},${cumY(0).toFixed(1)} Z`
+    : "";
+
+const lastMonth = monthlySeries[monthlySeries.length - 1];
+const lastX = cumX(Math.max(0, monthlySeries.length - 1));
+
+// --- SVG 2: Weekly Rhythm (Stacked Bars over 12 ISO Weeks) ---
+const wkW = 760;
+const wkH = 260;
+const wkPad = { top: 24, right: 16, bottom: 40, left: 42 };
+const wkPlotW = wkW - wkPad.left - wkPad.right;
+const wkPlotH = wkH - wkPad.top - wkPad.bottom;
+
+const weeklyTotals = weeklySeries.map(
+  (w) =>
+    w.delta.assets_created +
+    w.delta.missions_closed +
+    w.delta.git_commits +
+    w.delta.editorial_published,
+);
+const rawMaxWk = Math.max(10, ...weeklyTotals);
+const wkStep = rawMaxWk <= 20 ? 5 : rawMaxWk <= 60 ? 15 : 25;
+const wkYMax = Math.ceil(rawMaxWk / wkStep) * wkStep;
+const wkTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(wkYMax * t));
+
+const barSlotW = wkPlotW / Math.max(1, weeklySeries.length);
+const barW = Math.min(34, Math.max(16, barSlotW * 0.58));
+const wkY = (v: number) => wkPad.top + wkPlotH - (v / wkYMax) * wkPlotH;
+
+const weeklyBars = weeklySeries.map((w, i) => {
+  const centerX = wkPad.left + barSlotW * (i + 0.5);
+  const x = centerX - barW / 2;
+  const base = wkPad.top + wkPlotH;
+  const rawSegments = [
+    { val: w.delta.assets_created, color: "#1D70D8" },
+    { val: w.delta.missions_closed, color: "#0F1D40" },
+    { val: w.delta.git_commits, color: "#EA580C" },
+    { val: w.delta.editorial_published, color: "#0D9488" },
+  ];
+  let acc = 0;
+  const rects = rawSegments
+    .filter((seg) => seg.val > 0)
+    .map((seg) => {
+      const segH = (seg.val / wkYMax) * wkPlotH;
+      acc += seg.val;
+      return {
+        x,
+        y: base - (acc / wkYMax) * wkPlotH,
+        width: barW,
+        height: Math.max(1.5, segH),
+        color: seg.color,
+      };
+    });
+  return {
+    period: w.period,
+    label: shortWeek(w.period),
+    centerX,
+    x,
+    total: weeklyTotals[i],
+    isCurrent: w.period === cutoffWeek,
+    rects,
+  };
+});
+
+const reuseKindLabels: Record<string, string> = {
+  lab_memory: "ADRs (Architecture Decision Records)",
+  source: "Sources y Repo ADRs",
+  zettel: "Zettels atómicos",
+  core_artifact: "Artefactos Core",
+};
+
+const reuseOrdered = [...reuseByKind].sort(
+  (a, b) => b.reuse_rate_pct - a.reuse_rate_pct,
+);
+
+const pipelineStages = [
+  { key: "published", label: "Publicadas", count: editorial.by_stage.published, color: "bg-lab-coral" },
+  { key: "drafting", label: "En borrador", count: editorial.by_stage.drafting, color: "bg-lab-cobalt" },
+  { key: "backlog", label: "En backlog", count: editorial.by_stage.backlog, color: "bg-lab-ink-soft" },
+  { key: "planning", label: "Planificadas", count: editorial.by_stage.planning, color: "bg-lab-ink/25" },
+];
+const pipelineTotal = Math.max(1, snapshot.editorial_total);
+
+const stylometrics = editorial.stylometrics_per_1k_words;
+const weeklyTableRows = [...weeklySeries].reverse();
+const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <BaseHead
+      title={`Reporte Semanal del Laboratorio · ${SITE_NAME}`}
+      description="Métricas públicas y agregadas del SimonHL Venture Lab: crecimiento semanal de activos técnicos, reutilización del conocimiento, ritmo de ejecución e ingeniería editorial."
+    />
+  </head>
+  <body class="bg-lab-canvas text-lab-ink">
+    <Header />
+
+    <main data-pagefind-body class="overflow-x-clip">
+      <!-- CABECERA -->
+      <section class="relative overflow-hidden bg-lab-paper border-b border-lab-ink/10 py-12 md:py-16 px-6">
+        <BlueprintBackground variant="light" />
+        <div class="relative z-10 max-w-5xl mx-auto">
+          <a
+            href="/laboratorio/"
+            class="inline-flex items-center gap-1.5 font-mono text-xs text-lab-cobalt hover:text-lab-ink no-underline mb-4"
+          >
+            ← Volver al Laboratorio
+          </a>
+          <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
+            Laboratorio · Telemetría pública agregada
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
+            Reporte Semanal del Laboratorio
+          </h1>
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
+            Cuánto capital técnico se produce, se conecta y se reutiliza cada semana en SimonHL.
+            Solo conteos agregados exportados desde nuestro motor local en SQLite.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 font-mono text-xs text-lab-muted tabular-nums">
+            <span class="inline-flex items-center gap-2 text-lab-ink font-semibold">
+              <span class="w-2 h-2 rounded-full bg-lab-coral" aria-hidden="true"></span>
+              Corte: {cutoffDate}
+            </span>
+            <span>Semana {cutoffWeek}</span>
+            <span>{fmtInt(snapshot.graph_documents_total)} archivos conectados</span>
+            <span>{fmtDec(snapshot.graph_resolution_pct)}% enlaces verificados</span>
+            <span>0 datos personales</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LECTURA HUMANA (Ley de Tesler · Divulgación progresiva) -->
+      <section class="pt-10 md:pt-12 px-6 overflow-x-clip">
+        <div class="max-w-5xl mx-auto">
+          <div class="lab-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-lab-cobalt">
+            <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1.5">
+              Resumen en lenguaje llano
+            </div>
+            <p class="text-[15px] sm:text-base text-lab-ink leading-relaxed m-0 max-w-3xl">
+              Al cierre de la semana <strong class="font-semibold">{cutoffWeek}</strong>, el laboratorio acumula{" "}
+              <strong class="font-semibold tabular-nums">{fmtInt(snapshot.core_artifacts_validated)}</strong> documentos maestros validados,{" "}
+              <strong class="font-semibold tabular-nums">{fmtInt(snapshot.art_decisions_total)}</strong> decisiones de arquitectura documentadas y{" "}
+              <strong class="font-semibold tabular-nums">{fmtInt(snapshot.missions_closed_total)}</strong> misiones cerradas.
+              El <strong class="font-semibold tabular-nums">{fmtDec(snapshot.knowledge_reuse_rate_pct)}%</strong> del conocimiento guardado ya alimenta proyectos o publicaciones reales, con{" "}
+              <strong class="font-semibold tabular-nums">{fmtInt(editorial.slop_hits_total)}</strong> alertas de texto genérico en los borradores revisados.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 · KPI CARDS -->
+      <section class="py-10 md:py-12 px-6 overflow-x-clip">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div class="min-w-0">
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+                01 · Instantánea al corte
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
+                Indicadores de producción y reutilización
+              </h2>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-lab-cobalt/25 bg-lab-cobalt-soft text-lab-cobalt max-w-full">
+              Esquema {labMetrics.schema}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {
+              kpiCards.map((card) => (
+                <article class="lab-card rounded-xl p-5 flex flex-col justify-between min-w-0">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted mb-3">
+                    {card.code} · {card.label}
+                  </div>
+                  <div class={`text-3xl sm:text-4xl font-black tracking-tight tabular-nums leading-none mb-2 ${card.accent}`}>
+                    {card.value}
+                  </div>
+                  <div class="text-xs text-lab-muted leading-snug">
+                    {card.sub}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · GRÁFICA CRECIMIENTO ACUMULADO -->
+      <section class="pb-12 md:pb-14 px-6 overflow-x-clip">
+        <div class="max-w-5xl mx-auto">
+          <div class="lab-card rounded-2xl p-5 sm:p-8 min-w-0 overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+                  02 · Evolución mensual acumulada
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-lab-ink m-0">
+                  Crecimiento de activos fechados
+                </h2>
+              </div>
+
+              <div class="flex flex-wrap gap-x-4 gap-y-2 font-mono text-[11px] text-lab-muted tabular-nums">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-0.5 bg-lab-cobalt inline-block" aria-hidden="true"></span>
+                  Total fechados ({lastMonth?.cumulative.total_dated_assets ?? 0})
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-0.5 bg-lab-coral inline-block" aria-hidden="true"></span>
+                  Core fechados ({lastMonth?.cumulative.core_artifacts ?? 0})
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-0.5 bg-lab-ink inline-block" aria-hidden="true"></span>
+                  ADRs ({lastMonth?.cumulative.art_decisions ?? 0})
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 border-t-2 border-dashed border-slate-500 inline-block" aria-hidden="true"></span>
+                  Misiones ({lastMonth?.cumulative.missions_closed ?? 0})
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <svg
+                viewBox={`0 0 ${cumW} ${cumH}`}
+                class="w-full h-auto min-w-[560px] block"
+                role="img"
+                aria-label="Gráfica de líneas del crecimiento mensual acumulado de activos fechados del laboratorio"
+              >
+                <defs>
+                  <linearGradient id="labTotalArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1D70D8" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#1D70D8" stop-opacity="0.01" />
+                  </linearGradient>
+                </defs>
+
+                {
+                  cumTicks.map((tick) => {
+                    const y = cumY(tick);
+                    return (
+                      <g>
+                        <line
+                          x1={cumPad.left}
+                          y1={y}
+                          x2={cumW - cumPad.right}
+                          y2={y}
+                          stroke={tick === 0 ? "rgba(15,29,64,0.18)" : "rgba(15,29,64,0.08)"}
+                          stroke-width="1"
+                        />
+                        <text
+                          x={cumPad.left - 10}
+                          y={y + 4}
+                          text-anchor="end"
+                          fill="#475569"
+                          font-size="11"
+                          font-family="JetBrains Mono, ui-monospace, monospace"
+                        >
+                          {tick}
+                        </text>
+                      </g>
+                    );
+                  })
+                }
+
+                {totalAreaPath && <path d={totalAreaPath} fill="url(#labTotalArea)" />}
+
+                <polyline
+                  points={missionsLinePts}
+                  fill="none"
+                  stroke="#64748B"
+                  stroke-width="2"
+                  stroke-dasharray="4 4"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <polyline
+                  points={artLinePts}
+                  fill="none"
+                  stroke="#0F1D40"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <polyline
+                  points={coreLinePts}
+                  fill="none"
+                  stroke="#EA580C"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <polyline
+                  points={totalLinePts}
+                  fill="none"
+                  stroke="#1D70D8"
+                  stroke-width="2.75"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+
+                {
+                  monthlySeries.map((d, i) => {
+                    const cx = cumX(i);
+                    const cy = cumY(d.cumulative.total_dated_assets);
+                    return (
+                      <g>
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r={i === monthlySeries.length - 1 ? "4.5" : "3"}
+                          fill="#FFFFFF"
+                          stroke="#1D70D8"
+                          stroke-width="2.2"
+                        />
+                        <text
+                          x={cx}
+                          y={cumH - 12}
+                          text-anchor="middle"
+                          fill={i === monthlySeries.length - 1 ? "#0F1D40" : "#475569"}
+                          font-weight={i === monthlySeries.length - 1 ? "700" : "400"}
+                          font-size="11"
+                          font-family="JetBrains Mono, ui-monospace, monospace"
+                        >
+                          {shortMonth(d.period)}
+                        </text>
+                      </g>
+                    );
+                  })
+                }
+
+                {
+                  lastMonth && (
+                    <text
+                      x={lastX - 6}
+                      y={Math.max(14, cumY(lastMonth.cumulative.total_dated_assets) - 10)}
+                      text-anchor="end"
+                      fill="#1D70D8"
+                      font-size="12"
+                      font-weight="700"
+                      font-family="JetBrains Mono, ui-monospace, monospace"
+                    >
+                      {lastMonth.cumulative.total_dated_assets}
+                    </text>
+                  )
+                }
+              </svg>
+            </div>
+
+            <p class="mt-4 pt-3.5 border-t border-lab-ink/8 text-xs text-lab-muted leading-relaxed m-0">
+              Nota de trazabilidad: la curva acumula únicamente activos con fecha explícita en sus metadatos.
+              Existen además <strong class="text-lab-ink tabular-nums">{fmtInt(undatedBaseline.core_artifacts)}</strong> documentos Core y{" "}
+              <strong class="text-lab-ink tabular-nums">{fmtInt(undatedBaseline.sources)}</strong> sources históricas sin fecha YAML explícita
+              que sí computan en los totales globales y en el Knowledge Reuse Rate ({fmtDec(snapshot.knowledge_reuse_rate_pct)}%).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · RITMO SEMANAL + KNOWLEDGE REUSE -->
+      <section class="pb-12 md:pb-14 px-6 overflow-x-clip">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Barras semanales -->
+          <div class="lab-card rounded-2xl p-5 sm:p-7 lg:col-span-8 flex flex-col min-w-0 overflow-hidden">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+              <div>
+                <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+                  03 · Ritmo semanal (12 semanas)
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-lab-ink m-0">
+                  Producción por semana ISO
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-lab-muted tabular-nums">
+                {fmtInt(totalWeeklyActivity)} movimientos en el trimestre
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-x-4 gap-y-1.5 mb-4 font-mono text-[11px] text-lab-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-lab-cobalt inline-block" aria-hidden="true"></span>
+                Activos de conocimiento
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-lab-ink inline-block" aria-hidden="true"></span>
+                Misiones cerradas
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-lab-coral inline-block" aria-hidden="true"></span>
+                Commits Git
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-[#0D9488] inline-block" aria-hidden="true"></span>
+                Piezas publicadas
+              </span>
+            </div>
+
+            <div class="w-full overflow-x-auto mt-auto">
+              <svg
+                viewBox={`0 0 ${wkW} ${wkH}`}
+                class="w-full h-auto min-w-[520px] block"
+                role="img"
+                aria-label="Gráfica de barras apiladas con la producción semanal del laboratorio en las últimas 12 semanas ISO"
+              >
+                {
+                  wkTicks.map((tick) => {
+                    const y = wkY(tick);
+                    return (
+                      <g>
+                        <line
+                          x1={wkPad.left}
+                          y1={y}
+                          x2={wkW - wkPad.right}
+                          y2={y}
+                          stroke={tick === 0 ? "rgba(15,29,64,0.18)" : "rgba(15,29,64,0.08)"}
+                          stroke-width="1"
+                        />
+                        <text
+                          x={wkPad.left - 8}
+                          y={y + 4}
+                          text-anchor="end"
+                          fill="#475569"
+                          font-size="11"
+                          font-family="JetBrains Mono, ui-monospace, monospace"
+                        >
+                          {tick}
+                        </text>
+                      </g>
+                    );
+                  })
+                }
+
+                {
+                  weeklyBars.map((bar) => (
+                    <g>
+                      {bar.isCurrent && (
+                        <rect
+                          x={bar.x - 5}
+                          y={wkPad.top - 4}
+                          width={barW + 10}
+                          height={wkPlotH + 4}
+                          rx="6"
+                          fill="#EAF3FF"
+                          opacity="0.7"
+                        />
+                      )}
+                      {bar.rects.map((r) => (
+                        <rect
+                          x={r.x}
+                          y={r.y}
+                          width={r.width}
+                          height={r.height}
+                          fill={r.color}
+                        />
+                      ))}
+                      {bar.total > 0 && (
+                        <text
+                          x={bar.centerX}
+                          y={Math.max(13, wkY(bar.total) - 6)}
+                          text-anchor="middle"
+                          fill="#0F1D40"
+                          font-size="10.5"
+                          font-weight="700"
+                          font-family="JetBrains Mono, ui-monospace, monospace"
+                        >
+                          {bar.total}
+                        </text>
+                      )}
+                      <text
+                        x={bar.centerX}
+                        y={wkH - 14}
+                        text-anchor="middle"
+                        fill={bar.isCurrent ? "#1D70D8" : "#475569"}
+                        font-weight={bar.isCurrent ? "700" : "400"}
+                        font-size="10.5"
+                        font-family="JetBrains Mono, ui-monospace, monospace"
+                      >
+                        {bar.label}
+                      </text>
+                    </g>
+                  ))
+                }
+              </svg>
+            </div>
+          </div>
+
+          <!-- Reuse breakdown + graph health -->
+          <div class="lab-card rounded-2xl p-5 sm:p-7 lg:col-span-4 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
+                Reutilización
+              </div>
+              <h2 class="text-xl font-bold text-lab-ink mb-2">
+                Knowledge Reuse por tipo
+              </h2>
+              <p class="text-xs text-lab-muted mb-5 leading-relaxed">
+                Porcentaje de activos curados que ya alimentan misiones o piezas editoriales reales.
+              </p>
+
+              <div class="space-y-4">
+                {
+                  reuseOrdered.map((item) => (
+                    <div>
+                      <div class="flex items-baseline justify-between gap-2 mb-1">
+                        <span class="text-xs font-semibold text-lab-ink">
+                          {reuseKindLabels[item.asset_kind] ?? item.asset_kind}
+                        </span>
+                        <span class="font-mono text-xs font-bold text-lab-cobalt tabular-nums">
+                          {fmtDec(item.reuse_rate_pct)}%
+                        </span>
+                      </div>
+                      <div class="h-2 w-full rounded-full bg-lab-mist overflow-hidden">
+                        <div
+                          class="h-full rounded-full bg-lab-cobalt"
+                          style={`width: ${Math.max(2, Math.min(100, item.reuse_rate_pct))}%`}
+                        />
+                      </div>
+                      <div class="mt-1 font-mono text-[10px] text-lab-muted tabular-nums">
+                        {fmtInt(item.reused_assets)}/{fmtInt(item.total_assets)} reutilizados · {fmtInt(item.dormant_assets)} dormidos
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-lab-ink/10 space-y-1.5 font-mono text-[11px] tabular-nums">
+              <div class="flex items-center justify-between text-lab-muted">
+                <span>Enlaces resueltos</span>
+                <span class="text-lab-ink font-semibold">
+                  {fmtInt(snapshot.graph_relations_resolved)}/{fmtInt(snapshot.graph_relations_total)} ({fmtDec(snapshot.graph_resolution_pct)}%)
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-lab-muted">
+                <span>Puentes Codex ↔ Core</span>
+                <span class="text-lab-ink font-semibold">{fmtInt(snapshot.graph_cross_hemisphere_edges)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · INGENIERÍA EDITORIAL Y VOICE DNA -->
+      <section class="pb-12 md:pb-14 px-6 overflow-x-clip">
+        <div class="max-w-5xl mx-auto">
+          <div class="lab-card rounded-2xl p-5 sm:p-8 min-w-0">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <div>
+                <div class="font-mono text-lab-coral-text text-xs uppercase tracking-[0.14em] mb-1.5">
+                  04 · Ingeniería editorial
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-lab-ink m-0">
+                  Bilingüismo ES/EN, Voice DNA y filtro anti AI-slop
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-lab-muted tabular-nums">
+                Evaluado sobre {fmtInt(editorial.prose_pieces)} piezas con prosa real
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-7">
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted mb-1.5">
+                  Bilingüe ES / EN
+                </div>
+                <div class="text-2xl font-black text-lab-cobalt tabular-nums">
+                  {fmtDec(editorial.bilingual_complete_pct, 0)}%
+                </div>
+                <div class="font-mono text-[11px] text-lab-muted tabular-nums mt-0.5">
+                  {editorial.bilingual_complete_count}/{editorial.prose_pieces} piezas completas
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted mb-1.5">
+                  Filtro AI-slop
+                </div>
+                <div class="text-2xl font-black text-lab-ink tabular-nums">
+                  {fmtInt(editorial.slop_hits_total)} hits
+                </div>
+                <div class="font-mono text-[11px] text-lab-muted tabular-nums mt-0.5">
+                  {fmtDec(editorial.slop_free_pct, 0)}% limpias ({editorial.slop_free_pieces}/{editorial.prose_pieces})
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted mb-1.5">
+                  Voice DNA PASS
+                </div>
+                <div class="text-2xl font-black text-lab-coral-text tabular-nums">
+                  {fmtDec(editorial.voice_dna_pass_rate_pct)}%
+                </div>
+                <div class="font-mono text-[11px] text-lab-muted tabular-nums mt-0.5">
+                  {editorial.voice_dna_pass_count}/{editorial.prose_pieces} cumplen umbral
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted mb-1.5">
+                  X Free ≤ 280 chars
+                </div>
+                <div class="text-2xl font-black text-lab-ink tabular-nums">
+                  {fmtDec(editorial.x_fits_free_pct, 0)}%
+                </div>
+                <div class="font-mono text-[11px] text-lab-muted tabular-nums mt-0.5">
+                  {editorial.x_fits_free_count}/{editorial.prose_pieces} caben sin hilo
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-lab-ink/8">
+              <!-- Embudo editorial -->
+              <div>
+                <div class="flex items-baseline justify-between mb-2.5">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-lab-ink font-semibold">
+                    Pipeline editorial ({fmtInt(snapshot.editorial_total)} fichas)
+                  </span>
+                  <span class="font-mono text-[11px] text-lab-muted tabular-nums">
+                    Linaje en prosa: {fmtDec(editorial.lineage_prose_pct, 0)}%
+                  </span>
+                </div>
+                <div class="h-3 w-full rounded-full overflow-hidden flex bg-lab-mist mb-3">
+                  {
+                    pipelineStages.map((s) => (
+                      <div
+                        class={s.color}
+                        style={`width: ${(s.count / pipelineTotal) * 100}%`}
+                        title={`${s.label}: ${s.count}`}
+                      />
+                    ))
+                  }
+                </div>
+                <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-lab-muted tabular-nums">
+                  {
+                    pipelineStages.map((s) => (
+                      <span class="inline-flex items-center gap-1.5">
+                        <span class={`w-2 h-2 rounded-full ${s.color}`} aria-hidden="true"></span>
+                        {s.label}: <strong class="text-lab-ink">{s.count}</strong>
+                      </span>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <!-- Estilometría -->
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-ink font-semibold mb-2.5">
+                  Estilometría actual (por 1.000 palabras)
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 font-mono text-[11px] tabular-nums">
+                  <div class="rounded-lg bg-lab-canvas px-3 py-2 border border-lab-ink/8">
+                    <span class="text-lab-muted block">Rayas largas (—)</span>
+                    <strong class="text-lab-ink">{fmtDec(stylometrics.em_dashes, 2)}</strong>
+                    <span class="text-lab-muted"> · base {fmtDec(stylometrics.baseline_pre_ai_em_dashes, 2)}</span>
+                  </div>
+                  <div class="rounded-lg bg-lab-canvas px-3 py-2 border border-lab-ink/8">
+                    <span class="text-lab-muted block">Exclamaciones (!)</span>
+                    <strong class="text-lab-ink">{fmtDec(stylometrics.exclamations, 2)}</strong>
+                    <span class="text-lab-muted"> · base {fmtDec(stylometrics.baseline_pre_ai_exclamations, 2)}</span>
+                  </div>
+                  <div class="rounded-lg bg-lab-canvas px-3 py-2 border border-lab-ink/8">
+                    <span class="text-lab-muted block">Dos puntos (:)</span>
+                    <strong class="text-lab-ink">{fmtDec(stylometrics.colons, 2)}</strong>
+                  </div>
+                  <div class="rounded-lg bg-lab-canvas px-3 py-2 border border-lab-ink/8">
+                    <span class="text-lab-muted block">Paréntesis ()</span>
+                    <strong class="text-lab-ink">{fmtDec(stylometrics.parentheses, 2)}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · TABLA SEMANAL + NOTA DE PRIVACIDAD -->
+      <section class="pb-16 px-6 overflow-x-clip">
+        <div class="max-w-5xl mx-auto space-y-6">
+          <div class="lab-card rounded-2xl overflow-hidden min-w-0">
+            <div class="px-6 py-4 border-b border-lab-ink/10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-mono text-lab-cobalt text-[11px] uppercase tracking-[0.14em]">
+                  05 · Serie numérica verificable
+                </div>
+                <h2 class="text-lg font-bold text-lab-ink m-0">
+                  Últimas {weeklySeries.length} semanas ISO
+                </h2>
+              </div>
+              <span class="font-mono text-[11px] text-lab-muted">
+                Deltas semanales + acumulado de activos fechados
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse font-mono text-xs tabular-nums">
+                <thead>
+                  <tr class="border-b border-lab-ink/10 bg-lab-canvas text-[10px] uppercase tracking-wider text-lab-muted">
+                    <th class="py-2.5 px-4">Semana</th>
+                    <th class="py-2.5 px-3 text-right">Activos</th>
+                    <th class="py-2.5 px-3 text-right">Misiones</th>
+                    <th class="py-2.5 px-3 text-right">Publicadas</th>
+                    <th class="py-2.5 px-3 text-right">Commits</th>
+                    <th class="py-2.5 px-3 text-right">Acum. fechados</th>
+                    <th class="py-2.5 px-4 text-right">Reuse (fechados)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-lab-ink/8">
+                  {
+                    weeklyTableRows.map((w) => {
+                      const isCurrent = w.period === cutoffWeek;
+                      return (
+                        <tr class={isCurrent ? "bg-lab-cobalt-soft/55" : "hover:bg-lab-canvas/60"}>
+                          <td class="py-2.5 px-4 whitespace-nowrap">
+                            <span class="font-semibold text-lab-ink">{w.period}</span>
+                            <span class="text-lab-muted ml-2 text-[10px]">
+                              {w.week_start}
+                            </span>
+                          </td>
+                          <td class="py-2.5 px-3 text-right text-lab-cobalt font-semibold">
+                            {w.delta.assets_created > 0 ? `+${w.delta.assets_created}` : "—"}
+                          </td>
+                          <td class="py-2.5 px-3 text-right text-lab-ink">
+                            {w.delta.missions_closed > 0 ? `+${w.delta.missions_closed}` : "—"}
+                          </td>
+                          <td class="py-2.5 px-3 text-right text-lab-ink">
+                            {w.delta.editorial_published > 0 ? `+${w.delta.editorial_published}` : "—"}
+                          </td>
+                          <td class="py-2.5 px-3 text-right text-lab-coral-text font-semibold">
+                            {w.delta.git_commits > 0 ? `+${w.delta.git_commits}` : "—"}
+                          </td>
+                          <td class="py-2.5 px-3 text-right text-lab-ink font-semibold">
+                            {w.cumulative.total_dated_assets}
+                          </td>
+                          <td class="py-2.5 px-4 text-right text-lab-muted">
+                            {fmtDec(w.knowledge_reuse_rate_pct)}%
+                          </td>
+                        </tr>
+                      );
+                    })
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lab-card rounded-xl px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-xs text-lab-muted leading-relaxed m-0 max-w-3xl">
+              <strong class="text-lab-ink">Frontera de privacidad pública:</strong> este reporte se genera en build estático
+              desde un archivo JSON sanitizado y verificado automáticamente. Solo contiene conteos agregados de producción
+              técnica, misiones cerradas, calidad editorial y commits. Excluye por diseño registros personales, métricas
+              fisiológicas, nombres de terceros, rutas locales y notas internas de operación.
+            </p>
+            <a
+              href="/laboratorio/"
+              class="shrink-0 font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+            >
+              ← Laboratorio
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer variant="light" />
+  </body>
+</html>

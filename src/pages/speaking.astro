@@ -7,32 +7,43 @@ import { SITE_NAME } from "../consts";
 import "../styles/global.css";
 
 const speakerBio =
-  "Simón P. Hernández Leal es antropólogo, ingeniero de software y fundador de SimonHL, su laboratorio independiente de microempresas, sistemas y agentes de IA. Antes fundó y dirigió InterEncuentros (Parque Tecnológico Sartenejas), fue CEO de Giftinion (Wayra Telefónica, Start-Up Chile) y cofundador y CTO de NeeKids (premio Fundación Santillana en los enlightED Awards 2019). Hoy construye en público su Robot Army y artefactos abiertos para multiplicar el alcance de una sola persona.";
+  "Simón P. Hernández Leal es antropólogo, ingeniero de software y fundador de SimonHL, su laboratorio independiente de microempresas, sistemas y agentes de IA. Antes fundó y dirigió InterEncuentros (Parque Tecnológico Sartenejas), fue CEO de Giftinion (Wayra Telefónica, Start-Up Chile) y cofundador y CTO de NeeKids (premio Fundación Santillana en los enlightED Awards 2019). Hoy construye en público los 12 generales de su Robot Army y artefactos abiertos para multiplicar el alcance de una sola persona.";
+
+const inviteMailto =
+  "mailto:simon@simonhl.com?subject=" +
+  encodeURIComponent("Invitación a charla / evento — SimonHL") +
+  "&body=" +
+  encodeURIComponent(
+    "Hola Simón,\n\nMe gustaría invitarte a participar en nuestro evento.\n\n- Evento:\n- Organización:\n- Fecha tentativa:\n- Audiencia:\n- Tema de interés:\n- Modalidad (presencial / remoto):\n"
+  );
 
 const talkTopics = [
   {
     code: "01",
-    title:
-      "El laboratorio de una sola persona: operar con la capacidad de una organización usando software y agentes",
-    audience: "Aceleradoras y founders",
-    focus:
-      "Qué áreas sustituir con agentes especializados, qué decisiones conservar y cómo operar sin estructura pesada.",
+    featured: true,
+    title: "¿Hasta dónde puede llegar una sola persona?",
+    audience: "Emprendedores y aceleradoras",
+    duration: "30–45 min + Q&A",
+    takeaway:
+      "Experimentos de un antropólogo que construye software, agentes de IA y microempresas: qué automatizar, qué criterio conservar y cómo ampliar tus capacidades con herramientas propias.",
   },
   {
     code: "02",
-    title:
-      "Del prompt al Robot Army: agentes de IA con memoria en disco, datos soberanos y control humano",
-    audience: "Ingeniería y devs",
-    focus:
-      "Local Codex, SQLite soberano, Agent Skills, evaluaciones reproducibles y límites reales de autonomía.",
+    featured: false,
+    title: "Construir una segunda capacidad de trabajo",
+    audience: "Comunidades técnicas y devs",
+    duration: "35–45 min + demo",
+    takeaway:
+      "Demo en vivo de cómo diseñar agentes de IA con memoria en disco, datos soberanos (SQLite/Markdown) y supervisión humana en puntos claros.",
   },
   {
     code: "03",
-    title:
-      "Hacer simple lo complejo: lo que la antropología ve en las personas que el software suele ignorar",
-    audience: "Producto e innovación",
-    focus:
-      "Cómo el criterio antropológico y la observación real evitan construir tecnología que nadie usa.",
+    featured: false,
+    title: "Las cosas que el software pasa por alto",
+    audience: "Equipos de producto e innovación",
+    duration: "30–45 min + Q&A",
+    takeaway:
+      "Qué aprendemos al observar a las personas con mirada antropológica antes de diseñar tecnología, y por qué herramientas útiles en papel fracasan en la práctica.",
   },
 ];
 ---
@@ -41,8 +52,8 @@ const talkTopics = [
 <html lang="es">
   <head>
     <BaseHead
-      title={`Conferencias · ${SITE_NAME}`}
-      description="Conferencias y Speaker Kit de Simón P. Hernández Leal: bio copiable en 1 clic, 3 temas de charla, idiomas y contacto directo."
+      title={`Charlas y conferencias · ${SITE_NAME}`}
+      description="Charlas, paneles y podcasts de Simón P. Hernández Leal: antropología aplicada, software independiente y agentes de IA construidos en el laboratorio."
     />
   </head>
   <body class="bg-lab-canvas text-lab-ink">
@@ -54,60 +65,168 @@ const talkTopics = [
         <BlueprintBackground variant="light" />
         <div class="relative z-10 max-w-5xl mx-auto">
           <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
-            Conferencias · Speaker Kit · Charlas y podcasts
+            Charlas · Paneles · Podcasts · Mentoría
           </div>
           <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
-            Conferencias
+            Charlas y conferencias
           </h1>
-          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
-            Software independiente, agentes de IA aplicados y sistemas de apalancamiento personal.
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0 leading-relaxed">
+            Doy charlas sobre cómo construir con equipos pequeños, qué trabajo delegar a agentes de IA
+            y qué enseña la antropología sobre las personas que usan el software. Comparto ejemplos reales
+            del laboratorio y las decisiones que hay detrás.
           </p>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-lab-ink/10 pt-4 text-sm">
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
-                Correo
-              </div>
-              <a
-                href="mailto:simon@simonhl.com?subject=Invitaci%C3%B3n%20a%20charla%20%2F%20podcast%20%E2%80%94%20SimonHL"
-                class="font-mono font-semibold text-lab-cobalt hover:text-lab-ink no-underline break-all"
-              >
-                simon@simonhl.com
-              </a>
-            </div>
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
-                Formatos
-              </div>
-              <div class="text-lab-ink">Charlas, paneles, podcasts y mentoría</div>
-            </div>
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
-                Idiomas
-              </div>
-              <div class="text-lab-ink">Español e inglés</div>
-            </div>
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
-                Modalidad
-              </div>
-              <div class="text-lab-ink">Remoto (global) y presencial</div>
-            </div>
+          <div class="flex flex-wrap items-center gap-3 mb-7">
+            <a
+              href={inviteMailto}
+              class="inline-flex items-center justify-center min-h-[44px] bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider no-underline transition-colors"
+            >
+              Invítame a tu evento →
+            </a>
+            <a
+              href="#temas"
+              class="inline-flex items-center justify-center min-h-[44px] bg-white hover:bg-lab-cobalt-soft/70 text-lab-ink border border-lab-ink/16 px-5 py-2.5 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
+            >
+              Ver temas
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 font-mono text-xs text-lab-muted">
+            <span class="text-lab-ink font-semibold">Español e inglés</span>
+            <span>Remoto (global) y presencial</span>
+            <span>Charlas, paneles, talleres y podcasts</span>
           </div>
         </div>
       </section>
 
       <section class="py-14 px-6">
         <div class="max-w-5xl mx-auto space-y-8">
-          <!-- BIO COPIABLE EN 1 CLIC -->
-          <div id="bio" class="lab-card rounded-2xl p-6 sm:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <!-- 01 · TRES TEMAS DE CHARLA -->
+          <div id="temas" class="scroll-mt-24 lab-card rounded-2xl p-6 sm:p-8">
+            <div class="mb-6">
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
+                01 · Repertorio
+              </div>
+              <h2 class="text-2xl font-bold text-lab-ink m-0">
+                Tres charlas y qué se lleva la audiencia
+              </h2>
+            </div>
+
+            <div class="divide-y divide-lab-ink/8">
+              {
+                talkTopics.map((topic) => (
+                  <article class="py-5 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[210px_1fr] gap-2 md:gap-8">
+                    <div>
+                      <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold">
+                        {topic.code} · {topic.audience}
+                      </div>
+                      <div class="font-mono text-xs text-lab-muted mt-1">
+                        {topic.duration}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <h3 class="text-lg font-bold text-lab-ink m-0 leading-snug">
+                          {topic.title}
+                        </h3>
+                        {topic.featured && (
+                          <span class="font-mono text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-lab-cobalt-soft text-lab-cobalt border border-lab-cobalt/25">
+                            Charla insignia
+                          </span>
+                        )}
+                      </div>
+                      <p class="text-[15px] text-lab-muted leading-relaxed m-0 max-w-2xl">
+                        {topic.takeaway}
+                      </p>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- 02 · ARCHIVO Y ANTECEDENTES -->
+          <div id="archivo" class="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <article class="lab-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-cobalt mb-1.5 font-semibold">
+                  02 · Archivo abierto
+                </div>
+                <h3 class="text-lg font-bold text-lab-ink mb-1.5">
+                  Presentaciones y decks anteriores
+                </h3>
+                <p class="text-sm text-lab-muted leading-relaxed mb-4">
+                  Selección de presentaciones y clases públicas disponibles para consultar en línea:
+                </p>
+                <ul class="divide-y divide-lab-ink/8 border-t border-lab-ink/8 text-sm list-none p-0 m-0">
+                  <li class="py-2.5 flex items-baseline justify-between gap-3">
+                    <span class="font-medium text-lab-ink">Neuromotivación en contextos difíciles</span>
+                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2019</span>
+                  </li>
+                  <li class="py-2.5 flex items-baseline justify-between gap-3">
+                    <span class="font-medium text-lab-ink">Giftinion · Pitch Start-Up Chile</span>
+                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2016</span>
+                  </li>
+                  <li class="py-2.5 flex items-baseline justify-between gap-3">
+                    <span class="font-medium text-lab-ink">Curso Comportamiento del Consumidor (UCAB)</span>
+                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2016</span>
+                  </li>
+                  <li class="py-2.5 flex items-baseline justify-between gap-3">
+                    <span class="font-medium text-lab-ink">El Reloj de Productividad</span>
+                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2015</span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href="/slides/"
+                class="font-mono text-xs font-bold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              >
+                Ver todas las presentaciones →
+              </a>
+            </article>
+
+            <article class="lab-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mb-4 rounded-xl overflow-hidden border border-lab-ink/10 bg-lab-mist aspect-[16/10]">
+                  <img
+                    src="/trayectoria/software-1.jpg"
+                    alt="Simón P. Hernández Leal impartiendo charla sobre IA generativa en la Biblioteca Pública Adolfo Suárez de Ceuta (2023)"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-coral-text mb-1.5 font-semibold">
+                  Ponencia · Ceuta 2023
+                </div>
+                <h3 class="text-lg font-bold text-lab-ink mb-1.5">
+                  IA Generativa y ChatGPT en la práctica
+                </h3>
+                <p class="text-sm text-lab-muted leading-relaxed m-0">
+                  Charla impartida en la Biblioteca Pública Adolfo Suárez (24/11/2023) sobre uso
+                  práctico y criterio frente a herramientas de IA generativa.
+                </p>
+              </div>
+              <a
+                href="https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              >
+                Nota en La Verdad de Ceuta ↗
+              </a>
+            </article>
+          </div>
+
+          <!-- 03 · PARA ORGANIZADORES (BIO + CONTACTO + PUERTA A /ABOUT/) -->
+          <div id="organizadores" class="scroll-mt-24 lab-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
-                  01 · Lista para programa
+                  03 · Para organizadores
                 </div>
                 <h2 class="text-2xl font-bold text-lab-ink m-0">
-                  Bio en 3.ª persona
+                  Bio breve y contacto
                 </h2>
               </div>
               <button
@@ -125,122 +244,44 @@ const talkTopics = [
             >
               {speakerBio}
             </blockquote>
-          </div>
 
-          <!-- 3 TEMAS DE CHARLA -->
-          <div id="temas" class="lab-card rounded-2xl p-6 sm:p-8">
-            <div class="mb-6">
-              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
-                02 · Repertorio
-              </div>
-              <h2 class="text-2xl font-bold text-lab-ink m-0">
-                Tres temas de charla
-              </h2>
-            </div>
-
-            <div class="divide-y divide-lab-ink/8">
-              {
-                talkTopics.map((topic) => (
-                  <article class="py-5 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[175px_1fr] gap-2 md:gap-8">
-                    <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text pt-0.5 font-semibold">
-                      {topic.code} · {topic.audience}
-                    </div>
-                    <div>
-                      <h3 class="text-lg font-bold text-lab-ink mb-1 leading-snug">
-                        {topic.title}
-                      </h3>
-                      <p class="text-sm text-lab-muted leading-relaxed m-0 max-w-2xl">
-                        {topic.focus}
-                      </p>
-                    </div>
-                  </article>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- RECURSOS + ANTECEDENTE CEUTA 2023 -->
-          <div id="recursos" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <article class="lab-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-lab-ink/10 text-sm">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-coral-text mb-1.5 font-semibold">
-                  Antecedente · Ceuta 2023
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                  Correo directo
                 </div>
-                <h3 class="text-base font-bold text-lab-ink mb-1">
-                  Charla IA y ChatGPT
-                </h3>
-                <p class="text-sm text-lab-muted m-0">
-                  Biblioteca Pública Adolfo Suárez (24/11/2023).
+                <a
+                  href={inviteMailto}
+                  class="font-mono font-semibold text-lab-cobalt hover:text-lab-ink no-underline break-all"
+                >
+                  simon@simonhl.com
+                </a>
+                <p class="text-xs text-lab-muted mt-1 mb-0">
+                  Indica tema, audiencia y fecha tentativa.
                 </p>
               </div>
-              <a
-                href="https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
-              >
-                La Verdad de Ceuta ↗
-              </a>
-            </article>
-
-            <article class="lab-card rounded-2xl p-5 flex flex-col justify-between gap-3">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-cobalt mb-1.5">
-                  Prensa y cartel
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                  Retrato para cartel
                 </div>
-                <h3 class="text-base font-bold text-lab-ink mb-1">
-                  Retrato en alta resolución
-                </h3>
-                <p class="text-sm text-lab-muted m-0">
-                  Disponible por solicitud directa mientras se carga la descarga.
-                </p>
+                <a
+                  href="mailto:simon@simonhl.com?subject=Solicitud%20de%20retrato%20oficial%20%E2%80%94%20SimonHL"
+                  class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+                >
+                  Solicitar foto en alta →
+                </a>
               </div>
-              <a
-                href="mailto:simon@simonhl.com?subject=Solicitud%20de%20retrato%20oficial%20%E2%80%94%20Speaker%20Kit"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
-              >
-                Solicitar retrato →
-              </a>
-            </article>
-
-            <article class="lab-card rounded-2xl p-5 flex flex-col justify-between gap-3">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-cobalt mb-1.5">
-                  Archivo abierto
+                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                  Perfil y recorrido
                 </div>
-                <h3 class="text-base font-bold text-lab-ink mb-1">
-                  Presentaciones y decks
-                </h3>
-                <p class="text-sm text-lab-muted m-0">
-                  Repertorio en Google Slides en preparación.
-                </p>
+                <a
+                  href="/about/"
+                  class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-ink hover:text-lab-cobalt no-underline"
+                >
+                  Ver trayectoria completa (Sobre mí) →
+                </a>
               </div>
-              <a
-                href="/artefactos/#presentaciones"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
-              >
-                Ver en Artefactos →
-              </a>
-            </article>
-          </div>
-
-          <div class="lab-card rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <p class="text-sm text-lab-ink m-0">
-              Para invitarme, envíame tema, audiencia y fecha tentativa.
-            </p>
-            <div class="flex flex-wrap gap-4 font-mono text-xs font-bold uppercase tracking-wider shrink-0">
-              <a
-                href="mailto:simon@simonhl.com?subject=Invitaci%C3%B3n%20a%20charla%20%2F%20podcast%20%E2%80%94%20SimonHL"
-                class="bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white px-5 py-2.5 rounded-lg no-underline transition-colors"
-              >
-                Escribir a simon@simonhl.com →
-              </a>
-              <a
-                href="/about/"
-                class="inline-flex items-center text-lab-ink hover:text-lab-cobalt no-underline"
-              >
-                Sobre mí →
-              </a>
             </div>
           </div>
         </div>
