@@ -12,6 +12,7 @@ export const SITE_URL = 'https://simonhl.com';
 export const PERSON_SAME_AS = [
 	'https://www.linkedin.com/in/simonloyal/',
 	'https://github.com/simonpedro33',
+	'https://dev.to/simonloyal',
 	'https://x.com/SimonLoyal',
 	'https://www.youtube.com/@SimonHernandez',
 	'https://bsky.app/profile/simonloyal.bsky.social',
@@ -71,6 +72,25 @@ export const PERSON_WEBSITE_JSON_LD = {
 			inLanguage: 'es-ES',
 			author: { '@id': `${SITE_URL}/#person` },
 			publisher: { '@id': `${SITE_URL}/#person` },
+		},
+		{
+			'@type': 'ScholarlyArticle',
+			'@id': 'https://doi.org/10.5281/zenodo.24664355',
+			name: 'Recursive Sovereignty Model (RSM / Ordo Vivens)',
+			url: 'https://doi.org/10.5281/zenodo.24664355',
+			sameAs: 'https://zenodo.org/records/24664355',
+			identifier: {
+				'@type': 'PropertyValue',
+				propertyID: 'DOI',
+				value: '10.5281/zenodo.24664355',
+				url: 'https://doi.org/10.5281/zenodo.24664355',
+			},
+			author: { '@id': `${SITE_URL}/#person` },
+			publisher: {
+				'@type': 'Organization',
+				name: 'Zenodo (CERN)',
+				url: 'https://zenodo.org/',
+			},
 		},
 	],
 };

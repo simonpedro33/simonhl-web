@@ -11,7 +11,7 @@
 - **Identificador de investigador (ORCID):** https://orcid.org/0009-0003-0956-6561
 
 ## Método propio y sistemas abiertos
-- **Recursive Sovereignty Model (RSM / Ordo Vivens):** Método propio de arquitectura personal, técnica y económica para operar con soberanía operativa y palanca agéntica. Referenciado en ORCID: https://orcid.org/0009-0003-0956-6561
+- **Recursive Sovereignty Model (RSM / Ordo Vivens):** Método propio de arquitectura personal, técnica y económica para operar con soberanía operativa y palanca agéntica. Publicación oficial en Zenodo (DOI): https://doi.org/10.5281/zenodo.24664355 · ORCID: https://orcid.org/0009-0003-0956-6561
 - **Nikko (Open Source · MIT):** Agente local-first en TypeScript + Ollama para vigilancia y validación determinista de subvenciones, premios y convocatorias. Repositorio: https://github.com/simonpedro33/nikko
 - **Local Codex (Open Source):** Plantilla abierta de segundo cerebro soberano en Markdown + Agent Skills. Repositorio: https://github.com/simonpedro33/localcodex
 - **RAAF y Mente Lineal:** Protocolos abiertos de cierre de sesiones por resultado verificable y protección del foco ejecutivo, disponibles en https://simonhl.com/artefactos/
@@ -36,7 +36,9 @@
 ## Perfiles oficiales verificados (sameAs)
 - LinkedIn: https://www.linkedin.com/in/simonloyal/
 - GitHub (commits firmados con clave SSH verificada): https://github.com/simonpedro33
+- DEV Community (sindicación técnica con canonical_url a simonhl.com): https://dev.to/simonloyal
 - ORCID: https://orcid.org/0009-0003-0956-6561
+- Zenodo (DOI oficial de RSM): https://doi.org/10.5281/zenodo.24664355
 - F6S: https://www.f6s.com/member/simnp.hernndezleal
 - X.com: https://x.com/SimonLoyal
 - YouTube: https://www.youtube.com/@SimonHernandez
