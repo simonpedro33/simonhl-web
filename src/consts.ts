@@ -16,6 +16,8 @@ export const PERSON_SAME_AS = [
 	'https://www.youtube.com/@SimonHernandez',
 	'https://bsky.app/profile/simonloyal.bsky.social',
 	'https://mastodon.social/@simonloyal',
+	'https://orcid.org/0009-0003-0956-6561',
+	'https://www.f6s.com/member/simnp.hernndezleal',
 	'https://adplist.org/mentors/simon-hernandez-mqglmyfp',
 ] as const;
 
@@ -29,6 +31,12 @@ export const PERSON_WEBSITE_JSON_LD = {
 			alternateName: ['SimonHL', 'Simón Hernández', 'SimonLoyal'],
 			url: `${SITE_URL}/`,
 			image: `${SITE_URL}/simon-avatar.jpg`,
+			identifier: {
+				'@type': 'PropertyValue',
+				propertyID: 'ORCID',
+				value: '0009-0003-0956-6561',
+				url: 'https://orcid.org/0009-0003-0956-6561',
+			},
 			jobTitle: 'Fundador · Solopreneur Venture Builder & Arquitecto de Sistemas de IA',
 			description:
 				'Antropólogo tecnológico y constructor de microempresas, sistemas soberanos en disco y agentes de IA (Robot Army) en SimonHL Venture Lab.',
@@ -43,6 +51,7 @@ export const PERSON_WEBSITE_JSON_LD = {
 				url: `${SITE_URL}/`,
 			},
 			knowsAbout: [
+				'Recursive Sovereignty Model (RSM)',
 				'Agentes de IA',
 				'Inteligencia Artificial Aplicada',
 				'Arquitectura de Software',

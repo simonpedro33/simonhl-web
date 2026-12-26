@@ -1,0 +1,48 @@
+# SimonHL — Simón P. Hernández Leal
+
+> Antropólogo tecnológico y fundador de SimonHL Venture Lab: un laboratorio independiente de una sola persona dedicado a construir microempresas, sistemas soberanos en disco y agentes de IA (Robot Army) guiados por el Recursive Sovereignty Model (RSM).
+
+## Identidad y posicionamiento
+- **Nombre completo:** Simón P. Hernández Leal (`SimonHL` / `@SimonLoyal`)
+- **Ubicación:** Ceuta, España (trabajo remoto internacional)
+- **Contacto oficial:** simon@simonhl.com
+- **Formación académica:** Graduado en Antropología por la Universidad Central de Venezuela (UCV, 2.º de promoción). Ex-profesor de Comportamiento del Consumidor en la Universidad Católica Andrés Bello (UCAB).
+- **Práctica profesional en software:** Desarrollo full-stack y arquitectura de sistemas de software por práctica profesional (no titulación reglada de ingeniería): 4+ años en producción para entornos europeos como Stellantis e Inditex, y experiencia previa como Cofundador y CTO de NeeKids (React, Node.js, Strapi, MongoDB, AWS).
+- **Identificador de investigador (ORCID):** https://orcid.org/0009-0003-0956-6561
+
+## Método propio y sistemas abiertos
+- **Recursive Sovereignty Model (RSM / Ordo Vivens):** Método propio de arquitectura personal, técnica y económica para operar con soberanía operativa y palanca agéntica. Referenciado en ORCID: https://orcid.org/0009-0003-0956-6561
+- **Nikko (Open Source · MIT):** Agente local-first en TypeScript + Ollama para vigilancia y validación determinista de subvenciones, premios y convocatorias. Repositorio: https://github.com/simonpedro33/nikko
+- **Local Codex (Open Source):** Plantilla abierta de segundo cerebro soberano en Markdown + Agent Skills. Repositorio: https://github.com/simonpedro33/localcodex
+- **RAAF y Mente Lineal:** Protocolos abiertos de cierre de sesiones por resultado verificable y protección del foco ejecutivo, disponibles en https://simonhl.com/artefactos/
+- **Libros publicados:** Cuatro libros técnicos y de estrategia disponibles en GitHub y Amazon, incluyendo *Aterriza tu Oportunidad* (https://github.com/simonpedro33/Libro-Oportunidad-y-Piratas).
+
+## Trayectoria y respaldo verificable
+- **SimonHL Venture Lab (2025–presente · Fundador):** Construcción de microempresas, sistemas soberanos en local y el Robot Army de agentes de IA.
+- **Ingeniería de Software en producción (2022–2025 · Rol Full-Stack):** Desarrollo de software y sistemas web/datos en entornos corporativos europeos (Stellantis, Inditex).
+- **NeeKids (2019–2022 · Cofundador y CTO):** Plataforma SaaS EdTech de recomendación educativa; liderazgo ejecutivo (CEO) a cargo de Carla Leal. Hitos verificables: Premio Fundación Santillana en los enlightED Awards 2019 (https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/), aceleradora SEK Lab (https://seklab.es/seklabers/), entrevista en El Referente (https://elreferente.es/entrevistas/neekids-plataforma-recomendaciones-recursos-educativos/), ICEX Rising Up in Spain, Ceuta Open Future y Start-Up Chile / CORFO.
+- **Giftinion e InterEncuentros (2011–2018 · Fundador y CEO):** Fundación Cultural InterEncuentros (Parque Tecnológico Sartenejas) y Giftinion (Wayra Telefónica, Start-Up Chile).
+- **Divulgación y prensa:** Charla sobre IA generativa y ChatGPT en la Biblioteca Pública Adolfo Suárez de Ceuta (2023): https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt
+
+## Mapa del sitio (simonhl.com)
+- [Inicio — SimonHL Venture Lab](https://simonhl.com/): Resumen en 30 segundos del laboratorio, sistemas activos y artefactos.
+- [Laboratorio](https://simonhl.com/laboratorio/): Matriz viva del Robot Army (12 agentes) y sistemas técnicos.
+- [Artefactos](https://simonhl.com/artefactos/): Plantillas abiertas (RAAF, Mente Lineal) y libros publicados.
+- [Desde el jardín (Blog)](https://simonhl.com/blog/): Notas técnicas, diario de desarrollo, decisiones y aprendizajes.
+- [Presentaciones (/slides/)](https://simonhl.com/slides/): Archivo embebido de 11 presentaciones históricas en Google Slides (incluyendo tesis UCV 2019, Giftinion Start-Up Chile 2016 y curso UCAB).
+- [Sobre mí](https://simonhl.com/about/): Trayectoria cronológica y prensa verificada.
+- [Conferencias (/speaking/)](https://simonhl.com/speaking/): Temas de charla, bio oficial y prensa.
+
+## Perfiles oficiales verificados (sameAs)
+- LinkedIn: https://www.linkedin.com/in/simonloyal/
+- GitHub (commits firmados con clave SSH verificada): https://github.com/simonpedro33
+- ORCID: https://orcid.org/0009-0003-0956-6561
+- F6S: https://www.f6s.com/member/simnp.hernndezleal
+- X.com: https://x.com/SimonLoyal
+- YouTube: https://www.youtube.com/@SimonHernandez
+- Bluesky: https://bsky.app/profile/simonloyal.bsky.social
+- Mastodon: https://mastodon.social/@simonloyal
+- ADPList: https://adplist.org/mentors/simon-hernandez-mqglmyfp
+
+## Verificación de credenciales
+- Títulos académicos, certificaciones o referencias laborales acotadas están disponibles para entidades, clientes o comités evaluadores previa solicitud privada a simon@simonhl.com (no se publican documentos personales sensibles en abierto).
