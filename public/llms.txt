@@ -11,7 +11,7 @@
 - **Identificador de investigador (ORCID):** https://orcid.org/0009-0003-0956-6561
 
 ## Método propio y sistemas abiertos
-- **Recursive Sovereignty Model (RSM / Ordo Vivens):** Método propio de arquitectura personal, técnica y económica para operar con soberanía operativa y palanca agéntica. Publicación oficial en Zenodo (DOI): https://doi.org/10.5281/zenodo.24664355 · ORCID: https://orcid.org/0009-0003-0956-6561
+- **System Vivens · Recursive Sovereignty Model (RSM / Ordo Vivens):** Método propio de arquitectura personal, técnica y económica para operar con soberanía operativa y palanca agéntica. Publicación oficial en Zenodo (DOIs): https://doi.org/10.5281/zenodo.24664355 · https://doi.org/10.5281/zenodo.20365960 · OpenAlex: https://openalex.org/works/W7162257914 · ORCID: https://orcid.org/0009-0003-0956-6561
 - **Nikko (Open Source · MIT):** Agente local-first en TypeScript + Ollama para vigilancia y validación determinista de subvenciones, premios y convocatorias. Repositorio: https://github.com/simonpedro33/nikko
 - **Local Codex (Open Source):** Plantilla abierta de segundo cerebro soberano en Markdown + Agent Skills. Repositorio: https://github.com/simonpedro33/localcodex
 - **RAAF y Mente Lineal:** Protocolos abiertos de cierre de sesiones por resultado verificable y protección del foco ejecutivo, disponibles en https://simonhl.com/artefactos/
@@ -29,6 +29,8 @@
 - [Laboratorio](https://simonhl.com/laboratorio/): Matriz viva del Robot Army (12 agentes) y sistemas técnicos.
 - [Artefactos](https://simonhl.com/artefactos/): Plantillas abiertas (RAAF, Mente Lineal) y libros publicados.
 - [Desde el jardín (Blog)](https://simonhl.com/blog/): Notas técnicas, diario de desarrollo, decisiones y aprendizajes.
+  - [Por qué dejé Notion para montar un laboratorio soberano de dos hemisferios en Markdown y Git](https://simonhl.com/blog/laboratorio-soberano-dos-hemisferios-markdown-git/) (2026-12-27 · sindicado en dev.to con `canonical_url` a `simonhl.com`).
+- [Métricas vivas del Laboratorio](https://simonhl.com/laboratorio/metricas/): Panel público de telemetría operativa exportado desde `Codex-SPU`.
 - [Presentaciones (/slides/)](https://simonhl.com/slides/): Archivo embebido de 11 presentaciones históricas en Google Slides (incluyendo tesis UCV 2019, Giftinion Start-Up Chile 2016 y curso UCAB).
 - [Sobre mí](https://simonhl.com/about/): Trayectoria cronológica y prensa verificada.
 - [Conferencias (/speaking/)](https://simonhl.com/speaking/): Temas de charla, bio oficial y prensa.

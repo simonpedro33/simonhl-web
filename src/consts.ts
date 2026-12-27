@@ -31,7 +31,7 @@ export const PERSON_WEBSITE_JSON_LD = {
 			name: 'Simón P. Hernández Leal',
 			alternateName: ['SimonHL', 'Simón Hernández', 'SimonLoyal'],
 			url: `${SITE_URL}/`,
-			image: `${SITE_URL}/simon-avatar.jpg`,
+			image: 'https://assets.simonhl.com/web/profile/simon-portrait-2026.webp',
 			identifier: {
 				'@type': 'PropertyValue',
 				propertyID: 'ORCID',
@@ -76,15 +76,38 @@ export const PERSON_WEBSITE_JSON_LD = {
 		{
 			'@type': 'ScholarlyArticle',
 			'@id': 'https://doi.org/10.5281/zenodo.24664355',
-			name: 'Recursive Sovereignty Model (RSM / Ordo Vivens)',
+			name: 'System Vivens: Recursive Sovereignty Model (RSM / Ordo Vivens)',
+			alternateName: [
+				'Recursive Sovereignty Model (RSM)',
+				'Ordo Vivens',
+				'System Vivens',
+			],
 			url: 'https://doi.org/10.5281/zenodo.24664355',
-			sameAs: 'https://zenodo.org/records/24664355',
-			identifier: {
-				'@type': 'PropertyValue',
-				propertyID: 'DOI',
-				value: '10.5281/zenodo.24664355',
-				url: 'https://doi.org/10.5281/zenodo.24664355',
-			},
+			sameAs: [
+				'https://zenodo.org/records/24664355',
+				'https://doi.org/10.5281/zenodo.20365960',
+				'https://openalex.org/works/W7162257914',
+			],
+			identifier: [
+				{
+					'@type': 'PropertyValue',
+					propertyID: 'DOI',
+					value: '10.5281/zenodo.24664355',
+					url: 'https://doi.org/10.5281/zenodo.24664355',
+				},
+				{
+					'@type': 'PropertyValue',
+					propertyID: 'DOI',
+					value: '10.5281/zenodo.20365960',
+					url: 'https://doi.org/10.5281/zenodo.20365960',
+				},
+				{
+					'@type': 'PropertyValue',
+					propertyID: 'OpenAlex',
+					value: 'W7162257914',
+					url: 'https://openalex.org/works/W7162257914',
+				},
+			],
 			author: { '@id': `${SITE_URL}/#person` },
 			publisher: {
 				'@type': 'Organization',
