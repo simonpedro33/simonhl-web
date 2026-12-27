@@ -1,0 +1,104 @@
+---
+title: 'Por qué dejé Notion y diseñé un laboratorio soberano de dos hemisferios en Markdown y Git'
+description: 'Cómo pasé de páginas anidadas en Notion a dos repositorios en Markdown y Git validados por código para que mis agentes locales tengan memoria a largo plazo.'
+pubDate: '2026-12-27'
+updatedDate: '2026-12-27'
+visibility: 'public'
+maturity: 'en-cultivo'
+tags: ['architecture', 'buildinpublic', 'markdown', 'git']
+---
+
+> **TL;DR:** Notion es una gran herramienta, pero cuando intenté unir sparring con IA, Zettelkasten y gestión de tickets en un solo lugar, choqué con la ceguera de mis agentes locales y las páginas anidadas. Lo reemplacé por un laboratorio de dos hemisferios en Markdown y Git (*El Taller* en movimiento y *La Galería* estable), validado automáticamente en Node 22 (`391` archivos, `2.432` enlaces verificados, `0` errores).  
+> **Serie:** *Charlas desde el Jardín (Diario de Desarrollo, Capítulo #01)* · **Estado del jardín:** `en-cultivo` · **Canonical:** `https://simonhl.com/blog/laboratorio-soberano-dos-hemisferios-markdown-git/`
+
+## 1. El detonante (Contexto y fricción)
+
+No dejé Notion porque sea una mala herramienta. De hecho, la usé durante años y me dio muy buen servicio. El punto de quiebre llegó cuando cambió la forma en la que trabajo con conocimiento.
+
+A principios de año empecé a acumular sesiones intensas de sparring con IA y a guardar esos artefactos en Notion. Muy pronto choqué con dos fricciones muy concretas:
+
+1. **Mi agente local estaba ciego:** todo ese criterio y contexto atrapado en la nube no era accesible de forma directa para los agentes locales con los que quería construir.
+2. **La maraña de páginas dentro de páginas:** cuanto más crecía el sistema, más difícil era consultar o conectar ideas entre sí sin perderse en subniveles.
+
+En paralelo hice un curso de Zettelkasten en Udemy que me terminó de abrir los ojos. Quería navegar mis notas de forma orgánica para alimentar mis libros, mi blog, mis estudios y el contenido que publico. El golpe definitivo fue intentar juntar en el mismo techo ese Zettelkasten con un sistema de Kanban, dailies y seguimiento de tickets similar al que había usado en entornos corporativos con Atlassian y Jira.
+
+Al intentar operarlo todo junto, quedó claro que Notion no iba a sostener el nivel de automatización que estaba visualizando. Ahí nació la primera versión de mi Codex local.
+
+## 2. Arquitectura y descartes (ADR)
+
+Dar el salto a Markdown y Git no me resultó extraño: antes de esto ya había migrado mis novelas completas desde Scrivener y Word a Markdown en GitHub, y Visual Studio Code ya era mi editor principal para escribir. Lo que faltaba era diseñar la arquitectura operativa.
+
+**Decisión elegida: dividir el laboratorio en dos hemisferios separados.**
+
+Me di cuenta de que no todo el conocimiento tiene la misma velocidad. El Zettelkasten, las notas de estudio, las fuentes y los tickets están vivos y cambian todos los días. En cambio, un libro terminado, una metodología o un manifiesto son activos estables. Mezclar ambos ritmos en una sola bóveda genera ruido.
+
+- **Hemisferio 1: El Taller (`codex-spu/`):** el corazón operativo diario. Aquí se mueven las fuentes, el Zettelkasten, las misiones (mi versión de los tickets, orientada a negocio y no solo a código), los logs diarios y el pipeline editorial.
+- **Hemisferio 2: La Galería (`core/`):** la central de inteligencia estable. Aquí viven los artefactos terminados o canónicos (visión, metodologías, activos de referencia y documentos de largo recorrido).
+
+**Alternativas que descarté explícitamente:**
+
+- **Jira / Atlassian, Basecamp y Trello:** todas son excelentes herramientas cuando coordinas un equipo. Cuando trabajas en solitario, la fricción de mantener tableros externos pensados para gestión grupal se vuelve pura ineficiencia.
+- **Sincronizar carpetas locales con GitHub Projects mediante scripts:** en la primera iteración de mi Codex local valoré mover archivos entre carpetas y disparar un script que actualizara un tablero en GitHub Projects para ver el avance de contenidos y misiones. Lo descarté pronto: añadía una capa de sincronización que no aportaba valor real frente a leer el estado directamente en texto plano.
+
+![FIG. 01 · Arquitectura de Dos Hemisferios: migración desde Notion hacia El Taller (codex-spu/) y La Galería (core/) en Markdown y Git con lectura directa para agentes locales](https://assets.simonhl.com/blog/ch01-dos-hemisferios-es.svg)
+
+## 3. Los recibos (Show, don't tell)
+
+Para que esto no sean "carpetas sueltas de Markdown", los documentos estables de *La Galería* siguen un contrato explícito (`artifact/v1`) con metadatos en YAML y una ficha corta de cuatro campos llamada **RAAF** (Resultado, Acción, Artefacto y Feedback):
+
+```yaml
+---
+schema: artifact/v1
+id: CORE-STANDARD
+title: Estándar de artefactos del Core
+type: standard
+status: active
+version: '1.3'
+created: '2026-12-04'
+updated: '2026-12-08'
+---
+```
+
+```markdown
+## Ficha RAAF
+**Resultado buscado:** Crear y mantener artefactos reconocibles y utilizables.
+**Acción habilitada:** Crear, encontrar, relacionar y revisar un artefacto con un contrato común.
+**Artefacto:** Documento normativo · Función: Instruir / Informar.
+**Feedback:** Declara identidad, resultado, acción y criterio de éxito; su cuerpo permite usarlo.
+```
+
+Y para comprobar que el sistema no se degrada en silencio cuando renombro archivos o muevo referencias, corro un validador determinista escrito en Node 22 (`validate_core.mjs`) que audita contratos y enlaces internos:
+
+```bash
+$ node "00 - Sistema/Scripts/validate_core.mjs"
+{
+  "markdown_files": 391,
+  "managed_documents": 156,
+  "local_links_checked": 2432,
+  "errors": 0,
+  "legacy_warnings": 0
+}
+```
+
+Cero magia negra: `391` archivos Markdown, `156` documentos bajo contrato y `2.432` enlaces locales comprobados en segundos con `0` errores.
+
+## 4. The Messy Middle (Cicatrices y trade-offs)
+
+No todo fue limpio. Si alguien te vende Markdown y Git como el paraíso sin fricción, te está ocultando media historia. Estas fueron mis sobre-arquitecturas y los costes reales que acepto hoy:
+
+- **Sobre-ingeniería del frontmatter a mano:** al principio creé snippets en VS Code para rellenar metadatos muy granulares cada vez que abría una nota, pensando en construir la base de datos perfecta desde el día uno. Hoy casi nunca toco esos snippets: la IA genera y mantiene el frontmatter de forma automática.
+- **Exceso de carpetas y puentes:** tanto el script de GitHub Projects como una estructura inicial demasiado compleja para el pipeline de contenido acabaron recortados. Menos carpetas, menos mantenimiento.
+- **Requiere rituales y poda continua:** el sistema no se limpia solo. Todavía tengo notas acumuladas esperando ser procesadas hacia el Zettelkasten.
+- **No todo encaja en una plantilla:** convertir artefactos muy distintos en estructuras repetibles es difícil; todavía estoy puliendo el diseño editorial de *La Galería*.
+- **Obsidian vs. VS Code:** aunque uso Obsidian, paso más tiempo leyendo y editando Markdown en VS Code, lo que me obliga a instalar plugins si quiero replicar funciones de Obsidian.
+- **Disciplina con imágenes y binarios:** en Notion arrastras una captura y te olvidas. En Git tienes que ser disciplinado separando imágenes y assets pesados para no inflar el repositorio.
+
+## 5. Principio duradero y pregunta abierta
+
+Si pudiera resumir el porqué de todo este cambio en una sola regla, sería esta: **local-first, soberanía de datos y acceso directo de tus agentes a tu línea temporal de pensamiento.**
+
+Los agentes locales van a convertirse en compañeros de trabajo cotidianos. Cuanto más historial real tengan sobre tus ideas, decisiones y planes en texto plano que tú controlas, mayor será el efecto de **interés compuesto** en la calidad de lo que producen contigo.
+
+Mirándolo en perspectiva, más que un cambio de herramienta para mí, fue una decisión pensada para los agentes futuros que quería conviviendo en mi ecosistema. Y hasta ahora está dando resultados.
+
+**¿Y tú cómo lo resuelves?** Si estás trabajando con agentes de IA sobre tu propio conocimiento, ¿sigues en Notion/herramientas en la nube o ya diste el salto a texto plano local en Git? Me encantaría leer qué trade-offs estás aceptando en los comentarios.
