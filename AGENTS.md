@@ -13,7 +13,11 @@ Antes de modificar páginas, componentes o copy en este repositorio, aplica siem
 3. **Frontera de privacidad en `src/data/lab_metrics.json`:**
    - Nunca editar manualmente con datos internos; regenerar siempre desde `Codex-SPU` mediante `node lab.mjs analytics export-web --rebuild`.
    - Cero datos fisiológicos/personales, cero Morning Pages, cero prospectos comerciales de `C4` — *Offer Shadow Validation*, cero logs internos y cero rutas locales en JSON o HTML compilado.
-4. **Verificación obligatoria antes de cerrar:**
+4. **Política de Imágenes y Media CDN (Cloudflare R2 · `assets.simonhl.com`):**
+   - **Prohibido añadir binarios pesados nuevos** (PNGs/JPGs de posts, héroes, diagramas Blueprint o fotos de galería) dentro de `public/` o `src/assets/` en GitHub. Solo se conservan en el repo los micro-activos esenciales del sitio (`favicon.png`, `apple-touch-icon.png`, `brand-wolf.png` y placeholders mínimos si aplican).
+   - **Fuente única de media:** Toda imagen nueva se guarda en su banco maestro local (solo lectura) y se publica vía `kotori` (`node ./scripts/r2-media-sync.mjs --source "<ruta>" --prefix "<prefijo>"`) con compresión adaptativa `sharp` (`PNG → WebP q=90`, `JPG → WebP q=84`, `effort: 6`, guardia anti-engorde) hacia el bucket R2 `simonhl-assets`.
+   - **Consumo en Astro/MDX:** Referenciar siempre las URLs públicas inmutables de `https://assets.simonhl.com/...` listadas en `C:\02 - RESPOSITORIOS\kotori\config\assets_manifest.json` (cero credenciales en el repo ni en el build).
+5. **Verificación obligatoria antes de cerrar:**
    - `npm run build` (Astro + Pagefind en verde; en sandbox usar `ASTRO_TELEMETRY_DISABLED=1`).
    - Revisar `Search.astro` (degradación limpia en `dev` cuando `dist/pagefind` no se sirve; funcional en producción).
    - No hacer `git push` sin confirmación explícita del usuario.
