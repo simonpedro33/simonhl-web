@@ -60,6 +60,12 @@ node lab.mjs analytics export-web --rebuild
 - **Solo** conteos agregados públicos (activos de conocimiento, ADRs, misiones cerradas, ingeniería editorial, commits y Knowledge Reuse Rate).
 - **Nunca** incluir datos fisiológicos o personales (sueño, energía, estrés, Morning Pages, Atleta Cognitivo), nombres de prospectos/clientes comerciales, logs internos de operación ni rutas locales (`C:\...`).
 
+### Hoja de ruta técnica (`simonhl.com`)
+
+- **Hosting estable:** se mantiene **GitHub Pages** detrás del proxy CDN de Cloudflare *(sin migración a Cloudflare Pages por ahora)*.
+- **Media CDN soberano (`✅ activo`):** todas las imágenes optimizadas (`WebP` vía `kotori/scripts/r2-media-sync.mjs`) se sirven desde `https://assets.simonhl.com` (Cloudflare R2, `0` binarios pesados nuevos en GitHub).
+- **Telemetría editorial cerrada (`⏳ en roadmap`):** conectar **Umami Cloud API** (`e44faa29-7bc0-4ad5-9ca0-bc65b3ce4b5a`) + **Cloudflare Web Analytics (RUM)** en un dashboard de feedback de visitas, páginas top y referrers (`LinkedIn / X / dev.to → simonhl.com`) para alimentar decisiones editoriales de `Kotori` y optimización continua.
+
 ---
 
 ## Estabilidad de URLs y comandos

@@ -28,6 +28,8 @@ export default function Newsletter({ compact = false }) {
           <input type="hidden" value="1" name="embed" />
           <button
             type="submit"
+            data-umami-event="newsletter-subscribe"
+            data-umami-event-location="newsletter-compact"
             className="bg-lab-ink hover:bg-lab-cobalt text-white text-xs font-semibold px-3 py-1.5 rounded-md transition-colors cursor-pointer shrink-0"
           >
             Seguir
@@ -70,6 +72,8 @@ export default function Newsletter({ compact = false }) {
         <input type="hidden" value="1" name="embed" />
         <button
           type="submit"
+          data-umami-event="newsletter-subscribe"
+          data-umami-event-location="newsletter-inline"
           className="bg-lab-cobalt hover:bg-lab-ink text-white font-mono font-bold text-xs px-6 py-2.5 rounded-lg uppercase tracking-widest transition-colors cursor-pointer whitespace-nowrap"
         >
           Suscribirme →
