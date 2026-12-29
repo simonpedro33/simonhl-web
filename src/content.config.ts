@@ -17,6 +17,21 @@ const blog = defineCollection({
 			visibility: z.enum(['public', 'draft']).default('public'),
 			maturity: z.enum(['semilla', 'en-cultivo', 'perenne']).default('semilla'),
 			tags: z.array(z.string()).default([]),
+			technicalNote: z
+				.object({
+					candidate: z.boolean().default(false),
+					id: z
+						.string()
+						.regex(/^[A-Z0-9]+-TN-\d{4}-\d{3,}$/)
+						.optional(),
+					status: z
+						.enum(['none', 'candidate', 'draft', 'sandbox', 'published'])
+						.default('none'),
+					version: z.string().optional(),
+					doi: z.string().optional(),
+					zenodoUrl: z.string().url().optional(),
+				})
+				.optional(),
 		}),
 });
 

@@ -20,6 +20,7 @@ const {
   heroImage,
   maturity = "semilla",
   tags = [],
+  technicalNote,
   isGardenEntry = false,
 } = Astro.props;
 
@@ -48,6 +49,7 @@ const maturityMeta = {
     <BaseHead
       title={isGardenEntry ? `${title} · Desde el jardín · ${SITE_NAME}` : `${title} · ${SITE_NAME}`}
       description={description}
+      article={isGardenEntry ? { headline: title, published: pubDate, updated: updatedDate } : undefined}
     />
   </head>
 
@@ -111,6 +113,11 @@ const maturityMeta = {
             <h1 class="text-3xl md:text-4xl font-black tracking-[-0.03em] text-lab-ink mb-4">
               {title}
             </h1>
+            {isGardenEntry && (
+              <a href="/about/" rel="author" class="inline-flex items-center min-h-11 text-base text-lab-cobalt underline">
+                Simón P. Hernández Leal
+              </a>
+            )}
 
             {
               tags.length > 0 && (
@@ -128,6 +135,33 @@ const maturityMeta = {
           <div class="space-y-6 text-base sm:text-lg leading-relaxed text-lab-ink/90">
             <slot />
           </div>
+
+          {
+            isGardenEntry &&
+              technicalNote?.status === "published" &&
+              technicalNote?.doi && (
+                <aside
+                  aria-label="Nota técnica citable"
+                  class="mt-10 rounded-xl border border-lab-cobalt/25 bg-lab-cobalt-soft/50 p-5 font-mono text-xs text-lab-ink"
+                >
+                  <div class="uppercase tracking-wider text-lab-cobalt font-semibold mb-1.5">
+                    Nota técnica citable · {technicalNote.id ?? "SimonHL Technical Notes"}
+                    {technicalNote.version ? ` · v${technicalNote.version}` : ""}
+                  </div>
+                  <p class="text-lab-ink/85 mb-2">
+                    Versión académica bilingüe (ES/EN) archivada con identificador persistente DOI:
+                  </p>
+                  <a
+                    href={technicalNote.zenodoUrl ?? `https://doi.org/${technicalNote.doi}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-lab-cobalt hover:text-lab-ink underline underline-offset-2 font-semibold"
+                  >
+                    https://doi.org/{technicalNote.doi}
+                  </a>
+                </aside>
+              )
+          }
 
           {
             isGardenEntry && (

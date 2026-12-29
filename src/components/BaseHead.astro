@@ -17,6 +17,7 @@ interface Props {
 	description: string;
 	image?: ImageMetadata | string;
 	includePersonSchema?: boolean;
+	article?: { headline: string; published: Date; updated?: Date };
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -26,6 +27,7 @@ const {
 	description,
 	image,
 	includePersonSchema = true,
+	article,
 } = Astro.props;
 
 const socialImageURL =
@@ -65,7 +67,7 @@ const socialImageHeight = typeof image === 'object' && image?.height ? image.hei
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? "article" : "website"} />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:url" content={canonicalURL} />
@@ -87,8 +89,30 @@ const socialImageHeight = typeof image === 'object' && image?.height ? image.hei
 	includePersonSchema && (
 		<script
 			type="application/ld+json"
-			set:html={JSON.stringify(PERSON_WEBSITE_JSON_LD)}
+			set:html={JSON.stringify(PERSON_WEBSITE_JSON_LD).replace(/</g, '\\u003c')}
 		/>
+	)
+}
+
+{
+	article && (
+		<script type="application/ld+json" set:html={JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'BlogPosting',
+			'@id': canonicalURL.href + '#article',
+			mainEntityOfPage: canonicalURL.href,
+			headline: article.headline,
+			description,
+			inLanguage: 'es',
+			datePublished: article.published.toISOString(),
+			dateModified: article.updated?.toISOString(),
+			author: {
+				'@type': 'Person',
+				'@id': PERSON_WEBSITE_JSON_LD['@graph'][0]['@id'],
+				name: PERSON_WEBSITE_JSON_LD['@graph'][0].name,
+				url: new URL('/about/', canonicalURL).href,
+			},
+		}).replace(/</g, '\\u003c')} />
 	)
 }
 
