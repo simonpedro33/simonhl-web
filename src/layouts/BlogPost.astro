@@ -128,6 +128,43 @@ const maturityMeta = {
           <div class="space-y-6 text-base sm:text-lg leading-relaxed text-lab-ink/90">
             <slot />
           </div>
+
+          {
+            isGardenEntry && (
+              <footer class="mt-12 pt-6 border-t border-lab-ink/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-lab-muted">
+                <span>
+                  Por <strong class="text-lab-ink font-semibold">Simón P. Hernández Leal</strong>
+                  {" · "}
+                  <a
+                    href="https://orcid.org/0009-0003-0956-6561"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-lab-cobalt hover:text-lab-ink underline underline-offset-2"
+                  >
+                    ORCID 0009-0003-0956-6561
+                  </a>
+                </span>
+                <span>
+                  Licencia{" "}
+                  <a
+                    href="https://creativecommons.org/licenses/by/4.0/"
+                    target="_blank"
+                    rel="license noopener noreferrer"
+                    class="text-lab-cobalt hover:text-lab-ink underline underline-offset-2"
+                  >
+                    CC BY 4.0
+                  </a>
+                  {" · "}
+                  <a
+                    href="/rss.xml"
+                    class="text-lab-cobalt hover:text-lab-ink underline underline-offset-2"
+                  >
+                    RSS completo
+                  </a>
+                </span>
+              </footer>
+            )
+          }
         </div>
       </article>
     </main>
