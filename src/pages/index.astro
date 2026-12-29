@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import FormattedDate from "../components/FormattedDate.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import "../styles/global.css";
 
@@ -25,72 +26,55 @@ const publicPosts = (
   await getCollection("blog", ({ data }) => data.visibility === "public")
 ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const activeHighlights = [
-  {
-    name: "Klaus",
-    oneLiner: "Investiga, contrasta fuentes y organiza conocimiento en disco.",
-    action: "Ver general →",
-    href: "/laboratorio/#klaus",
-    external: false,
-  },
-  {
-    name: "Nikko",
-    oneLiner: "Encuentra subvenciones, premios y convocatorias sin ruido.",
-    action: "GitHub ↗",
-    href: "https://github.com/simonpedro33/nikko",
-    external: true,
-  },
-  {
-    name: "Kotori",
-    oneLiner: "Planifica y prepara publicaciones con mi estilo editorial.",
-    action: "Ver general →",
-    href: "/laboratorio/#kotori",
-    external: false,
-  },
-  {
-    name: "Local Codex",
-    oneLiner: "Organiza archivos y memoria en Markdown para trabajar con IA.",
-    action: "GitHub ↗",
-    href: "https://github.com/simonpedro33/localcodex",
-    external: true,
-  },
-];
+const highlightOrder = ["klaus", "nikko", "kotori", "local-codex"] as const;
+const projectByAnchor = new Map(
+  allProjects
+    .filter((entry) => entry.data.slugAnchor)
+    .map((entry) => [entry.data.slugAnchor!, entry]),
+);
+
+const activeHighlights = highlightOrder
+  .map((anchor) => projectByAnchor.get(anchor))
+  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+  .map((entry) => {
+    const isGitHub = Boolean(entry.data.evidenceUrl?.includes("github.com"));
+    return {
+      name: entry.data.title,
+      oneLiner: entry.data.homeSummary ?? entry.data.description,
+      stageLabel: entry.data.stageLabel,
+      codeAvailability: entry.data.codeAvailability ?? "Uso interno",
+      action: isGitHub ? "GitHub ↗" : "Ver agente →",
+      href: isGitHub ? entry.data.evidenceUrl! : `/laboratorio/#${entry.data.slugAnchor}`,
+      external: isGitHub,
+    };
+  });
 
 const artifacts = [
   {
     title: "RAAF",
-    oneLiner: "Plantilla de 1 pantalla para cerrar sesiones con resultado verificable.",
+    oneLiner: "Convertir una sesión de trabajo en un resultado que alguien pueda utilizar y verificar.",
     href: "/artefactos/#raaf",
-    cta: "Copiar →",
+    cta: "Abrir plantilla →",
   },
   {
     title: "Mente Lineal",
-    oneLiner: "Protocolo de 4 pasos para aparcar distracciones sin perder el foco.",
+    oneLiner: "Mantener el foco en una tarea y aparcar las ideas laterales sin perderlas.",
     href: "/artefactos/#mente-lineal",
-    cta: "Ver →",
+    cta: "Ver protocolo →",
   },
   {
     title: `${booksCount} Libros abiertos`,
-    oneLiner: "Foco, oportunidad, demanda y resiliencia en acceso libre.",
+    oneLiner: "Demanda, detección de oportunidades, foco y criterio estratégico en acceso abierto y Kindle.",
     href: "/artefactos/#libros",
-    cta: "Leer →",
+    cta: "Explorar →",
   },
 ];
 
-const upcomingSeeds = [
-  {
-    title: "Por qué rediseñé simonhl.com como laboratorio (y descarté la web de consultor)",
-    status: "Próximamente",
-  },
-  {
-    title: "Cómo le di memoria operativa persistente a mi IA (Local Codex + Klaus)",
-    status: "Próximamente",
-  },
-  {
-    title: "De 5 dólares en Google Cloud a 100 ilustraciones con Python y Gemini",
-    status: "Próximamente",
-  },
-];
+const maturityLabels: Record<string, { emoji: string; label: string }> = {
+  semilla: { emoji: "🌱", label: "Semilla" },
+  "en-cultivo": { emoji: "🌿", label: "En cultivo" },
+  perenne: { emoji: "🌳", label: "Perenne" },
+};
 ---
 
 <!doctype html>
@@ -102,7 +86,7 @@ const upcomingSeeds = [
     <Header />
 
     <div data-pagefind-body class="max-w-6xl mx-auto px-5 sm:px-8 py-10 lg:py-14">
-      <div class="grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)] xl:grid-cols-[330px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-[316px_minmax(0,1fr)] xl:grid-cols-[336px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
 
         <!-- COLUMNA IZQUIERDA FIJA: IDENTIDAD SERENA + 1 ACCIÓN PRIMARIA -->
         <aside class="lg:sticky lg:top-24">
@@ -116,12 +100,12 @@ const upcomingSeeds = [
             <div class="relative z-10">
               <a
                 href="/about/"
-                title="Ver trayectoria y perfil completo"
-                class="group flex items-center gap-3.5 mb-5 no-underline"
+                aria-label="Simón P. Hernández Leal — Ir a Sobre mí"
+                class="group flex items-center gap-3.5 mb-5 no-underline rounded-lg"
               >
                 <img
                   src="https://assets.simonhl.com/web/profile/simon-avatar-2026.webp"
-                  alt="Simón P. Hernández Leal"
+                  alt="Retrato de Simón P. Hernández Leal"
                   width="60"
                   height="60"
                   loading="eager"
@@ -133,74 +117,65 @@ const upcomingSeeds = [
                     Simón P. Hernández Leal
                   </div>
                   <div class="font-mono text-xs text-lab-muted mt-0.5">
-                    Antropólogo · Ingeniero de software
+                    Antropólogo · Ingeniero de software · Empresario
                   </div>
                 </div>
               </a>
 
               <h1 class="text-[24px] sm:text-[26px] font-black tracking-[-0.03em] leading-[1.16] text-lab-ink mb-3.5">
-                Construyo <span class="text-lab-cobalt">tecnología</span> para ampliar las capacidades humanas.
+                Construyo <span class="text-lab-cobalt">modelos</span>, sistemas y microventures.
               </h1>
 
-              <p class="text-[15px] text-lab-muted leading-relaxed mb-5">
-                En mi laboratorio de una sola persona desarrollo software, agentes de IA y microempresas. Pruebo mis inventos en mi propio trabajo y comparto lo que descubro.
+              <p class="text-[15px] text-lab-muted leading-relaxed mb-4">
+                Detecto oportunidades reales, diseño sistemas autónomos para operarlas sin equipos grandes y publico herramientas open-source.
               </p>
 
-              <!-- 1 acción primaria clara (Ley de Hick + Ley de Fitts) -->
+              <!-- Banderas de tribu (discretas, sin ruido visual) -->
+              <div class="font-mono text-[11px] uppercase tracking-[0.1em] text-lab-muted/90 mb-5 leading-relaxed">
+                Open-Source · Local-First · Soberanía de datos · Zero Lock-In
+              </div>
+
+              <!-- 1 acción primaria + 1 secundaria limpia -->
               <div class="space-y-2 mb-5">
                 <a
                   href="/laboratorio/"
-                  class="flex items-center justify-center w-full min-h-[44px] px-4 py-3 rounded-lg bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white font-mono text-xs font-bold uppercase tracking-wider no-underline transition-colors"
+                  class="flex items-center justify-center w-full min-h-[46px] px-4 py-3 rounded-lg bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white font-mono text-xs font-bold uppercase tracking-wider no-underline transition-colors"
                 >
                   Explorar el laboratorio →
                 </a>
                 <a
                   href="/artefactos/"
-                  class="flex items-center justify-center w-full min-h-[40px] py-2 font-mono text-xs font-semibold text-lab-muted hover:text-lab-cobalt no-underline transition-colors"
+                  class="flex items-center justify-center w-full min-h-[42px] px-3 py-2 rounded-lg border border-lab-ink/12 bg-lab-canvas hover:border-lab-cobalt hover:text-lab-cobalt font-mono text-xs font-semibold text-lab-ink no-underline transition-colors"
                 >
-                  o usar un artefacto gratis →
+                  Usa un artefacto open-source →
                 </a>
               </div>
 
-              <p class="text-xs text-lab-muted leading-relaxed pt-4 border-t border-lab-ink/10 mb-4">
-                Antes: 3 proyectos, +150k USD (Wayra, Start-Up Chile),{" "}
-                <a
-                  href="https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-lab-cobalt font-semibold no-underline hover:underline"
-                >
-                  enlightED '19
-                </a>
-                , Stellantis e Inditex.
-              </p>
-
-              <div class="flex items-center gap-4 font-mono text-xs">
-                <a href="https://github.com/simonpedro33" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline py-1">GitHub</a>
-                <a href="https://www.linkedin.com/in/simonloyal/" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline py-1">LinkedIn</a>
-                <a href="https://x.com/SimonLoyal" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline py-1">X</a>
-                <a href="/rss.xml" class="ml-auto text-lab-coral-text font-semibold hover:underline no-underline py-1">RSS</a>
+              <div class="pt-3 border-t border-lab-ink/10 flex items-center gap-4 font-mono text-xs">
+                <a href="https://github.com/simonpedro33" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline min-h-[40px] inline-flex items-center">GitHub</a>
+                <a href="https://www.linkedin.com/in/simonloyal/" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline min-h-[40px] inline-flex items-center">LinkedIn</a>
+                <a href="https://orcid.org/0009-0003-0956-6561" target="_blank" rel="noopener noreferrer" class="text-lab-muted hover:text-lab-cobalt no-underline min-h-[40px] inline-flex items-center">ORCID</a>
               </div>
             </div>
           </div>
         </aside>
 
-        <!-- COLUMNA DERECHA: UNA SOLA HISTORIA VERTICAL (4 BLOQUES LIMPIOS) -->
+        <!-- COLUMNA DERECHA: UNA SOLA HISTORIA VERTICAL -->
         <main class="space-y-6 min-w-0">
 
-          <!-- 1. UNA SOLA TARJETA UNIFICADA DEL LABORATORIO (Ley de Miller + Prägnanz + Divulgación progresiva) -->
+          <!-- 1. EL LABORATORIO EN MARCHA -->
           <section class="lab-card rounded-2xl p-6 sm:p-7">
             <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-cobalt mb-1">
-                  01 · En operación ahora
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
+                  01 · En producción ahora
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-lab-ink m-0">
                   El laboratorio en marcha
                 </h2>
               </div>
               <span class="font-mono text-xs text-lab-muted tabular-nums">
-                {activeAgents.length} activos · {systems.length} sistemas
+                {activeAgents.length} agentes activos · {systems.length} sistemas
               </span>
             </div>
 
@@ -211,13 +186,18 @@ const upcomingSeeds = [
                     href={item.href}
                     target={item.external ? "_blank" : undefined}
                     rel={item.external ? "noopener noreferrer" : undefined}
-                    class="group py-3.5 first:pt-1 last:pb-1 flex items-center justify-between gap-4 no-underline min-h-[56px]"
+                    class="group py-3.5 first:pt-1 last:pb-1 flex items-center justify-between gap-4 no-underline min-h-[60px]"
                   >
                     <div class="min-w-0">
-                      <div class="font-bold text-base text-lab-ink group-hover:text-lab-cobalt transition-colors leading-snug">
-                        {item.name}
+                      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                        <span class="font-bold text-base text-lab-ink group-hover:text-lab-cobalt transition-colors leading-snug">
+                          {item.name}
+                        </span>
+                        <span class="font-mono text-xs text-lab-muted">
+                          {item.stageLabel} · {item.codeAvailability}
+                        </span>
                       </div>
-                      <p class="text-sm text-lab-muted leading-snug m-0 mt-0.5">
+                      <p class="text-[15px] text-lab-muted leading-snug m-0 mt-0.5">
                         {item.oneLiner}
                       </p>
                     </div>
@@ -231,20 +211,20 @@ const upcomingSeeds = [
 
             <div class="mt-5 pt-4 border-t border-lab-ink/10 flex flex-wrap items-center justify-between gap-3 text-xs">
               <span class="text-lab-muted tabular-nums">
-                +{buildingAgents.length} generales en obra y {queuedAgents.length} en cola.
+                +{buildingAgents.length} agentes en construcción y {queuedAgents.length} planificados.
               </span>
               <div class="flex items-center gap-4 font-mono font-semibold">
-                <a href="/laboratorio/metricas/" class="text-lab-muted hover:text-lab-cobalt no-underline">
+                <a href="/laboratorio/metricas/" class="text-lab-muted hover:text-lab-cobalt no-underline min-h-[40px] inline-flex items-center">
                   Métricas →
                 </a>
-                <a href="/laboratorio/" class="text-lab-cobalt hover:text-lab-ink no-underline">
+                <a href="/laboratorio/" class="text-lab-cobalt hover:text-lab-ink no-underline min-h-[40px] inline-flex items-center">
                   Ver laboratorio completo →
                 </a>
               </div>
             </div>
           </section>
 
-          <!-- 2. ANCLA VISUAL ÚNICA: LA TESIS (Efecto Von Restorff) -->
+          <!-- 2. ANCLA VISUAL ÚNICA: LA TESIS DEL LABORATORIO (Efecto Von Restorff) -->
           <section class="relative overflow-hidden rounded-2xl bg-lab-ink text-white p-7 sm:p-8">
             <div
               class="absolute inset-0 opacity-12 pointer-events-none"
@@ -252,36 +232,36 @@ const upcomingSeeds = [
               aria-hidden="true"
             ></div>
             <div class="relative z-10">
-              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-coral-bright mb-2.5">
-                La pregunta que investigo
+              <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-bright mb-2.5">
+                La tesis del laboratorio
               </div>
               <p class="text-xl sm:text-2xl font-semibold leading-snug tracking-tight text-white mb-3 max-w-2xl">
-                «¿Hasta dónde puede llegar una persona cuando empieza a construir sus propias herramientas?»
+                ¿Cuánto poder de acción cabe en una sola persona?
               </p>
-              <p class="text-sm text-white/75 leading-relaxed mb-5 max-w-2xl">
-                Mi primer experimento consiste en averiguar cuánto puedo investigar, crear y emprender desde un laboratorio de una sola persona.
+              <p class="text-[15px] text-white/80 leading-relaxed mb-5 max-w-2xl">
+                Combino mirada antropológica e ingeniería de software para diseñar agentes y sistemas que operan con la capacidad de una organización completa.
               </p>
               <a
                 href="/blog/"
-                class="font-mono text-xs font-bold uppercase tracking-widest text-lab-coral-bright hover:text-white no-underline transition-colors"
+                class="inline-flex items-center min-h-[44px] font-mono text-xs font-bold uppercase tracking-widest text-lab-coral-bright hover:text-white no-underline transition-colors"
               >
                 Leer mis notas de campo →
               </a>
             </div>
           </section>
 
-          <!-- 3. ARTEFACTOS ABIERTOS (1 SOLA TARJETA VERTICAL DE 3 FILAS) -->
+          <!-- 3. ARTEFACTOS ABIERTOS -->
           <section class="lab-card rounded-2xl p-6 sm:p-7">
             <div class="flex items-baseline justify-between gap-2 mb-4">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-cobalt mb-1">
-                  02 · Herramientas abiertas
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
+                  02 · Open-Source
                 </div>
                 <h2 class="text-xl font-bold text-lab-ink m-0">
-                  Artefactos sin registro
+                  Artefactos con licencia MIT
                 </h2>
               </div>
-              <a href="/artefactos/" class="font-mono text-xs font-semibold text-lab-cobalt hover:text-lab-ink no-underline">
+              <a href="/artefactos/" class="font-mono text-xs font-semibold text-lab-cobalt hover:text-lab-ink no-underline min-h-[40px] inline-flex items-center">
                 Ver todos →
               </a>
             </div>
@@ -291,17 +271,17 @@ const upcomingSeeds = [
                 artifacts.map((art) => (
                   <a
                     href={art.href}
-                    class="group py-3.5 first:pt-1 last:pb-1 flex items-center justify-between gap-4 no-underline"
+                    class="group py-3.5 first:pt-1 last:pb-1 flex items-center justify-between gap-4 no-underline min-h-[56px]"
                   >
                     <div class="min-w-0">
                       <div class="font-bold text-base text-lab-ink group-hover:text-lab-cobalt transition-colors leading-snug">
                         {art.title}
                       </div>
-                      <p class="text-sm text-lab-muted leading-snug m-0 mt-0.5">
+                      <p class="text-[15px] text-lab-muted leading-snug m-0 mt-0.5">
                         {art.oneLiner}
                       </p>
                     </div>
-                    <span class="shrink-0 font-mono text-xs font-semibold text-lab-cobalt group-hover:text-lab-ink">
+                    <span class="shrink-0 font-mono text-xs font-semibold text-lab-cobalt group-hover:text-lab-ink whitespace-nowrap">
                       {art.cta}
                     </span>
                   </a>
@@ -310,50 +290,60 @@ const upcomingSeeds = [
             </div>
           </section>
 
-          <!-- 4. DESDE EL JARDÍN + CIERRE DISCRETO -->
+          <!-- 4. DESDE EL JARDÍN (SOLO PUBLICACIONES REALES) + CHARLAS -->
           <section class="lab-card rounded-2xl p-6 sm:p-7">
-            <div class="flex items-baseline justify-between gap-2 mb-4">
+            <div class="flex items-baseline justify-between gap-2 mb-2">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-cobalt mb-1">
-                  03 · Desde el jardín
+                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
+                  03 · Blog técnico
                 </div>
                 <h2 class="text-xl font-bold text-lab-ink m-0">
-                  {publicPosts.length > 0 ? "Notas recientes" : "Próximas notas"}
+                  Desde el jardín
                 </h2>
               </div>
-              <a href="/blog/" class="font-mono text-xs font-semibold text-lab-cobalt hover:text-lab-ink no-underline">
+              <a href="/blog/" class="font-mono text-xs font-semibold text-lab-cobalt hover:text-lab-ink no-underline min-h-[40px] inline-flex items-center">
                 Ir al jardín →
               </a>
             </div>
 
-            <div class="divide-y divide-lab-ink/8">
-              {
-                publicPosts.length > 0
-                  ? publicPosts.slice(0, 3).map((post) => (
+            <p class="text-[15px] text-lab-muted leading-relaxed mb-4">
+              Decisiones de arquitectura, diseño de sistemas y aprendizajes documentados en producción.
+            </p>
+
+            {
+              publicPosts.length > 0 ? (
+                <div class="divide-y divide-lab-ink/8">
+                  {publicPosts.slice(0, 3).map((post) => {
+                    const stage = maturityLabels[post.data.maturity ?? "semilla"] ?? maturityLabels.semilla;
+                    return (
                       <a
                         href={`/blog/${post.id}/`}
-                        class="py-3 first:pt-1 last:pb-1 flex items-baseline justify-between gap-4 no-underline group"
+                        class="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 no-underline group min-h-[52px]"
                       >
-                        <span class="text-sm font-medium text-lab-ink group-hover:text-lab-cobalt transition-colors">
-                          {post.data.title}
-                        </span>
-                        <span class="font-mono text-[11px] text-lab-muted shrink-0">
+                        <div class="min-w-0">
+                          <span class="block text-[15px] font-semibold text-lab-ink group-hover:text-lab-cobalt transition-colors leading-snug">
+                            {post.data.title}
+                          </span>
+                          <span class="block font-mono text-xs text-lab-muted mt-1">
+                            <span aria-hidden="true">{stage.emoji}</span> {stage.label} · <FormattedDate date={post.data.pubDate} />
+                          </span>
+                        </div>
+                        <span class="font-mono text-xs font-semibold text-lab-cobalt group-hover:text-lab-ink shrink-0">
                           Leer →
                         </span>
                       </a>
-                    ))
-                  : upcomingSeeds.map((item) => (
-                      <div class="py-3 first:pt-1 last:pb-1 flex items-baseline justify-between gap-4">
-                        <span class="text-sm font-medium text-lab-ink">
-                          {item.title}
-                        </span>
-                        <span class="font-mono text-[11px] text-lab-coral-text shrink-0">
-                          {item.status}
-                        </span>
-                      </div>
-                    ))
-              }
-            </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p class="text-sm text-lab-muted m-0">
+                  Explora los sistemas activos en el{" "}
+                  <a href="/laboratorio/" class="text-lab-cobalt font-semibold no-underline hover:underline">
+                    Laboratorio
+                  </a>.
+                </p>
+              )
+            }
 
             <div class="mt-5 pt-4 border-t border-lab-ink/10 flex flex-wrap items-center justify-between gap-3 text-xs">
               <span class="text-lab-muted">
@@ -362,23 +352,21 @@ const upcomingSeeds = [
                   simon@simonhl.com
                 </a>
               </span>
-              <a href="/speaking/" class="font-mono font-semibold text-lab-coral-text hover:text-lab-ink no-underline">
-                Ver charlas →
+              <a href="/speaking/" class="font-mono font-semibold text-lab-coral-text hover:text-lab-ink no-underline min-h-[40px] inline-flex items-center">
+                Invitarme a hablar →
               </a>
             </div>
           </section>
 
-          <!-- 5. DESTINO REAL DE /#seguir (Cartas desde el jardín — visible también en móvil) -->
+          <!-- 5. DESTINO REAL DE /#seguir (Cartas desde el jardín — visible en escritorio y móvil) -->
           <section id="seguir" class="scroll-mt-24 lab-card rounded-2xl p-6 sm:p-7">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
-              <div>
-                <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-text font-semibold mb-1">
-                  Cartas desde el jardín
-                </div>
-                <p class="text-sm text-lab-muted m-0">
-                  Recibe aviso cuando publique una nota nueva o un artefacto abierto. Sin spam.
-                </p>
+            <div class="mb-4">
+              <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-text font-semibold mb-1">
+                Cartas desde el jardín
               </div>
+              <p class="text-[15px] text-lab-muted leading-relaxed m-0 max-w-xl">
+                Recibe nuevas herramientas abiertas, notas técnicas y avances cuando publique algo que merezca tu tiempo.
+              </p>
             </div>
             <form
               action="https://buttondown.email/api/emails/embed-subscribe/simonhl"
@@ -394,12 +382,14 @@ const upcomingSeeds = [
                 name="email"
                 placeholder="Tu correo electrónico"
                 required
-                class="flex-1 min-h-[44px] px-3.5 py-2.5 text-sm rounded-lg border border-lab-ink/15 bg-lab-canvas text-lab-ink placeholder:text-lab-muted/80 focus:bg-white focus:border-lab-cobalt outline-none"
+                class="flex-1 min-h-[46px] px-3.5 py-2.5 text-sm rounded-lg border border-lab-ink/15 bg-lab-canvas text-lab-ink placeholder:text-lab-muted/80 focus:bg-white focus:border-lab-cobalt outline-none"
               />
               <input type="hidden" value="1" name="embed" />
               <button
                 type="submit"
-                class="min-h-[44px] px-5 py-2.5 rounded-lg bg-lab-cobalt hover:bg-lab-ink text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
+                data-umami-event="newsletter-subscribe"
+                data-umami-event-location="home-seguir"
+                class="min-h-[46px] px-5 py-2.5 rounded-lg bg-lab-cobalt hover:bg-lab-ink text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
               >
                 Suscribirme
               </button>

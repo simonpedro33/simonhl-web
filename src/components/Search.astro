@@ -1,39 +1,70 @@
 ---
 // src/components/Search.astro
+interface Props {
+  label?: string;
+}
+
+const { label = "Buscador del jardín y el laboratorio" } = Astro.props;
+const isDev = import.meta.env.DEV;
 ---
 
-<div id="search" class="w-full font-mono group relative"></div>
+{
+  isDev ? (
+    <div
+      data-search-dev-notice
+      class="rounded-xl border border-dashed border-lab-ink/15 bg-lab-paper/70 px-4 py-3 font-mono text-xs text-lab-muted flex flex-wrap items-center justify-between gap-2"
+    >
+      <span>
+        Buscador estático (Pagefind): desactivado en modo desarrollo para evitar solicitudes 404.
+      </span>
+      <span class="text-lab-ink font-semibold">
+        Disponible en compilación (<code>npm run build</code>)
+      </span>
+    </div>
+  ) : (
+    <div data-search-card class="lab-card rounded-2xl p-5 sm:p-6">
+      <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-2.5">
+        {label}
+      </div>
+      <div id="search" class="w-full font-mono group relative"></div>
 
-<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
-<script src="/pagefind/pagefind-ui.js" is:inline></script>
+      <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+      <script src="/pagefind/pagefind-ui.js" is:inline></script>
 
-<script is:inline>
-  function initPagefind(attempt = 0) {
-    const container = document.getElementById('search');
-    if (!container) return;
+      <script is:inline>
+        function initPagefind(attempt = 0) {
+          const container = document.getElementById('search');
+          const wrapper = container ? container.closest('[data-search-card]') : null;
+          if (!container) return;
 
-    if (typeof PagefindUI !== 'undefined' && !document.querySelector('.pagefind-ui')) {
-      container.innerHTML = '';
-      new PagefindUI({
-        element: "#search",
-        showSubResults: true,
-        showImages: false,
-        resetStyles: false,
-        translations: {
-          placeholder: "Buscar notas, proyectos o artefactos..."
+          if (typeof PagefindUI !== 'undefined' && !container.querySelector('.pagefind-ui')) {
+            container.innerHTML = '';
+            new PagefindUI({
+              element: '#search',
+              showSubResults: true,
+              showImages: false,
+              resetStyles: false,
+              translations: {
+                placeholder: 'Buscar notas de campo, proyectos o artefactos...',
+                zero_results: 'Sin resultados para "[SEARCH_TERM]"',
+                many_results: '[COUNT] resultados para "[SEARCH_TERM]"',
+                one_result: '1 resultado para "[SEARCH_TERM]"',
+                load_more: 'Cargar más resultados',
+              },
+            });
+          } else if (typeof PagefindUI === 'undefined' && attempt < 5) {
+            setTimeout(() => initPagefind(attempt + 1), 250);
+          } else if (typeof PagefindUI === 'undefined' && wrapper) {
+            wrapper.setAttribute('hidden', '');
+          }
         }
-      });
-    } else if (typeof PagefindUI === 'undefined' && attempt < 5) {
-      setTimeout(() => initPagefind(attempt + 1), 300);
-    } else if (typeof PagefindUI === 'undefined' && !container.innerHTML.trim()) {
-      container.innerHTML =
-        '<p class="text-xs text-lab-muted m-0 py-2">El índice de búsqueda estática se activa en producción (<code>npm run build</code>).</p>';
-    }
-  }
 
-  window.addEventListener('DOMContentLoaded', () => initPagefind(0));
-  document.addEventListener('astro:page-load', () => initPagefind(0));
-</script>
+        window.addEventListener('DOMContentLoaded', () => initPagefind(0));
+        document.addEventListener('astro:page-load', () => initPagefind(0));
+      </script>
+    </div>
+  )
+}
 
 <style is:global>
   :root {
@@ -53,7 +84,6 @@
     position: relative !important;
   }
 
-  /* Sin lupa ni botón Limpiar para máxima limpieza visual */
   .pagefind-ui__form::before,
   .pagefind-ui__search-input-wrapper::before,
   .pagefind-ui__search-clear {
@@ -65,7 +95,7 @@
     border: 1px solid rgba(15, 29, 64, 0.14) !important;
     border-radius: 10px !important;
     color: #0F1D40 !important;
-    font-size: 0.85rem !important;
+    font-size: 0.875rem !important;
     padding: 0.65rem 1rem !important;
     height: 44px !important;
     width: 100% !important;
@@ -79,10 +109,10 @@
   .pagefind-ui__search-input:focus {
     background-color: #FFFFFF !important;
     border-color: #1D70D8 !important;
-    outline: none !important;
+    outline: 2px solid rgba(29, 112, 216, 0.2) !important;
+    outline-offset: 0 !important;
   }
 
-  /* Resultados en flujo normal (nunca recortados ni sepultados por z-index) */
   .pagefind-ui__drawer {
     position: static !important;
     background-color: transparent !important;
@@ -108,7 +138,7 @@
 
   .pagefind-ui__result-link {
     color: #0F1D40 !important;
-    font-size: 0.88rem !important;
+    font-size: 0.9rem !important;
     font-weight: 700 !important;
     text-decoration: none !important;
   }
@@ -119,8 +149,8 @@
 
   .pagefind-ui__result-excerpt {
     color: #475569 !important;
-    font-size: 0.78rem !important;
-    line-height: 1.5 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.55 !important;
     margin-top: 0.3rem !important;
   }
 
@@ -133,7 +163,7 @@
 
   .pagefind-ui__message {
     color: #475569 !important;
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.08em !important;
@@ -144,7 +174,8 @@
     background-color: #F8FAFC !important;
     border: 1px solid rgba(15, 29, 64, 0.14) !important;
     color: #0F1D40 !important;
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
+    min-height: 44px !important;
     padding: 0.55rem !important;
     margin: 0.75rem 0 0 !important;
     width: 100% !important;

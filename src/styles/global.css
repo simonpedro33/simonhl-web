@@ -35,6 +35,29 @@
     line-height: 1.6;
   }
 
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lab-cobalt);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
     line-height: 1.15;
@@ -78,5 +101,10 @@
   .prose-lab h2,
   .prose-lab h3 {
     @apply text-lab-ink mt-10 mb-4;
+  }
+
+  .agent-target-highlight {
+    background-color: var(--color-lab-cobalt-soft) !important;
+    box-shadow: inset 3px 0 0 var(--color-lab-cobalt);
   }
 }

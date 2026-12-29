@@ -235,8 +235,8 @@ const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
 <html lang="es">
   <head>
     <BaseHead
-      title={`Reporte Semanal del Laboratorio · ${SITE_NAME}`}
-      description="Métricas públicas y agregadas del SimonHL Venture Lab: crecimiento semanal de activos técnicos, reutilización del conocimiento, ritmo de ejecución e ingeniería editorial."
+      title={`El laboratorio en números · ${SITE_NAME}`}
+      description="Registro semanal público de SimonHL Venture Lab: evolución de herramientas, conexión del conocimiento, ritmo de trabajo y metodología."
     />
   </head>
   <body class="bg-lab-canvas text-lab-ink">
@@ -249,19 +249,18 @@ const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
         <div class="relative z-10 max-w-5xl mx-auto">
           <a
             href="/laboratorio/"
-            class="inline-flex items-center gap-1.5 font-mono text-xs text-lab-cobalt hover:text-lab-ink no-underline mb-4"
+            class="inline-flex items-center gap-1.5 min-h-[40px] font-mono text-xs text-lab-cobalt hover:text-lab-ink no-underline mb-3"
           >
             ← Volver al Laboratorio
           </a>
           <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
-            Laboratorio · Telemetría pública agregada
+            Laboratorio · Reporte semanal público
           </div>
           <h1 class="text-3xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
-            Reporte Semanal del Laboratorio
+            El laboratorio en números
           </h1>
-          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
-            Cuánto capital técnico se produce, se conecta y se reutiliza cada semana en SimonHL.
-            Solo conteos agregados exportados desde nuestro motor local en SQLite.
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0 leading-relaxed">
+            Registro semanal de evolución técnica, activos validados y conexión del conocimiento que sostiene los proyectos del laboratorio.
           </p>
 
           <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 font-mono text-xs text-lab-muted tabular-nums">
@@ -277,35 +276,38 @@ const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
         </div>
       </section>
 
-      <!-- LECTURA HUMANA (Ley de Tesler · Divulgación progresiva) -->
-      <section class="pt-10 md:pt-12 px-6 overflow-x-clip">
+      <!-- NIVEL 1 · RESUMEN DE ACTIVIDAD Y CAPACIDADES (Ley de Tesler · Divulgación progresiva) -->
+      <section id="resumen" class="scroll-mt-24 pt-10 md:pt-12 px-6 overflow-x-clip">
         <div class="max-w-5xl mx-auto">
-          <div class="lab-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-lab-cobalt">
-            <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1.5">
-              Resumen en lenguaje llano
+          <div class="lab-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-lab-cobalt space-y-3">
+            <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt font-semibold">
+              Nivel 1 · Resumen de actividad y capacidades
             </div>
             <p class="text-[15px] sm:text-base text-lab-ink leading-relaxed m-0 max-w-3xl">
-              Al cierre de la semana <strong class="font-semibold">{cutoffWeek}</strong>, el laboratorio acumula{" "}
+              Al cierre de la semana <strong class="font-semibold">{cutoffWeek}</strong> ({cutoffDate}), el laboratorio acumula{" "}
               <strong class="font-semibold tabular-nums">{fmtInt(snapshot.core_artifacts_validated)}</strong> documentos maestros validados,{" "}
               <strong class="font-semibold tabular-nums">{fmtInt(snapshot.art_decisions_total)}</strong> decisiones de arquitectura documentadas y{" "}
-              <strong class="font-semibold tabular-nums">{fmtInt(snapshot.missions_closed_total)}</strong> misiones cerradas.
+              <strong class="font-semibold tabular-nums">{fmtInt(snapshot.missions_closed_total)}</strong> misiones cerradas en sus dos repositorios.
               El <strong class="font-semibold tabular-nums">{fmtDec(snapshot.knowledge_reuse_rate_pct)}%</strong> del conocimiento guardado ya alimenta proyectos o publicaciones reales, con{" "}
               <strong class="font-semibold tabular-nums">{fmtInt(editorial.slop_hits_total)}</strong> alertas de texto genérico en los borradores revisados.
+            </p>
+            <p class="text-sm text-lab-muted leading-relaxed m-0 max-w-3xl pt-2 border-t border-lab-ink/8">
+              <strong class="text-lab-ink">Cómo leer estos datos:</strong> estos números miden actividad interna, orden documental y consistencia de construcción. No equivalen por sí solos a adopción externa, ingresos ni impacto demostrado por terceros.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- 01 · KPI CARDS -->
-      <section class="py-10 md:py-12 px-6 overflow-x-clip">
+      <!-- NIVEL 2 · INDICADORES CUANTITATIVOS -->
+      <section id="indicadores" class="scroll-mt-24 py-10 md:py-12 px-6 overflow-x-clip">
         <div class="max-w-5xl mx-auto">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div class="min-w-0">
               <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
-                01 · Instantánea al corte
+                Nivel 2 · Indicadores cuantitativos
               </div>
               <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink m-0">
-                Indicadores de producción y reutilización
+                Producción, conexión y reutilización
               </h2>
             </div>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-lab-cobalt/25 bg-lab-cobalt-soft text-lab-cobalt max-w-full">
@@ -367,7 +369,10 @@ const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
               </div>
             </div>
 
-            <div class="w-full overflow-x-auto">
+            <div class="md:hidden mb-2 font-mono text-xs text-lab-cobalt flex items-center gap-1.5">
+              <span>Desliza horizontalmente para ver la gráfica completa →</span>
+            </div>
+            <div class="w-full overflow-x-auto pb-1">
               <svg
                 viewBox={`0 0 ${cumW} ${cumH}`}
                 class="w-full h-auto min-w-[560px] block"
@@ -541,7 +546,10 @@ const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
               </span>
             </div>
 
-            <div class="w-full overflow-x-auto mt-auto">
+            <div class="md:hidden mb-2 font-mono text-xs text-lab-cobalt flex items-center gap-1.5">
+              <span>Desliza horizontalmente para ver todas las semanas →</span>
+            </div>
+            <div class="w-full overflow-x-auto mt-auto pb-1">
               <svg
                 viewBox={`0 0 ${wkW} ${wkH}`}
                 class="w-full h-auto min-w-[520px] block"
@@ -825,20 +833,24 @@ const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
           <div class="lab-card rounded-2xl overflow-hidden min-w-0">
             <div class="px-6 py-4 border-b border-lab-ink/10 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="font-mono text-lab-cobalt text-[11px] uppercase tracking-[0.14em]">
-                  05 · Serie numérica verificable
+                <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em]">
+                  Serie numérica verificable
                 </div>
                 <h2 class="text-lg font-bold text-lab-ink m-0">
                   Últimas {weeklySeries.length} semanas ISO
                 </h2>
               </div>
-              <span class="font-mono text-[11px] text-lab-muted">
+              <span class="font-mono text-xs text-lab-muted">
                 Deltas semanales + acumulado de activos fechados
               </span>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse font-mono text-xs tabular-nums">
+            <div class="md:hidden px-6 py-2 bg-lab-cobalt-soft/60 border-b border-lab-ink/8 font-mono text-xs text-lab-cobalt font-semibold">
+              Desliza la tabla horizontalmente para ver todas las columnas →
+            </div>
+
+            <div class="relative overflow-x-auto" tabindex="0" aria-label="Tabla semanal desplazable horizontalmente">
+              <table class="w-full min-w-[640px] text-left border-collapse font-mono text-xs tabular-nums">
                 <thead>
                   <tr class="border-b border-lab-ink/10 bg-lab-canvas text-[10px] uppercase tracking-wider text-lab-muted">
                     <th class="py-2.5 px-4">Semana</th>
@@ -889,20 +901,64 @@ const totalWeeklyActivity = weeklyTotals.reduce((a, b) => a + b, 0);
             </div>
           </div>
 
-          <div class="lab-card rounded-xl px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p class="text-xs text-lab-muted leading-relaxed m-0 max-w-3xl">
-              <strong class="text-lab-ink">Frontera de privacidad pública:</strong> este reporte se genera en build estático
-              desde un archivo JSON sanitizado y verificado automáticamente. Solo contiene conteos agregados de producción
-              técnica, misiones cerradas, calidad editorial y commits. Excluye por diseño registros personales, métricas
-              fisiológicas, nombres de terceros, rutas locales y notas internas de operación.
-            </p>
-            <a
-              href="/laboratorio/"
-              class="shrink-0 font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
-            >
-              ← Laboratorio
-            </a>
-          </div>
+          <!-- NIVEL 3 · METODOLOGÍA, DEFINICIONES Y DETALLES TÉCNICOS -->
+          <section id="metodologia" class="scroll-mt-24 lab-card rounded-2xl p-6 sm:p-8 space-y-5">
+            <div>
+              <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
+                Nivel 3 · Metodología y glosario
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-lab-ink m-0">
+                Definiciones y alcance de estas métricas
+              </h2>
+            </div>
+
+            <dl class="grid grid-cols-1 md:grid-cols-2 gap-4 m-0">
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <dt class="font-mono text-xs font-bold uppercase tracking-wider text-lab-ink mb-1">
+                  Zettel (nota atómica)
+                </dt>
+                <dd class="text-sm text-lab-muted leading-relaxed m-0">
+                  Unidad breve de conocimiento que captura una sola idea, hallazgo técnico o lectura con enlaces explícitos hacia otras notas del sistema.
+                </dd>
+              </div>
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <dt class="font-mono text-xs font-bold uppercase tracking-wider text-lab-ink mb-1">
+                  Grafo dual (Codex ↔ Core)
+                </dt>
+                <dd class="text-sm text-lab-muted leading-relaxed m-0">
+                  Red de enlaces verificados que conecta el taller diario de trabajo en movimiento (Codex) con los documentos estables y validados (Core).
+                </dd>
+              </div>
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <dt class="font-mono text-xs font-bold uppercase tracking-wider text-lab-ink mb-1">
+                  Reutilización (Knowledge Reuse Rate)
+                </dt>
+                <dd class="text-sm text-lab-muted leading-relaxed m-0">
+                  Proporción de notas, fuentes o decisiones guardadas que se citan o aplican en misiones, herramientas o publicaciones posteriores.
+                </dd>
+              </div>
+              <div class="rounded-xl bg-lab-canvas border border-lab-ink/8 p-4">
+                <dt class="font-mono text-xs font-bold uppercase tracking-wider text-lab-ink mb-1">
+                  Capital técnico
+                </dt>
+                <dd class="text-sm text-lab-muted leading-relaxed m-0">
+                  Conjunto de software, plantillas reutilizables, decisiones de arquitectura (ADRs) y documentación validada que amplía lo que puedo construir en futuras iteraciones.
+                </dd>
+              </div>
+            </dl>
+
+            <div class="pt-4 border-t border-lab-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-xs text-lab-muted leading-relaxed m-0 max-w-3xl">
+                <strong class="text-lab-ink">Frontera de privacidad y alcance:</strong> este reporte se genera en compilación estática desde un archivo JSON sanitizado con conteos agregados de actividad interna. Excluye registros personales, métricas fisiológicas, nombres de terceros y rutas locales. La actividad registrada aquí no sustituye la validación externa de productos o experimentos.
+              </p>
+              <a
+                href="/laboratorio/"
+                class="shrink-0 min-h-[44px] inline-flex items-center font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              >
+                ← Volver al Laboratorio
+              </a>
+            </div>
+          </section>
         </div>
       </section>
     </main>

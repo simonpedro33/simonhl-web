@@ -27,33 +27,33 @@ const raafFields = [
     code: "R",
     name: "Resultado",
     prompt: "¿Qué habrá cambiado para alguien al cerrar la sesión?",
-    example: "Un lector entiende el laboratorio en 30 segundos sin pedir llamada.",
+    example: "Un visitante entiende qué investigo y qué construyo en 30 segundos sin pedir una llamada.",
   },
   {
     code: "A",
     name: "Acción",
     prompt: "¿Qué podrá hacer que hoy le cuesta hacer?",
-    example: "Copiar una plantilla o revisar el estado real de un agente.",
+    example: "Copiar una plantilla completa o explorar el estado real de un agente del laboratorio.",
   },
   {
     code: "A",
     name: "Artefacto",
     prompt: "¿Qué pieza mínima necesita para intentarlo?",
-    example: "Portada, /laboratorio/ y /artefactos/ con estados honestos.",
+    example: "Portada, /laboratorio/ y /artefactos/ con estados diferenciados y sin jerga innecesaria.",
   },
   {
     code: "F",
     name: "Feedback",
     prompt: "¿Qué observaré para conservarlo, cambiarlo o retirarlo?",
-    example: "Si tras 30 segundos recuerda una creación y encuentra algo útil.",
+    example: "Comprobar si tras 30 segundos puede explicar mi trabajo con sus propias palabras.",
   },
 ];
 
 const menteLinealSteps = [
-  { num: "01", name: "Trazo", text: "1 resultado principal y 1 primer movimiento." },
-  { num: "02", name: "Ejecuto", text: "Una sola línea activa (WIP = 1)." },
-  { num: "03", name: "Capturo", text: "Anota desvíos en 1 frase (Not Today, no Nunca)." },
-  { num: "04", name: "Regreso", text: "Vuelve al cauce al instante y sin culpa." },
+  { num: "01", name: "Trazo", text: "Define 1 único resultado principal y el primer movimiento concreto." },
+  { num: "02", name: "Ejecuto", text: "Trabaja en una sola línea activa (WIP = 1) con tiempo acotado." },
+  { num: "03", name: "Capturo", text: "Anota cualquier idea lateral en una frase fuera del foco (Not Today, no Nunca)." },
+  { num: "04", name: "Regreso", text: "Vuelve al cauce al instante, sin desarrollar el desvío y sin frustración." },
 ];
 ---
 
@@ -62,7 +62,7 @@ const menteLinealSteps = [
   <head>
     <BaseHead
       title={`Artefactos · ${SITE_NAME}`}
-      description="Métodos, plantillas, presentaciones en Google Slides / Sheets y libros abiertos del laboratorio."
+      description="Plantillas, protocolos, presentaciones y libros abiertos desarrollados en SimonHL Venture Lab para investigar, organizar conocimiento y tomar decisiones."
     />
   </head>
   <body class="bg-lab-canvas text-lab-ink">
@@ -74,29 +74,29 @@ const menteLinealSteps = [
         <BlueprintBackground variant="light" />
         <div class="relative z-10 max-w-5xl mx-auto">
           <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
-            Artefactos · Core público
+            Artefactos · Recursos abiertos
           </div>
           <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
             Artefactos
           </h1>
-          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
-            Métodos, decks, hojas de trabajo y libros del laboratorio. Libres para copiar sin registro.
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0 leading-relaxed">
+            Métodos, plantillas, presentaciones y libros nacidos del trabajo diario del laboratorio, libres para aplicar y adaptar en tus propios proyectos.
           </p>
 
           <nav
             aria-label="Secciones de Artefactos"
-            class="flex flex-wrap gap-5 border-t border-lab-ink/10 pt-4 font-mono text-xs uppercase tracking-wider"
+            class="flex flex-wrap gap-x-5 gap-y-1 border-t border-lab-ink/10 pt-3 font-mono text-xs uppercase tracking-wider"
           >
-            <a href="#raaf" class="text-lab-cobalt hover:text-lab-ink no-underline font-semibold">
+            <a href="#raaf" class="min-h-[40px] inline-flex items-center text-lab-cobalt hover:text-lab-ink no-underline font-semibold">
               01 · RAAF
             </a>
-            <a href="#mente-lineal" class="text-lab-muted hover:text-lab-ink no-underline">
+            <a href="#mente-lineal" class="min-h-[40px] inline-flex items-center text-lab-muted hover:text-lab-ink no-underline">
               02 · Mente Lineal
             </a>
-            <a href="#presentaciones" class="text-lab-muted hover:text-lab-ink no-underline">
-              03 · Slides &amp; Workshops ({workshopResources.length})
+            <a href="#presentaciones" class="min-h-[40px] inline-flex items-center text-lab-muted hover:text-lab-ink no-underline">
+              03 · Presentaciones ({workshopResources.length})
             </a>
-            <a href="#libros" class="text-lab-muted hover:text-lab-ink no-underline">
+            <a href="#libros" class="min-h-[40px] inline-flex items-center text-lab-muted hover:text-lab-ink no-underline">
               04 · Libros ({books.length})
             </a>
           </nav>
@@ -108,25 +108,57 @@ const menteLinealSteps = [
         <div class="max-w-5xl mx-auto space-y-6">
           <!-- 1.1 RAAF -->
           <article id="raaf" class="scroll-mt-24 lab-card rounded-2xl p-7 sm:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
               <div>
                 <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
-                  01 · Plantilla en 1 pantalla
+                  01 · Plantilla abierta · Uso libre con atribución
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-1">
                   RAAF
                 </h2>
-                <p class="text-sm text-lab-muted m-0">
-                  Cuatro campos para cerrar cualquier sesión con algo usable y verificable.
+                <p class="text-[15px] text-lab-muted m-0">
+                  Convertir una sesión de trabajo en un resultado que alguien pueda utilizar y verificar.
                 </p>
               </div>
-              <button
-                type="button"
-                data-copy-trigger="raaf-template"
-                class="shrink-0 bg-lab-cobalt hover:bg-lab-ink text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                Copiar Markdown
-              </button>
+              <div class="shrink-0 flex flex-col items-start sm:items-end gap-1">
+                <button
+                  type="button"
+                  data-copy-trigger="raaf-template"
+                  data-copy-details="raaf-details"
+                  class="min-h-[44px] bg-lab-cobalt hover:bg-lab-ink text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  Copiar Markdown
+                </button>
+                <span data-copy-status="raaf-template" aria-live="polite" class="font-mono text-xs text-lab-cobalt min-h-[1rem]"></span>
+              </div>
+            </div>
+
+            <!-- Contexto rápido: problema, cuándo usarlo, resultado esperado -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-6 rounded-xl bg-lab-canvas border border-lab-ink/10 p-4 text-sm">
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold mb-1">
+                  Problema que resuelve
+                </div>
+                <p class="text-lab-muted leading-snug m-0">
+                  Evita acumular notas o documentos largos que nadie sabe cómo usar ni evaluar al terminar.
+                </p>
+              </div>
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold mb-1">
+                  Cuándo utilizarla
+                </div>
+                <p class="text-lab-muted leading-snug m-0">
+                  Al abrir o cerrar una sesión de investigación, diseño de producto o trabajo con IA.
+                </p>
+              </div>
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold mb-1">
+                  Resultado esperado
+                </div>
+                <p class="text-lab-muted leading-snug m-0">
+                  Una ficha en una sola pantalla con entrega verificable y criterio claro de revisión.
+                </p>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
@@ -141,7 +173,7 @@ const menteLinealSteps = [
                         {field.name}
                       </h3>
                     </div>
-                    <p class="text-sm text-lab-muted leading-snug m-0">
+                    <p class="text-[15px] text-lab-muted leading-snug m-0">
                       {field.prompt}
                     </p>
                   </div>
@@ -150,8 +182,8 @@ const menteLinealSteps = [
             </div>
 
             <div class="border-t border-lab-ink/10 pt-4">
-              <details>
-                <summary class="cursor-pointer font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink select-none">
+              <details id="raaf-details">
+                <summary class="cursor-pointer font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink select-none min-h-[40px] flex items-center">
                   Ver ejemplo real + Markdown en bruto
                 </summary>
                 <div class="mt-4 space-y-4">
@@ -180,29 +212,60 @@ const menteLinealSteps = [
 
           <!-- 1.2 MENTE LINEAL -->
           <article id="mente-lineal" class="scroll-mt-24 lab-card rounded-2xl p-7 sm:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
               <div>
                 <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
-                  02 · Protocolo de foco
+                  02 · Protocolo experimental · Uso libre
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-1">
                   Mente Lineal
                 </h2>
-                <p class="text-sm text-lab-muted m-0">
-                  Aparcar buenas ideas sin abandonar lo que estás construyendo.
+                <p class="text-[15px] text-lab-muted m-0">
+                  Mantener el foco en una tarea y conservar las ideas que aparecen por el camino.
                 </p>
               </div>
               {
                 menteLineal?.data.copyableMarkdown && (
-                  <button
-                    type="button"
-                    data-copy-trigger="mente-lineal-template"
-                    class="shrink-0 border border-lab-ink/18 bg-white text-lab-ink hover:bg-lab-cobalt hover:text-white hover:border-lab-cobalt px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    Copiar Markdown
-                  </button>
+                  <div class="shrink-0 flex flex-col items-start sm:items-end gap-1">
+                    <button
+                      type="button"
+                      data-copy-trigger="mente-lineal-template"
+                      data-copy-details="mente-lineal-details"
+                      class="min-h-[44px] border border-lab-ink/18 bg-white text-lab-ink hover:bg-lab-cobalt hover:text-white hover:border-lab-cobalt px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      Copiar Markdown
+                    </button>
+                    <span data-copy-status="mente-lineal-template" aria-live="polite" class="font-mono text-xs text-lab-cobalt min-h-[1rem]"></span>
+                  </div>
                 )
               }
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-6 rounded-xl bg-lab-canvas border border-lab-ink/10 p-4 text-sm">
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold mb-1">
+                  Problema que resuelve
+                </div>
+                <p class="text-lab-muted leading-snug m-0">
+                  Impide que una buena idea lateral te saque de la tarea principal y deje todo a medias.
+                </p>
+              </div>
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold mb-1">
+                  Cuándo utilizarlo
+                </div>
+                <p class="text-lab-muted leading-snug m-0">
+                  En bloques de escritura, programación o investigación con alta tentación de abrir pestañas paralelas.
+                </p>
+              </div>
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold mb-1">
+                  Resultado esperado
+                </div>
+                <p class="text-lab-muted leading-snug m-0">
+                  Cierres frecuentes en tu tarea principal junto con una lista limpia de ideas aparcadas.
+                </p>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
@@ -212,7 +275,7 @@ const menteLinealSteps = [
                     <div class="font-mono text-xs text-lab-coral-text uppercase tracking-wider mb-1 font-semibold">
                       {step.num} · {step.name}
                     </div>
-                    <p class="text-sm text-lab-muted leading-snug m-0">
+                    <p class="text-[15px] text-lab-muted leading-snug m-0">
                       {step.text}
                     </p>
                   </div>
@@ -223,14 +286,19 @@ const menteLinealSteps = [
             {
               menteLineal?.data.copyableMarkdown && (
                 <div class="border-t border-lab-ink/10 pt-4">
-                  <details>
-                    <summary class="cursor-pointer font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink select-none">
-                      Ver protocolo en Markdown
+                  <details id="mente-lineal-details">
+                    <summary class="cursor-pointer font-mono text-xs uppercase tracking-wider text-lab-cobalt hover:text-lab-ink select-none min-h-[40px] flex items-center">
+                      Ver ejemplo de uso + protocolo en Markdown
                     </summary>
-                    <pre
-                      id="mente-lineal-template"
-                      class="mt-4 text-xs font-mono whitespace-pre-wrap m-0"
-                    >{menteLineal.data.copyableMarkdown.trim()}</pre>
+                    <div class="mt-4 space-y-4">
+                      <p class="text-sm text-lab-muted bg-lab-canvas border border-lab-ink/10 rounded-lg px-4 py-3 m-0">
+                        <strong class="text-lab-ink">Ejemplo real:</strong> Mientras iteraba las anclas de <code>simonhl.com</code> apareció la idea de mejorar el sistema de etiquetas del jardín. En lugar de abrir otro frente, se registró en una línea para el siguiente ciclo y se terminó primero la validación local.
+                      </p>
+                      <pre
+                        id="mente-lineal-template"
+                        class="text-xs font-mono whitespace-pre-wrap m-0"
+                      >{menteLineal.data.copyableMarkdown.trim()}</pre>
+                    </div>
                   </details>
                 </div>
               )
@@ -239,25 +307,25 @@ const menteLinealSteps = [
         </div>
       </section>
 
-      <!-- BLOQUE 2 · WORKSHOPS, SLIDES & SHEETS (CARDS COMPACTAS CON FILTROS estilo Alfredo) -->
+      <!-- BLOQUE 2 · WORKSHOPS, SLIDES & SHEETS -->
       <section id="presentaciones" class="scroll-mt-24 pb-14 px-6">
         <div class="max-w-5xl mx-auto">
           <div class="mb-6">
             <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1.5">
-              03 · Slides, Workshops &amp; Sheets
+              03 · Presentaciones y clases abiertas
             </div>
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-lab-ink mb-2">
-                  Presentaciones y hojas de trabajo
+                  Presentaciones y material de trabajo
                 </h2>
-                <p class="text-sm text-lab-muted max-w-2xl m-0">
-                  Decks públicos en Google Slides (<span class="font-mono text-lab-coral-text font-semibold">SLD</span>) y referencias de charlas (<span class="font-mono text-lab-cobalt font-semibold">PRN</span>). Filtra por tema:
+                <p class="text-[15px] text-lab-muted max-w-2xl m-0">
+                  Decks públicos en Google Slides (<span class="font-mono text-lab-coral-text font-semibold">SLD</span>) y referencias de charlas (<span class="font-mono text-lab-cobalt font-semibold">PRN</span>) para consultar en línea o revisar en el visor embebido.
                 </p>
               </div>
               <a
                 href="/slides/"
-                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-lab-ink/14 bg-white hover:border-lab-cobalt text-lab-ink hover:text-lab-cobalt font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
+                class="shrink-0 inline-flex items-center justify-center min-h-[44px] gap-1.5 px-4 py-2 rounded-lg border border-lab-ink/14 bg-white hover:border-lab-cobalt text-lab-ink hover:text-lab-cobalt font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
               >
                 Abrir visor /slides/ →
               </a>
@@ -271,7 +339,8 @@ const menteLinealSteps = [
                 <button
                   type="button"
                   data-ws-filter={cat}
-                  class={`ws-filter-btn px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                  class={`ws-filter-btn min-h-[40px] px-3.5 py-2 rounded-md font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
                     idx === 0
                       ? "bg-lab-cobalt text-white border-lab-cobalt font-bold"
                       : "bg-white text-lab-muted border-lab-ink/14 hover:border-lab-cobalt hover:text-lab-ink"
@@ -296,7 +365,7 @@ const menteLinealSteps = [
                     target={isLive ? "_blank" : undefined}
                     rel={isLive ? "noopener noreferrer" : undefined}
                     data-ws-card={item.category}
-                    class={`lab-card group rounded-xl px-5 py-4 flex items-center justify-between gap-4 no-underline transition-all duration-150 ${
+                    class={`lab-card group rounded-xl px-5 py-4 flex items-center justify-between gap-4 no-underline transition-all duration-150 min-h-[68px] ${
                       isLive
                         ? "hover:-translate-y-0.5 hover:ring-1 hover:ring-lab-cobalt/40 cursor-pointer"
                         : "opacity-90"
@@ -304,7 +373,7 @@ const menteLinealSteps = [
                   >
                     <div class="flex items-start gap-3.5 min-w-0">
                       <span
-                        class={`shrink-0 mt-0.5 font-mono text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                        class={`shrink-0 mt-0.5 font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
                           isSheet
                             ? "bg-lab-cobalt-soft border-lab-cobalt/25 text-lab-cobalt"
                             : "bg-lab-coral-soft border-lab-coral/30 text-lab-coral-text"
@@ -316,19 +385,19 @@ const menteLinealSteps = [
                         <h3 class="text-base font-bold text-lab-ink group-hover:text-lab-cobalt transition-colors leading-snug m-0">
                           {item.title}
                         </h3>
-                        <div class="font-mono text-[10px] uppercase tracking-wider text-lab-muted mt-1">
+                        <div class="font-mono text-xs uppercase tracking-wider text-lab-muted mt-1">
                           {item.tags}
                         </div>
                       </div>
                     </div>
 
                     {isLive ? (
-                      <span class="shrink-0 font-mono text-base font-bold text-lab-cobalt group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                      <span class="shrink-0 font-mono text-base font-bold text-lab-cobalt group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">
                         ↗
                       </span>
                     ) : (
-                      <span class="shrink-0 font-mono text-[10px] uppercase tracking-wider text-lab-muted border border-lab-ink/12 px-2 py-0.5 rounded bg-lab-canvas">
-                        En carga
+                      <span class="shrink-0 font-mono text-xs uppercase tracking-wider text-lab-muted border border-lab-ink/12 px-2 py-0.5 rounded bg-lab-canvas">
+                        En preparación
                       </span>
                     )}
                   </Tag>
@@ -351,15 +420,15 @@ const menteLinealSteps = [
                 <h2 class="text-2xl font-bold text-lab-ink mb-1">
                   Libros
                 </h2>
-                <p class="text-sm text-lab-muted m-0">
-                  Obras en Amazon Kindle y ediciones abiertas en Markdown en GitHub.
+                <p class="text-[15px] text-lab-muted m-0">
+                  Obras sobre demanda, detección de oportunidades, foco y criterio en Amazon Kindle y acceso abierto en GitHub.
                 </p>
               </div>
               <a
                 href="https://www.amazon.com/stores/author/B07JLLBY1B/allbooks"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-lab-ink/14 bg-lab-canvas hover:border-lab-cobalt text-lab-ink hover:text-lab-cobalt font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
+                class="shrink-0 inline-flex items-center justify-center min-h-[44px] gap-1.5 px-4 py-2 rounded-lg border border-lab-ink/14 bg-lab-canvas hover:border-lab-cobalt text-lab-ink hover:text-lab-cobalt font-mono text-xs font-semibold uppercase tracking-wider no-underline transition-colors"
               >
                 Autor en Amazon ↗
               </a>
@@ -378,7 +447,7 @@ const menteLinealSteps = [
                           {book.data.title}
                         </h3>
                       </div>
-                      <p class="text-sm text-lab-muted mt-1 mb-0 pl-7">
+                      <p class="text-[15px] text-lab-muted mt-1 mb-0 pl-7">
                         {book.data.description}
                       </p>
                     </div>
@@ -388,12 +457,12 @@ const menteLinealSteps = [
                           href={book.data.evidenceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
+                          class="min-h-[40px] inline-flex items-center text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
                         >
                           {book.data.evidenceLabel || "GitHub"} ↗
                         </a>
                       ) : (
-                        <span class="text-lab-coral-text uppercase tracking-wider text-[11px]">
+                        <span class="text-lab-coral-text uppercase tracking-wider text-xs">
                           {book.data.stageLabel}
                         </span>
                       )}
@@ -402,13 +471,13 @@ const menteLinealSteps = [
                           href={book.data.secondaryUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="text-lab-muted hover:text-lab-cobalt uppercase tracking-wider text-[11px] no-underline transition-colors"
+                          class="min-h-[40px] inline-flex items-center text-lab-muted hover:text-lab-cobalt uppercase tracking-wider text-xs no-underline transition-colors"
                         >
                           · {book.data.secondaryLabel || "Amazon"} ↗
                         </a>
                       ) : (
                         book.data.secondaryLabel && (
-                          <span class="text-lab-muted text-[11px]">
+                          <span class="text-lab-muted text-xs">
                             · {book.data.secondaryLabel}
                           </span>
                         )
@@ -422,16 +491,16 @@ const menteLinealSteps = [
 
           <div class="lab-card rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-coral-text font-semibold mb-1">
-                Próximo artefacto fundador
+              <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-text font-semibold mb-1">
+                Próximo artefacto fundador · En preparación
               </div>
-              <p class="text-sm text-lab-ink m-0">
-                <strong>Manifiesto Semper Plus Ultra</strong> — en edición privada hasta cerrar su primera versión estable.
+              <p class="text-[15px] text-lab-ink m-0">
+                <strong>Manifiesto Semper Plus Ultra</strong> — en edición privada hasta cerrar su primera versión pública.
               </p>
             </div>
             <a
               href="/#seguir"
-              class="shrink-0 font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+              class="shrink-0 min-h-[44px] inline-flex items-center font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
             >
               Recibir aviso →
             </a>
@@ -444,7 +513,6 @@ const menteLinealSteps = [
 
     <script is:inline>
       function bindArtifactInteractions() {
-        // Copy buttons
         const buttons = document.querySelectorAll("[data-copy-trigger]");
         buttons.forEach((button) => {
           if (button.dataset.bound === "true") return;
@@ -452,40 +520,65 @@ const menteLinealSteps = [
 
           button.addEventListener("click", async () => {
             const targetId = button.getAttribute("data-copy-trigger");
+            const detailsId = button.getAttribute("data-copy-details");
             const sourceEl = targetId ? document.getElementById(targetId) : null;
+            const statusEl = targetId
+              ? document.querySelector(`[data-copy-status="${CSS.escape(targetId)}"]`)
+              : null;
             if (!sourceEl) return;
 
-            const text = sourceEl.textContent || "";
-            const originalLabel = button.textContent || "Copiar";
+            const text = (sourceEl.textContent || "").trim();
+            const originalLabel = button.textContent || "Copiar Markdown";
 
+            let copied = false;
             try {
               if (navigator.clipboard && window.isSecureContext) {
                 await navigator.clipboard.writeText(text);
+                copied = true;
               } else {
                 const textarea = document.createElement("textarea");
                 textarea.value = text;
+                textarea.setAttribute("readonly", "");
                 textarea.style.position = "fixed";
                 textarea.style.opacity = "0";
                 document.body.appendChild(textarea);
                 textarea.select();
-                document.execCommand("copy");
+                copied = document.execCommand("copy");
                 document.body.removeChild(textarea);
               }
-
-              button.textContent = "✓ Copiado";
-              setTimeout(() => {
-                button.textContent = originalLabel;
-              }, 2200);
             } catch {
-              button.textContent = "Abre Markdown para copiar";
+              copied = false;
+            }
+
+            if (copied) {
+              button.textContent = "✓ Copiado";
+              if (statusEl) statusEl.textContent = "Plantilla copiada al portapapeles.";
               setTimeout(() => {
                 button.textContent = originalLabel;
-              }, 2600);
+                if (statusEl) statusEl.textContent = "";
+              }, 2400);
+            } else {
+              // Ruta de recuperación: abrir el <details> y seleccionar el bloque Markdown
+              const detailsEl = detailsId ? document.getElementById(detailsId) : null;
+              if (detailsEl && "open" in detailsEl) {
+                detailsEl.open = true;
+              }
+              const range = document.createRange();
+              range.selectNodeContents(sourceEl);
+              const sel = window.getSelection();
+              if (sel) {
+                sel.removeAllRanges();
+                sel.addRange(range);
+              }
+              button.textContent = "Texto seleccionado (Ctrl+C)";
+              if (statusEl) statusEl.textContent = "Portapapeles bloqueado: copia el bloque seleccionado.";
+              setTimeout(() => {
+                button.textContent = originalLabel;
+              }, 3500);
             }
           });
         });
 
-        // Workshop category filters
         const filterBtns = document.querySelectorAll("[data-ws-filter]");
         const cards = document.querySelectorAll("[data-ws-card]");
         filterBtns.forEach((btn) => {
@@ -502,7 +595,8 @@ const menteLinealSteps = [
 
             filterBtns.forEach((b) => {
               const active = b === btn;
-              b.className = `ws-filter-btn px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
+              b.setAttribute("aria-pressed", active ? "true" : "false");
+              b.className = `ws-filter-btn min-h-[40px] px-3.5 py-2 rounded-md font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
                 active
                   ? "bg-lab-cobalt text-white border-lab-cobalt font-bold"
                   : "bg-white text-lab-muted border-lab-ink/14 hover:border-lab-cobalt hover:text-lab-ink"

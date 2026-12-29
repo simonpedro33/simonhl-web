@@ -19,7 +19,7 @@ const maturityStages = [
     key: "semilla",
     emoji: "🌱",
     label: "Semilla",
-    short: "Nota reciente",
+    short: "Observación inicial",
     badgeClasses: "border-lab-coral/35 bg-lab-coral-soft text-lab-coral-text",
   },
   {
@@ -41,22 +41,6 @@ const maturityStages = [
 const maturityLookup = Object.fromEntries(
   maturityStages.map((stage) => [stage.key, stage]),
 );
-
-const upcomingSeeds = [
-  {
-    code: "01",
-    title:
-      "Por qué rediseñé simonhl.com como un laboratorio de una sola persona (y descarté la web de consultor)",
-  },
-  {
-    code: "02",
-    title: "Cómo le di memoria operativa persistente a mi IA (Local Codex + Klaus)",
-  },
-  {
-    code: "03",
-    title: "De 5 dólares en Google Cloud a 100 ilustraciones con Python y Gemini",
-  },
-];
 ---
 
 <!doctype html>
@@ -64,7 +48,7 @@ const upcomingSeeds = [
   <head>
     <BaseHead
       title={`Desde el jardín · ${SITE_NAME}`}
-      description="Conversaciones de laboratorio, experimentos y notas en evolución sobre construir con palanca siendo una sola persona."
+      description="Decisiones de arquitectura, pruebas de campo y notas técnicas publicadas desde SimonHL Venture Lab."
     />
   </head>
   <body class="bg-lab-canvas text-lab-ink">
@@ -76,13 +60,13 @@ const upcomingSeeds = [
         <BlueprintBackground variant="light" />
         <div class="relative z-10 max-w-5xl mx-auto">
           <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
-            Jardín Digital · Caja negra abierta
+            Jardín Digital · Notas de campo
           </div>
           <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
             Desde el jardín
           </h1>
-          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0">
-            Decisiones reales, experimentos y aprendizajes en evolución desde el laboratorio.
+          <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0 leading-relaxed">
+            Decisiones de arquitectura, diseño de agentes de IA y observaciones sobre comportamiento humano publicadas desde el laboratorio.
           </p>
 
           <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 text-xs font-mono text-lab-muted">
@@ -99,26 +83,26 @@ const upcomingSeeds = [
         </div>
       </section>
 
-      <!-- BUSCADOR Y ENTRADAS -->
+      <!-- BUSCADOR Y NOTAS DE CAMPO PUBLICADAS -->
       <section class="py-12 px-6">
         <div class="max-w-5xl mx-auto space-y-6">
-          <!-- Buscador en flujo limpio (sin overflow-hidden ni conflictos de z-index) -->
-          <div class="lab-card rounded-2xl p-5 sm:p-6">
-            <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-lab-cobalt mb-2.5">
-              Buscador del jardín y el laboratorio
-            </div>
-            <Search />
-          </div>
+          <Search label="Buscar notas, proyectos o artefactos" />
+
           {
             posts.length > 0 ? (
               <div class="lab-card rounded-2xl p-6 sm:p-8">
                 <div class="flex items-center justify-between gap-4 mb-6">
-                  <h2 class="text-2xl font-bold text-lab-ink m-0">
-                    Notas publicadas ({posts.length})
-                  </h2>
+                  <div>
+                    <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
+                      Archivo publicado
+                    </div>
+                    <h2 class="text-2xl font-bold text-lab-ink m-0">
+                      Notas de campo ({posts.length})
+                    </h2>
+                  </div>
                   <a
                     href="/rss.xml"
-                    class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-coral-text hover:text-lab-ink no-underline"
+                    class="min-h-[40px] inline-flex items-center font-mono text-xs font-semibold uppercase tracking-wider text-lab-coral-text hover:text-lab-ink no-underline"
                   >
                     RSS →
                   </a>
@@ -136,7 +120,7 @@ const upcomingSeeds = [
                           class="py-5 first:pt-1 last:pb-0 flex flex-col md:flex-row md:items-baseline md:justify-between gap-3 group no-underline"
                         >
                           <div class="max-w-2xl">
-                            <div class="flex items-center gap-2.5 mb-2 font-mono text-[11px] uppercase tracking-wider">
+                            <div class="flex flex-wrap items-center gap-2.5 mb-2 font-mono text-xs uppercase tracking-wider">
                               <span
                                 class={`inline-flex items-center gap-1 font-semibold px-2.5 py-0.5 border rounded-full ${stage.badgeClasses}`}
                               >
@@ -146,11 +130,16 @@ const upcomingSeeds = [
                               <span class="text-lab-muted">
                                 <FormattedDate date={post.data.pubDate} />
                               </span>
+                              {post.data.technicalNote?.status === "published" && post.data.technicalNote?.doi && (
+                                <span class="text-lab-cobalt font-semibold">
+                                  · DOI {post.data.technicalNote.id}
+                                </span>
+                              )}
                             </div>
-                            <h3 class="text-xl font-bold text-lab-ink group-hover:text-lab-cobalt transition-colors mb-1">
+                            <h3 class="text-xl font-bold text-lab-ink group-hover:text-lab-cobalt transition-colors mb-1.5">
                               {post.data.title}
                             </h3>
-                            <p class="text-sm text-lab-muted m-0">
+                            <p class="text-[15px] text-lab-muted leading-relaxed m-0">
                               {post.data.description}
                             </p>
                           </div>
@@ -171,53 +160,28 @@ const upcomingSeeds = [
               </div>
             ) : (
               <div class="lab-card rounded-2xl p-6 sm:p-8">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <div>
-                    <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
-                      Estreno del jardín
-                    </div>
-                    <h2 class="text-2xl font-bold text-lab-ink m-0">
-                      Primeras tres semillas en germinación
-                    </h2>
-                  </div>
-                  <a
-                    href="/rss.xml"
-                    class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-coral-text hover:text-lab-ink no-underline"
-                  >
-                    RSS →
-                  </a>
-                </div>
-
-                <div class="divide-y divide-lab-ink/8">
-                  {upcomingSeeds.map((seed) => (
-                    <article class="py-4 first:pt-1 last:pb-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                      <div class="flex items-baseline gap-3">
-                        <span class="font-mono text-xs text-lab-cobalt">
-                          {seed.code}
-                        </span>
-                        <h3 class="text-base font-bold text-lab-ink m-0">
-                          {seed.title}
-                        </h3>
-                      </div>
-                      <span class="font-mono text-[11px] uppercase tracking-wider text-lab-coral-text shrink-0 pl-6 sm:pl-0">
-                        🌱 Próximamente
-                      </span>
-                    </article>
-                  ))}
-                </div>
+                <p class="text-[15px] text-lab-muted m-0">
+                  Aún no hay entradas publicadas. Mientras tanto puedes explorar los sistemas activos en el{" "}
+                  <a href="/laboratorio/" class="text-lab-cobalt font-semibold no-underline hover:underline">
+                    Laboratorio
+                  </a>.
+                </p>
               </div>
             )
           }
 
           <div class="lab-card rounded-xl px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-            <p class="text-sm text-lab-muted m-0">
-              Recibe aviso cuando brote una nueva nota.
+            <p class="text-[15px] text-lab-muted m-0">
+              Recibe aviso cuando publique una nueva nota o nota técnica con DOI.
             </p>
             <div class="flex flex-wrap gap-5 font-mono text-xs font-semibold uppercase tracking-wider">
-              <a href="/#seguir" class="text-lab-cobalt hover:text-lab-ink no-underline">
+              <a href="/#seguir" class="min-h-[44px] inline-flex items-center text-lab-cobalt hover:text-lab-ink no-underline">
                 Cartas desde el jardín →
               </a>
-              <a href="/rss.xml" class="text-lab-coral-text hover:text-lab-ink no-underline">
+              <a href="https://doi.org/10.5281/zenodo.20365960" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center text-lab-muted hover:text-lab-cobalt no-underline">
+                Zenodo ↗
+              </a>
+              <a href="/rss.xml" class="min-h-[44px] inline-flex items-center text-lab-coral-text hover:text-lab-ink no-underline">
                 RSS →
               </a>
             </div>

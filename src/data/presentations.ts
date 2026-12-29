@@ -47,7 +47,7 @@ const rawSlides: Array<Omit<PresentationResource, "embedUrl">> = [
   },
   {
     code: "PRN",
-    title: "IA Generativa y ChatGPT en la práctica (Ceuta 2023)",
+    title: "IA Generativa y ChatGPT en la práctica (2023)",
     category: "Charlas",
     tags: "IA · CONFERENCIA · BIBLIOTECA ADOLFO SUÁREZ · PRENSA",
     url: "https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt",

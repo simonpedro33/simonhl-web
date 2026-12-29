@@ -1,10 +1,10 @@
 # SimonHL — Simón P. Hernández Leal
 
-> Antropólogo tecnológico y fundador de SimonHL Venture Lab: un laboratorio independiente de una sola persona dedicado a construir microempresas, sistemas soberanos en disco y agentes de IA (Robot Army) guiados por el Recursive Sovereignty Model (RSM).
+> Antropólogo e ingeniero de software, fundador de SimonHL Venture Lab: un laboratorio independiente dedicado a detectar oportunidades reales, diseñar sistemas autónomos, agentes de IA (Robot Army) y microempresas, y abrir las herramientas construidas en el camino.
 
 ## Identidad y posicionamiento
 - **Nombre completo:** Simón P. Hernández Leal (`SimonHL` / `@SimonLoyal`)
-- **Ubicación:** Ceuta, España (trabajo remoto internacional)
+- **Operación:** Remota internacional (zona horaria Europa / CET)
 - **Contacto oficial:** simon@simonhl.com
 - **Formación académica:** Graduado en Antropología por la Universidad Central de Venezuela (UCV, 2.º de promoción). Ex-profesor de Comportamiento del Consumidor en la Universidad Católica Andrés Bello (UCAB).
 - **Práctica profesional en software:** Desarrollo full-stack y arquitectura de sistemas de software por práctica profesional (no titulación reglada de ingeniería): 4+ años en producción para entornos europeos como Stellantis e Inditex, y experiencia previa como Cofundador y CTO de NeeKids (React, Node.js, Strapi, MongoDB, AWS).
@@ -20,9 +20,9 @@
 ## Trayectoria y respaldo verificable
 - **SimonHL Venture Lab (2025–presente · Fundador):** Construcción de microempresas, sistemas soberanos en local y el Robot Army de agentes de IA.
 - **Ingeniería de Software en producción (2022–2025 · Rol Full-Stack):** Desarrollo de software y sistemas web/datos en entornos corporativos europeos (Stellantis, Inditex).
-- **NeeKids (2019–2022 · Cofundador y CTO):** Plataforma SaaS EdTech de recomendación educativa; liderazgo ejecutivo (CEO) a cargo de Carla Leal. Hitos verificables: Premio Fundación Santillana en los enlightED Awards 2019 (https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/), aceleradora SEK Lab (https://seklab.es/seklabers/), entrevista en El Referente (https://elreferente.es/entrevistas/neekids-plataforma-recomendaciones-recursos-educativos/), ICEX Rising Up in Spain, Ceuta Open Future y Start-Up Chile / CORFO.
+- **NeeKids (2019–2022 · Cofundador y CTO):** Plataforma SaaS EdTech de recomendación educativa; liderazgo ejecutivo (CEO) a cargo de Carla Leal. Hitos verificables: Premio Fundación Santillana en los enlightED Awards 2019 (https://www.fundaciontelefonica.com/noticias/enlighted-awards-2019/), aceleradora SEK Lab (https://seklab.es/seklabers/), entrevista en El Referente (https://elreferente.es/entrevistas/neekids-plataforma-recomendaciones-recursos-educativos/), ICEX Rising Up in Spain, Telefónica Open Future y Start-Up Chile / CORFO.
 - **Giftinion e InterEncuentros (2011–2018 · Fundador y CEO):** Fundación Cultural InterEncuentros (Parque Tecnológico Sartenejas) y Giftinion (Wayra Telefónica, Start-Up Chile).
-- **Divulgación y prensa:** Charla sobre IA generativa y ChatGPT en la Biblioteca Pública Adolfo Suárez de Ceuta (2023): https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt
+- **Divulgación y prensa:** Charla pública sobre IA generativa y ChatGPT en la Biblioteca Pública Adolfo Suárez (España, 2023): https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt
 
 ## Mapa del sitio (simonhl.com)
 - [Inicio — SimonHL Venture Lab](https://simonhl.com/): Resumen en 30 segundos del laboratorio, sistemas activos y artefactos.
@@ -43,6 +43,7 @@
 - Zenodo (DOI oficial de RSM): https://doi.org/10.5281/zenodo.20365960
 - F6S: https://www.f6s.com/member/simnp.hernndezleal
 - X.com: https://x.com/SimonLoyal
+- Threads: https://www.threads.com/@simonhl.lab
 - YouTube: https://www.youtube.com/@SimonHernandez
 - Bluesky: https://bsky.app/profile/simonloyal.bsky.social
 - Mastodon: https://mastodon.social/@simonloyal

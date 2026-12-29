@@ -7,43 +7,46 @@ import { SITE_NAME } from "../consts";
 import "../styles/global.css";
 
 const speakerBio =
-  "Simón P. Hernández Leal es antropólogo, ingeniero de software y fundador de SimonHL, su laboratorio independiente de microempresas, sistemas y agentes de IA. Antes fundó y dirigió InterEncuentros (Parque Tecnológico Sartenejas), fue CEO de Giftinion (Wayra Telefónica, Start-Up Chile) y cofundador y CTO de NeeKids (premio Fundación Santillana en los enlightED Awards 2019). Hoy construye en público los 12 generales de su Robot Army y artefactos abiertos para multiplicar el alcance de una sola persona.";
+  "Simón P. Hernández Leal es antropólogo, ingeniero de software y fundador de SimonHL Venture Lab. Detecta oportunidades reales, diseña sistemas autónomos y agentes de IA para operar sin equipos grandes y abre las herramientas que construye en el camino. Antes cofundó y dirigió InterEncuentros, fue cofundador y CEO de Giftinion (Wayra Telefónica, Start-Up Chile) y cofundador y CTO de NeeKids (premio Fundación Santillana en los enlightED Awards 2019), además de desarrollar software en producción en Europa para compañías como Stellantis e Inditex.";
 
 const inviteMailto =
   "mailto:simon@simonhl.com?subject=" +
-  encodeURIComponent("Invitación a charla / evento — SimonHL") +
+  encodeURIComponent("Invitación a evento — SimonHL Venture Lab") +
   "&body=" +
   encodeURIComponent(
-    "Hola Simón,\n\nMe gustaría invitarte a participar en nuestro evento.\n\n- Evento:\n- Organización:\n- Fecha tentativa:\n- Audiencia:\n- Tema de interés:\n- Modalidad (presencial / remoto):\n"
+    "Hola Simón,\n\nMe gustaría invitarte a participar en nuestro evento.\n\nEvento:\nOrganización:\nFecha tentativa:\nAudiencia:\nTema de interés:\nModalidad:\n"
   );
 
 const talkTopics = [
   {
     code: "01",
     featured: true,
-    title: "¿Hasta dónde puede llegar una sola persona?",
-    audience: "Emprendedores y aceleradoras",
+    title: "¿Cuánto poder de acción cabe en una sola persona?",
+    subtitle: "Arquitectura, agentes de IA y criterio humano desde un laboratorio independiente.",
+    audience: "Fundadores y aceleradoras",
     duration: "30–45 min + Q&A",
     takeaway:
-      "Experimentos de un antropólogo que construye software, agentes de IA y microempresas: qué automatizar, qué criterio conservar y cómo ampliar tus capacidades con herramientas propias.",
+      "Qué procesos automatizar hoy con datos locales, qué decisiones estratégicas conviene mantener bajo control humano y cómo operar con el alcance de una organización completa.",
   },
   {
     code: "02",
     featured: false,
-    title: "Construir una segunda capacidad de trabajo",
+    title: "Del prompt a un agente que hace trabajo real",
+    subtitle: null,
     audience: "Comunidades técnicas y devs",
     duration: "35–45 min + demo",
     takeaway:
-      "Demo en vivo de cómo diseñar agentes de IA con memoria en disco, datos soberanos (SQLite/Markdown) y supervisión humana en puntos claros.",
+      "Demo en vivo de cómo diseñar agentes de IA con memoria en disco, datos soberanos (SQLite y Markdown), validación determinista y supervisión humana en puntos críticos.",
   },
   {
     code: "03",
     featured: false,
-    title: "Las cosas que el software pasa por alto",
+    title: "Lo que el software pasa por alto de las personas",
+    subtitle: null,
     audience: "Equipos de producto e innovación",
     duration: "30–45 min + Q&A",
     takeaway:
-      "Qué aprendemos al observar a las personas con mirada antropológica antes de diseñar tecnología, y por qué herramientas útiles en papel fracasan en la práctica.",
+      "Qué aprendemos al observar el comportamiento humano con mirada antropológica antes de escribir código, y cómo diseñar sistemas que sí se adoptan en la práctica.",
   },
 ];
 ---
@@ -53,7 +56,7 @@ const talkTopics = [
   <head>
     <BaseHead
       title={`Charlas y conferencias · ${SITE_NAME}`}
-      description="Charlas, paneles y podcasts de Simón P. Hernández Leal: antropología aplicada, software independiente y agentes de IA construidos en el laboratorio."
+      description="Conferencias, paneles y talleres de Simón P. Hernández Leal en Europa y remoto: ingeniería de software, agentes de IA y antropología aplicada."
     />
   </head>
   <body class="bg-lab-canvas text-lab-ink">
@@ -65,21 +68,19 @@ const talkTopics = [
         <BlueprintBackground variant="light" />
         <div class="relative z-10 max-w-5xl mx-auto">
           <div class="font-mono text-lab-cobalt uppercase tracking-[0.14em] text-xs mb-2.5">
-            Charlas · Paneles · Podcasts · Mentoría
+            Charlas · Paneles · Talleres · Podcasts
           </div>
           <h1 class="text-4xl sm:text-5xl font-black tracking-[-0.03em] text-lab-ink mb-3">
             Charlas y conferencias
           </h1>
           <p class="text-base sm:text-lg text-lab-muted max-w-2xl mb-6 m-0 leading-relaxed">
-            Doy charlas sobre cómo construir con equipos pequeños, qué trabajo delegar a agentes de IA
-            y qué enseña la antropología sobre las personas que usan el software. Comparto ejemplos reales
-            del laboratorio y las decisiones que hay detrás.
+            Comparto cómo combinar mirada antropológica, ingeniería de software y agentes de IA para construir productos, automatizar con criterio y multiplicar la capacidad de equipos pequeños.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 mb-7">
             <a
               href={inviteMailto}
-              class="inline-flex items-center justify-center min-h-[44px] bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider no-underline transition-colors"
+              class="inline-flex items-center justify-center min-h-[46px] bg-lab-cobalt hover:bg-lab-ink text-white hover:text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider no-underline transition-colors"
             >
               Invítame a tu evento →
             </a>
@@ -93,7 +94,7 @@ const talkTopics = [
 
           <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lab-ink/10 pt-4 font-mono text-xs text-lab-muted">
             <span class="text-lab-ink font-semibold">Español e inglés</span>
-            <span>Remoto (global) y presencial</span>
+            <span>España · Europa · Remoto global</span>
             <span>Charlas, paneles, talleres y podcasts</span>
           </div>
         </div>
@@ -101,21 +102,25 @@ const talkTopics = [
 
       <section class="py-14 px-6">
         <div class="max-w-5xl mx-auto space-y-8">
-          <!-- 01 · TRES TEMAS DE CHARLA -->
+          <!-- 01 · REPERTORIO (CONFERENCIA INSIGNIA + 2 LÍNEAS) -->
           <div id="temas" class="scroll-mt-24 lab-card rounded-2xl p-6 sm:p-8">
             <div class="mb-6">
               <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
                 01 · Repertorio
               </div>
               <h2 class="text-2xl font-bold text-lab-ink m-0">
-                Tres charlas y qué se lleva la audiencia
+                Tres propuestas y qué se lleva la audiencia
               </h2>
             </div>
 
             <div class="divide-y divide-lab-ink/8">
               {
                 talkTopics.map((topic) => (
-                  <article class="py-5 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[210px_1fr] gap-2 md:gap-8">
+                  <article
+                    class={`py-5 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[210px_1fr] gap-2 md:gap-8 ${
+                      topic.featured ? "bg-lab-cobalt-soft/35 -mx-4 px-4 sm:-mx-5 sm:px-5 rounded-xl border border-lab-cobalt/15 mb-3" : ""
+                    }`}
+                  >
                     <div>
                       <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text font-semibold">
                         {topic.code} · {topic.audience}
@@ -126,15 +131,20 @@ const talkTopics = [
                     </div>
                     <div>
                       <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                        <h3 class="text-lg font-bold text-lab-ink m-0 leading-snug">
+                        <h3 class="text-lg sm:text-xl font-bold text-lab-ink m-0 leading-snug">
                           {topic.title}
                         </h3>
                         {topic.featured && (
-                          <span class="font-mono text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-lab-cobalt-soft text-lab-cobalt border border-lab-cobalt/25">
-                            Charla insignia
+                          <span class="font-mono text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-lab-cobalt text-white">
+                            Conferencia insignia
                           </span>
                         )}
                       </div>
+                      {topic.subtitle && (
+                        <p class="text-[15px] font-medium text-lab-ink/85 mb-2 leading-snug">
+                          {topic.subtitle}
+                        </p>
+                      )}
                       <p class="text-[15px] text-lab-muted leading-relaxed m-0 max-w-2xl">
                         {topic.takeaway}
                       </p>
@@ -145,41 +155,41 @@ const talkTopics = [
             </div>
           </div>
 
-          <!-- 02 · ARCHIVO Y ANTECEDENTES -->
+          <!-- 02 · ARCHIVO Y EVIDENCIA VISUAL -->
           <div id="archivo" class="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-5">
             <article class="lab-card rounded-2xl p-6 flex flex-col justify-between gap-5">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-cobalt mb-1.5 font-semibold">
-                  02 · Archivo abierto
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-cobalt mb-1.5 font-semibold">
+                  02 · Presentaciones
                 </div>
                 <h3 class="text-lg font-bold text-lab-ink mb-1.5">
                   Presentaciones y decks anteriores
                 </h3>
-                <p class="text-sm text-lab-muted leading-relaxed mb-4">
+                <p class="text-[15px] text-lab-muted leading-relaxed mb-4">
                   Selección de presentaciones y clases públicas disponibles para consultar en línea:
                 </p>
                 <ul class="divide-y divide-lab-ink/8 border-t border-lab-ink/8 text-sm list-none p-0 m-0">
                   <li class="py-2.5 flex items-baseline justify-between gap-3">
                     <span class="font-medium text-lab-ink">Neuromotivación en contextos difíciles</span>
-                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2019</span>
+                    <span class="font-mono text-xs text-lab-muted shrink-0">2019</span>
                   </li>
                   <li class="py-2.5 flex items-baseline justify-between gap-3">
                     <span class="font-medium text-lab-ink">Giftinion · Pitch Start-Up Chile</span>
-                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2016</span>
+                    <span class="font-mono text-xs text-lab-muted shrink-0">2016</span>
                   </li>
                   <li class="py-2.5 flex items-baseline justify-between gap-3">
                     <span class="font-medium text-lab-ink">Curso Comportamiento del Consumidor (UCAB)</span>
-                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2016</span>
+                    <span class="font-mono text-xs text-lab-muted shrink-0">2016</span>
                   </li>
                   <li class="py-2.5 flex items-baseline justify-between gap-3">
                     <span class="font-medium text-lab-ink">El Reloj de Productividad</span>
-                    <span class="font-mono text-[11px] text-lab-muted shrink-0">2015</span>
+                    <span class="font-mono text-xs text-lab-muted shrink-0">2015</span>
                   </li>
                 </ul>
               </div>
               <a
                 href="/slides/"
-                class="font-mono text-xs font-bold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+                class="min-h-[44px] inline-flex items-center font-mono text-xs font-bold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
               >
                 Ver todas las presentaciones →
               </a>
@@ -190,52 +200,54 @@ const talkTopics = [
                 <div class="mb-4 rounded-xl overflow-hidden border border-lab-ink/10 bg-lab-mist aspect-[16/10]">
                   <img
                     src="https://assets.simonhl.com/web/trayectoria/software-1.webp"
-                    alt="Simón P. Hernández Leal impartiendo charla sobre IA generativa en la Biblioteca Pública Adolfo Suárez de Ceuta (2023)"
+                    alt="Simón P. Hernández Leal impartiendo una ponencia sobre inteligencia artificial y ChatGPT en la Biblioteca Pública Adolfo Suárez (2023)"
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-cover object-center"
                   />
                 </div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-coral-text mb-1.5 font-semibold">
-                  Ponencia · Ceuta 2023
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-coral-text mb-1.5 font-semibold">
+                  Evidencia · Ponencia en España (2023)
                 </div>
                 <h3 class="text-lg font-bold text-lab-ink mb-1.5">
-                  IA Generativa y ChatGPT en la práctica
+                  IA generativa y ChatGPT en la práctica
                 </h3>
-                <p class="text-sm text-lab-muted leading-relaxed m-0">
-                  Charla impartida en la Biblioteca Pública Adolfo Suárez (24/11/2023) sobre uso
-                  práctico y criterio frente a herramientas de IA generativa.
+                <p class="text-[15px] text-lab-muted leading-relaxed m-0">
+                  Charla divulgativa impartida en la Biblioteca Pública Adolfo Suárez (24/11/2023) sobre uso práctico y criterio frente a sistemas de inteligencia artificial generativa.
                 </p>
               </div>
               <a
                 href="https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+                class="min-h-[44px] inline-flex items-center font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
               >
-                Nota en La Verdad de Ceuta ↗
+                Ver crónica en prensa ↗
               </a>
             </article>
           </div>
 
-          <!-- 03 · PARA ORGANIZADORES (BIO + CONTACTO + PUERTA A /ABOUT/) -->
+          <!-- 03 · RECURSOS PARA ORGANIZADORES (BIO + CONTACTO) -->
           <div id="organizadores" class="scroll-mt-24 lab-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-cobalt mb-1">
-                  03 · Para organizadores
+                  03 · Recursos para organizadores
                 </div>
                 <h2 class="text-2xl font-bold text-lab-ink m-0">
                   Bio breve y contacto
                 </h2>
               </div>
-              <button
-                type="button"
-                data-copy-trigger="speaker-bio"
-                class="shrink-0 bg-lab-cobalt hover:bg-lab-ink text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                Copiar bio en 1 clic
-              </button>
+              <div class="shrink-0 flex flex-col items-start sm:items-end gap-1">
+                <button
+                  type="button"
+                  data-copy-trigger="speaker-bio"
+                  class="min-h-[44px] bg-lab-cobalt hover:bg-lab-ink text-white px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  Copiar bio en 1 clic
+                </button>
+                <span data-copy-status="speaker-bio" aria-live="polite" class="font-mono text-xs text-lab-cobalt min-h-[1rem]"></span>
+              </div>
             </div>
 
             <blockquote
@@ -247,37 +259,37 @@ const talkTopics = [
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-lab-ink/10 text-sm">
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-muted mb-1">
                   Correo directo
                 </div>
                 <a
                   href={inviteMailto}
-                  class="font-mono font-semibold text-lab-cobalt hover:text-lab-ink no-underline break-all"
+                  class="min-h-[40px] inline-flex items-center font-mono font-semibold text-lab-cobalt hover:text-lab-ink no-underline break-all"
                 >
                   simon@simonhl.com
                 </a>
-                <p class="text-xs text-lab-muted mt-1 mb-0">
-                  Indica tema, audiencia y fecha tentativa.
+                <p class="text-xs text-lab-muted mt-0.5 mb-0">
+                  Indica evento, audiencia, tema y fecha tentativa.
                 </p>
               </div>
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-muted mb-1">
                   Retrato para cartel
                 </div>
                 <a
-                  href="mailto:simon@simonhl.com?subject=Solicitud%20de%20retrato%20oficial%20%E2%80%94%20SimonHL"
-                  class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
+                  href="mailto:simon@simonhl.com?subject=Solicitud%20de%20retrato%20oficial%20%E2%80%94%20SimonHL%20Venture%20Lab"
+                  class="min-h-[40px] inline-flex items-center font-mono text-xs font-semibold uppercase tracking-wider text-lab-cobalt hover:text-lab-ink no-underline"
                 >
                   Solicitar foto en alta →
                 </a>
               </div>
               <div>
-                <div class="font-mono text-[11px] uppercase tracking-wider text-lab-muted mb-1">
+                <div class="font-mono text-xs uppercase tracking-wider text-lab-muted mb-1">
                   Perfil y recorrido
                 </div>
                 <a
                   href="/about/"
-                  class="font-mono text-xs font-semibold uppercase tracking-wider text-lab-ink hover:text-lab-cobalt no-underline"
+                  class="min-h-[40px] inline-flex items-center font-mono text-xs font-semibold uppercase tracking-wider text-lab-ink hover:text-lab-cobalt no-underline"
                 >
                   Ver trayectoria completa (Sobre mí) →
                 </a>
@@ -300,34 +312,54 @@ const talkTopics = [
           button.addEventListener("click", async () => {
             const targetId = button.getAttribute("data-copy-trigger");
             const sourceEl = targetId ? document.getElementById(targetId) : null;
+            const statusEl = targetId
+              ? document.querySelector(`[data-copy-status="${CSS.escape(targetId)}"]`)
+              : null;
             if (!sourceEl) return;
 
             const text = (sourceEl.textContent || "").trim();
-            const originalLabel = button.textContent || "Copiar";
+            const originalLabel = button.textContent || "Copiar bio";
 
+            let copied = false;
             try {
               if (navigator.clipboard && window.isSecureContext) {
                 await navigator.clipboard.writeText(text);
+                copied = true;
               } else {
                 const textarea = document.createElement("textarea");
                 textarea.value = text;
+                textarea.setAttribute("readonly", "");
                 textarea.style.position = "fixed";
                 textarea.style.opacity = "0";
                 document.body.appendChild(textarea);
                 textarea.select();
-                document.execCommand("copy");
+                copied = document.execCommand("copy");
                 document.body.removeChild(textarea);
               }
-
-              button.textContent = "✓ Bio copiada";
-              setTimeout(() => {
-                button.textContent = originalLabel;
-              }, 2200);
             } catch {
-              button.textContent = "Selecciona el texto";
+              copied = false;
+            }
+
+            if (copied) {
+              button.textContent = "✓ Bio copiada";
+              if (statusEl) statusEl.textContent = "Biografía copiada al portapapeles.";
               setTimeout(() => {
                 button.textContent = originalLabel;
-              }, 2600);
+                if (statusEl) statusEl.textContent = "";
+              }, 2400);
+            } else {
+              const range = document.createRange();
+              range.selectNodeContents(sourceEl);
+              const sel = window.getSelection();
+              if (sel) {
+                sel.removeAllRanges();
+                sel.addRange(range);
+              }
+              button.textContent = "Texto seleccionado (Ctrl+C)";
+              if (statusEl) statusEl.textContent = "Portapapeles bloqueado: copia el texto seleccionado.";
+              setTimeout(() => {
+                button.textContent = originalLabel;
+              }, 3500);
             }
           });
         });

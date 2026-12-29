@@ -1,11 +1,11 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_NAME = 'SimonHL';
+export const SITE_NAME = 'SimonHL Venture Lab';
 export const SITE_TITLE =
-	'SimonHL · Laboratorio independiente de software, microempresas y agentes de IA';
+	'SimonHL Venture Lab · Modelos, sistemas y microventures';
 export const SITE_DESCRIPTION =
-	'Simón P. Hernández Leal — Antropólogo e ingeniero de software. Construyo microempresas, agentes de IA (Robot Army) y artefactos abiertos en un laboratorio de una sola persona.';
+	'Simón P. Hernández Leal — Antropólogo, ingeniero de software y empresario. Construyo modelos, sistemas autónomos y microventures con filosofía open-source y local-first.';
 
 export const SITE_URL = 'https://simonhl.com';
 
@@ -14,6 +14,7 @@ export const PERSON_SAME_AS = [
 	'https://github.com/simonpedro33',
 	'https://dev.to/simonloyal',
 	'https://x.com/SimonLoyal',
+	'https://www.threads.com/@simonhl.lab',
 	'https://www.youtube.com/@SimonHernandez',
 	'https://bsky.app/profile/simonloyal.bsky.social',
 	'https://mastodon.social/@simonloyal',
@@ -38,9 +39,9 @@ export const PERSON_WEBSITE_JSON_LD = {
 				value: '0009-0003-0956-6561',
 				url: 'https://orcid.org/0009-0003-0956-6561',
 			},
-			jobTitle: 'Fundador · Solopreneur Venture Builder & Arquitecto de Sistemas de IA',
+			jobTitle: 'Antropólogo, Ingeniero de Software y Empresario · Fundador de SimonHL Venture Lab',
 			description:
-				'Antropólogo tecnológico y constructor de microempresas, sistemas soberanos en disco y agentes de IA (Robot Army) en SimonHL Venture Lab.',
+				'Antropólogo, ingeniero de software y empresario, fundador de SimonHL Venture Lab. Construye modelos, sistemas autónomos, agentes de IA (Robot Army) y microventures con arquitectura open-source y local-first.',
 			email: 'mailto:simon@simonhl.com',
 			alumniOf: {
 				'@type': 'CollegeOrUniversity',
