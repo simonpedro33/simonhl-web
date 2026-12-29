@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">FIG. 01 · Two-Hemisphere Architecture — SimonHL Lab</title>
+  <desc id="desc">ISO 7200 technical diagram showing the migration from Notion to a local-first Markdown and Git Sovereign Lab split into The Workshop (codex-spu) and The Gallery (core), directly feeding local AI agents.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .hairline { stroke: #E2E8F0; stroke-width: 1; }
+      .region { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.25; }
+      .node-discard { fill: #FFF3EB; stroke: #EA580C; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .node-workshop { fill: #EAF3FF; stroke: #1D70D8; stroke-width: 1.5; }
+      .node-gallery { fill: #FFFFFF; stroke: #0F1D40; stroke-width: 1.5; }
+      .node-agents { fill: #0F1D40; stroke: #0F1D40; stroke-width: 1.5; }
+
+      .t-fig-id {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        fill: #1D70D8;
+      }
+      .t-fig-title {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        fill: #0F1D40;
+      }
+      .t-iso-meta {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        fill: #64748B;
+      }
+      .t-iso-strong {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        fill: #475569;
+      }
+      .t-eyebrow {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        fill: #64748B;
+      }
+      .t-title {
+        font-family: "Atkinson", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #0F1D40;
+      }
+      .t-title-inv {
+        font-family: "Atkinson", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #FFFFFF;
+      }
+      .t-sub {
+        font-family: "Atkinson", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        fill: #475569;
+      }
+      .t-sub-coral {
+        font-family: "Atkinson", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        fill: #C2410C;
+      }
+      .t-sub-inv {
+        font-family: "Atkinson", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        fill: #CBD5E1;
+      }
+      .t-mono {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        fill: #1D70D8;
+      }
+      .t-mono-dark {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        fill: #475569;
+      }
+      .t-verb {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        fill: #1D70D8;
+      }
+      .t-verb-muted {
+        font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        font-size: 11px;
+        font-weight: 500;
+        fill: #64748B;
+      }
+      .arrow-primary { stroke: #1D70D8; stroke-width: 1.75; fill: none; }
+      .arrow-muted { stroke: #64748B; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    </style>
+
+    <pattern id="bp-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1" fill="#1D70D8" fill-opacity="0.13" />
+    </pattern>
+
+    <marker id="head-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1D70D8" />
+    </marker>
+    <marker id="head-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748B" />
+    </marker>
+  </defs>
+
+  <!-- Clean white paper canvas + subtle simonhl.com Light Blueprint dot grid -->
+  <rect class="bg" x="0" y="0" width="1120" height="480" />
+  <rect x="0" y="0" width="1120" height="480" fill="url(#bp-dots)" />
+
+  <!-- ========================================================= -->
+  <!-- ISO 7200 MINIMAL DOCUMENT HEADER                          -->
+  <!-- ========================================================= -->
+  <g id="iso-header">
+    <text x="48" y="36">
+      <tspan class="t-fig-id">FIG. 01</tspan>
+      <tspan class="t-iso-meta">  ·  </tspan>
+      <tspan class="t-fig-title">TWO-HEMISPHERE ARCHITECTURE</tspan>
+    </text>
+    <text x="1072" y="36" text-anchor="end">
+      <tspan class="t-iso-strong">SIMONHL LAB</tspan>
+      <tspan class="t-iso-meta">  ·  REV. 1.0  ·  2026-12-27  ·  EN</tspan>
+    </text>
+    <line class="hairline" x1="48" y1="52" x2="1072" y2="52" />
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- GESTALT COMMON REGION (drawn behind connectors & nodes)   -->
+  <!-- ========================================================= -->
+  <g id="region-lab">
+    <rect class="region" x="356" y="88" width="408" height="296" rx="12" />
+    <text class="t-eyebrow" x="380" y="116">SOVEREIGN LAB · LOCAL-FIRST</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CONNECTORS (drawn BEFORE nodes per diagram-design rule 5) -->
+  <!-- ========================================================= -->
+  <g id="connectors">
+    <!-- Arrow 1: Notion -> Sovereign Lab -->
+    <line class="arrow-primary" x1="240" y1="236" x2="348" y2="236" marker-end="url(#head-cobalt)" />
+    <text class="t-verb" x="296" y="220" text-anchor="middle">migrates to</text>
+    <text class="t-verb-muted" x="296" y="256" text-anchor="middle">Markdown + Git</text>
+
+    <!-- Internal Arrow A: The Workshop -> The Gallery -->
+    <line class="arrow-primary" x1="492" y1="216" x2="492" y2="268" marker-end="url(#head-cobalt)" />
+    <text class="t-verb" x="480" y="248" text-anchor="end">distills into</text>
+
+    <!-- Internal Arrow B: The Gallery -> The Workshop -->
+    <line class="arrow-muted" x1="628" y1="276" x2="628" y2="224" marker-end="url(#head-muted)" />
+    <text class="t-verb-muted" x="640" y="248" text-anchor="start">references</text>
+
+    <!-- Arrow 2: Sovereign Lab -> Local Agents -->
+    <line class="arrow-primary" x1="764" y1="236" x2="872" y2="236" marker-end="url(#head-cobalt)" />
+    <text class="t-verb" x="820" y="220" text-anchor="middle">read directly</text>
+    <text class="t-verb-muted" x="820" y="256" text-anchor="middle">plain text</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- NODES (4 nodes · strict 4px grid · Moody 1:1 semantics)   -->
+  <!-- ========================================================= -->
+  <g id="nodes">
+    <!-- NODE 1: Notion (Discarded — dashed coral) -->
+    <rect class="node-discard" x="48" y="188" width="192" height="96" rx="8" />
+    <text class="t-title" x="144" y="232" text-anchor="middle">Notion</text>
+    <text class="t-sub-coral" x="144" y="256" text-anchor="middle">Cloud · blind local AI</text>
+
+    <!-- NODE 2: The Workshop (High velocity — soft cobalt) -->
+    <rect class="node-workshop" x="380" y="136" width="360" height="80" rx="8" />
+    <text class="t-title" x="404" y="168">The Workshop</text>
+    <text class="t-mono" x="536" y="168">codex-spu/</text>
+    <text class="t-sub" x="404" y="196">Changes daily · notes, missions &amp; dailies</text>
+
+    <!-- NODE 3: The Gallery (Stable — crisp white + navy ink) -->
+    <rect class="node-gallery" x="380" y="276" width="360" height="80" rx="8" />
+    <text class="t-title" x="404" y="308">The Gallery</text>
+    <text class="t-mono-dark" x="516" y="308">core/</text>
+    <text class="t-sub" x="404" y="336">Stable · validated artifacts (0 errors)</text>
+
+    <!-- NODE 4: Local Agents (Destination — deep navy anchor) -->
+    <rect class="node-agents" x="880" y="188" width="192" height="96" rx="8" />
+    <text class="t-title-inv" x="976" y="232" text-anchor="middle">Local Agents</text>
+    <text class="t-sub-inv" x="976" y="256" text-anchor="middle">Long-term memory</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- ISO 7200 / SCIENTIFIC FOOTNOTE & TRACEABILITY BAR         -->
+  <!-- ========================================================= -->
+  <g id="iso-footer">
+    <line class="hairline" x1="48" y1="424" x2="1072" y2="424" />
+
+    <!-- Left: Notation Legend (Note) -->
+    <text class="t-iso-strong" x="48" y="452">NOTE:</text>
+    <!-- Mini solid arrow glyph -->
+    <line x1="92" y1="448" x2="114" y2="448" stroke="#1D70D8" stroke-width="1.6" marker-end="url(#head-cobalt)" />
+    <text class="t-iso-meta" x="122" y="452">direct flow</text>
+    <text class="t-iso-meta" x="206" y="452">·</text>
+    <!-- Mini dashed arrow glyph -->
+    <line x1="220" y1="448" x2="242" y2="448" stroke="#64748B" stroke-width="1.4" stroke-dasharray="3 2.5" marker-end="url(#head-muted)" />
+    <text class="t-iso-meta" x="250" y="452">reference</text>
+    <text class="t-iso-meta" x="322" y="452">·</text>
+    <!-- Mini dashed coral box glyph -->
+    <rect x="336" y="442" width="16" height="11" rx="2" fill="#FFF3EB" stroke="#EA580C" stroke-width="1.2" stroke-dasharray="3 2" />
+    <text class="t-iso-meta" x="360" y="452">discarded</text>
+
+    <!-- Right: Source & Provenance (Source) -->
+    <text x="1072" y="452" text-anchor="end">
+      <tspan class="t-iso-strong">SOURCE:</tspan>
+      <tspan class="t-iso-meta"> Original work · SimonHL Lab (validate_core.mjs)</tspan>
+    </text>
+  </g>
+</svg>
