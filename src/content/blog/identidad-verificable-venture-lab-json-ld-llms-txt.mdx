@@ -1,0 +1,106 @@
+---
+title: 'Por qué rediseñé simonhl.com como Venture Lab y blindé mi identidad para buscadores IA'
+description: 'Cómo pasé de ser casi invisible en buscadores a una infraestructura soberana en Astro con JSON-LD, /llms.txt, ORCID, DOI en Zenodo, commits SSH verificados y auto-auditoría OSINT.'
+pubDate: '2027-01-01'
+updatedDate: '2027-01-01'
+visibility: 'public'
+maturity: 'en-cultivo'
+tags: ['architecture', 'seo', 'astro', 'buildinpublic']
+---
+
+> **TL;DR:** Hace un año me busqué en Google y descubrí que, pese a tener startups, libros y años de proyectos, era casi invisible. Rediseñé `simonhl.com` en Astro y Markdown como un Venture Lab soberano, blindando mi identidad legible por máquinas con `JSON-LD` (`11` perfiles `sameAs`), `/llms.txt`, ORCID, DOI en Zenodo y commits firmados por SSH, auditado con prácticas de auto-OSINT.  
+> **Serie:** *Charlas desde el Jardín (Diario de Desarrollo, Capítulo #15)* · **Estado del jardín:** `en-cultivo` · **Canonical:** `https://simonhl.com/blog/identidad-verificable-venture-lab-json-ld-llms-txt/`
+
+## 1. El detonante: buscarme en Google y descubrir que era invisible
+
+Hace un año hice un ejercicio sencillo de benchmarking: me busqué a mí mismo en Google. Pese a llevar años acumulando startups, libros, proyectos técnicos y trabajo académico, prácticamente no aparecía. Los buscadores tenían dificultades para identificar quién era, conectar mis publicaciones o ubicar mi trayectoria con claridad.
+
+El contraste inmediato lo tuve al buscar a mi cofundadora: su nombre devolvía un perfil nítido, bien clasificado como experta en neurociencias educativas, con referencias consistentes. Ahí quedó en evidencia que a mi huella pública le faltaba ingeniería de perfil.
+
+Poco después llegó el segundo clic al observar mi propia forma de navegar internet. Cada vez usaba menos los buscadores tradicionales y más los LLMs y chats generativos para pedir recomendaciones de productos, personas, blogs técnicos o artículos de referencia. Eso cambió el problema de fondo: hoy hace falta diseñar la web pensando tanto en lectores humanos como en agentes, crawlers y modelos que recorren la red, clasifican perfiles y deciden a quién recomendar en cada categoría. Si tus coordenadas técnicas están rotas o dispersas, quedas fuera de esa capa social, cibernética y económica.
+
+## 2. Arquitectura y descartes: el Venture Lab como portaaviones
+
+El reto inicial era de coherencia. Tengo un perfil polímata: soy antropólogo, trabajo en ingeniería de software, escribo narrativa y construyo negocios. Si seguía la ruta habitual de montar un portfolio clásico de freelancer o un currículum estático, recortaba el resto de mis dimensiones y reforzaba la dispersión.
+
+Necesitaba un soporte común donde todas esas capacidades se articularan en lugar de competir entre sí.
+
+**Decisión elegida: estructurar `simonhl.com` como un Venture Lab soberano (un "portaaviones") con capas legibles por máquinas.**
+
+En lugar de vender un único servicio aislado, el Venture Lab funciona como infraestructura estable para desarrollar microventures, agentes y obra propia bajo un mismo marco operativo (el *Recursive Sovereignty Model* o *System Vivens*). Sobre esa base arquitectónica desplegué cuatro capas técnicas concretas:
+
+1. **Grafo `JSON-LD` en el `<head>` (`src/consts.ts` y `BaseHead.astro`):** un bloque estructurado con tres entidades conectadas mediante `@id` (`Person`, `WebSite` y `ScholarlyArticle`), `11` perfiles oficiales unificados en `sameAs`, temas clave en `knowsAbout` y un nodo `BlogPosting` automático por cada artículo del blog. Mantiene una fotografía narrativa coherente a largo plazo para cualquier motor de búsqueda o LLM.
+2. **Archivo `/llms.txt` en la raíz:** un dossier plano en Markdown diseñado para que un agente entienda en una sola lectura quién soy, mi trayectoria verificable, mis repositorios abiertos y el mapa del sitio.
+3. **Anclajes científicos y criptográficos:** identificador **ORCID** (`0009-0003-0956-6561`) y **DOI en Zenodo (CERN)** (`10.5281/zenodo.20365960`) para sostener mi perfil de antropólogo e investigador con bibliografía trazable, junto con **commits firmados con clave SSH (`Verified`)** en GitHub para probar autoría técnica en el tiempo.
+4. **Stack *Content as Code* (Astro + Markdown + Git):** elegí Astro sobre repositorios de GitHub por regla de coste frente a beneficio (minimizar mantenimiento, maximizar rendimiento cercano al `100 %` y dar un terreno limpio para que mis propios agentes trabajen sobre el repositorio). Además, ya había migrado mis novelas, cuentos y libros desde Scrivener, Word y Notion a Markdown con Git mucho antes de que los LLMs popularizaran el formato.
+
+**Alternativas que descarté explícitamente:**
+
+- **Portfolio clásico de freelancer o CV estático:** descartado porque encasilla un perfil multidisciplinar y no sirve como plataforma para incubar herramientas, libros ni microempresas.
+- **WordPress, Webflow o páginas públicas en Notion:** probé todas esas opciones en el pasado (varios WordPress, Notion público, HTML estático, React y SPAs). Las descarté por coste de mantenimiento, menor control sobre el HTML final y mayor fricción para integrar flujos automatizados con agentes y control de versiones en Git.
+- **Indexar landings de experimentos comerciales junto a la identidad principal:** un laboratorio lanza pruebas constantemente y no todo experimento forma parte de la estructura definitiva. Por eso aislé las landings de validación en un layout propio (`ShadowLanding.astro`) con `noindex`, evitando que ofertas temporales contaminen el grafo principal del sitio.
+
+![FIG. 15 · Arquitectura de Identidad Verificable: flujo desde Master CV y Git hacia JSON-LD, /llms.txt y ORCID/DOI/SSH con aislamiento noindex de experimentos y bucle auto-OSINT](/images/blog/ch15-identidad-verificable-es.svg)
+
+## 3. Los recibos: presencia por evidencia y auto-OSINT
+
+Cuando audité cómo buscadores como Perplexity construyen respuestas sobre una persona, vi que dependen de evidencia plana, documentos enlazables e historicidad. Eso marcó el criterio de verificación: presencia por evidencia demostrable y trazable en el tiempo (motivo también por el que retomé este blog técnico fechado).
+
+Para comprobar que todo funcionaba, asumí el rol de un investigador externo aplicando técnicas de *Open Source Intelligence* (auto-OSINT) sobre mi propia huella pública: si alguien va a investigarte tarde o temprano, conviene ser el detective de uno mismo primero. Ese escrutinio permitió cazar huecos de trazabilidad, datos desalineados y afirmaciones sin respaldo documental antes de dar el rediseño por cerrado.
+
+Extracto real del grafo `JSON-LD` inyectado desde `src/consts.ts` en cada página pública de `simonhl.com`:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://simonhl.com/#person",
+      "name": "Simón P. Hernández Leal",
+      "alternateName": ["SimonHL", "SimonLoyal"],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0009-0003-0956-6561"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/simonloyal/",
+        "https://github.com/simonpedro33",
+        "https://dev.to/simonloyal",
+        "https://orcid.org/0009-0003-0956-6561"
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.5281/zenodo.20365960",
+      "author": { "@id": "https://simonhl.com/#person" }
+    }
+  ]
+}
+```
+
+La verificación práctica se resume en cuatro comprobaciones reproducibles en producción:
+
+```text
+1. https://simonhl.com/llms.txt                -> Dossier Markdown plano y actualizado (HTTP 200)
+2. Ver código fuente en https://simonhl.com/   -> Grafo JSON-LD con 3 nodos (@graph) y 11 perfiles sameAs
+3. https://orcid.org/0009-0003-0956-6561       -> Perfil académico enlazado al DOI 10.5281/zenodo.20365960
+4. https://github.com/simonpedro33             -> Commits firmados con clave SSH (badge Verified)
+```
+
+## 4. The Messy Middle: colisiones de autoría, blogs huérfanos y el Master CV
+
+Construir esta capa de identidad tuvo fricciones reales que no salen en una guía rápida de SEO:
+
+- **Colisión de autoría por nombre genérico:** por inexperiencia inicial, publiqué mis primeros documentos en ORCID y Zenodo simplemente como *"Simón Hernández"*. Al ser un nombre muy común, varias obras acabaron asignadas automáticamente a otros investigadores. Deshacer ese nudo requirió abrir tickets y coordinarme con el equipo de soporte de **OpenAlex** (que respondió con gran solvencia) para reclamar (*claim*) mis trabajos, consolidar mi nombre completo y fijarlos bajo mi ORCID.
+- **El ruido histórico de proyectos huérfanos:** durante años levanté blogs, páginas y artículos en plataformas distintas que luego quedaron abandonados o se perdieron. Ese archivo disperso genera contradicciones frente al perfil actual. Sanear esa huella es un coste operativo lento que he decidido asumir paso a paso mientras rescato textos antiguos y los centralizo bajo un ecosistema coordinado.
+- **La pieza oculta que desbloqueó todo (y sigue en obra):** a principios de año empecé a construir un **Master CV**. Es una excavación arqueológica documental de toda mi trayectoria (empleos iniciales, docencia universitaria, emprendimientos, ingeniería en grandes compañías, premios, lenguajes y aprendizajes). Llevo más de un mes trabajándolo y aún no está terminado, pero se ha convertido en un activo central: cuando audito mi perfil o actualizo mi web, mis agentes leen esa única fuente de verdad sin que tenga que repetirme ni depender de memoria fragmentada.
+
+## 5. Principio duradero: soberanía de datos sobre tu figura pública
+
+La presencia digital es también una forma de soberanía de datos. La privacidad protege lo que decides mantener fuera de foco; la ingeniería de identidad protege lo que decides hacer público para que no sea un Frankenstein ensamblado al azar por buscadores y LLMs.
+
+Como principio operativo del *Recursive Sovereignty Model* (RSM), mantén **una sola fuente de verdad** para tu trayectoria y aplica **observabilidad continua mediante auto-OSINT**: audita periódicamente qué devuelve la web sobre ti para corregir discrepancias, reforzar evidencia verificable y detectar a tiempo cualquier fuga de datos que prefieras mantener privados.
+
+**¿Y tú cómo lo resuelves?** ¿Qué prácticas o herramientas utilizas en tu propia ingeniería de presencia web para mantener tu perfil técnico blindado, estructurado y legible para humanos y agentes? Compártelas en los comentarios para sumarlas a las buenas prácticas del laboratorio.

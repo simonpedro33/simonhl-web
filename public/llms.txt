@@ -29,6 +29,7 @@
 - [Laboratorio](https://simonhl.com/laboratorio/): Matriz viva del Robot Army (12 agentes) y sistemas técnicos.
 - [Artefactos](https://simonhl.com/artefactos/): Plantillas abiertas (RAAF, Mente Lineal) y libros publicados.
 - [Desde el jardín (Blog)](https://simonhl.com/blog/): Notas técnicas, diario de desarrollo, decisiones y aprendizajes.
+  - [Por qué rediseñé simonhl.com como Venture Lab y blindé mi identidad para buscadores IA](https://simonhl.com/blog/identidad-verificable-venture-lab-json-ld-llms-txt/) (2027-01-01 · sindicado en dev.to con `canonical_url` a `simonhl.com`).
   - [Por qué dejé Notion para montar un laboratorio soberano de dos hemisferios en Markdown y Git](https://simonhl.com/blog/laboratorio-soberano-dos-hemisferios-markdown-git/) (2026-12-27 · sindicado en dev.to con `canonical_url` a `simonhl.com`).
 - [Métricas vivas del Laboratorio](https://simonhl.com/laboratorio/metricas/): Panel público de telemetría operativa exportado desde `Codex-SPU`.
 - [Presentaciones (/slides/)](https://simonhl.com/slides/): Archivo embebido de 11 presentaciones históricas en Google Slides (incluyendo tesis UCV 2019, Giftinion Start-Up Chile 2016 y curso UCAB).
