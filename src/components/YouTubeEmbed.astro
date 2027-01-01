@@ -1,0 +1,31 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  caption?: string;
+}
+
+const { id, title, caption } = Astro.props;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+---
+
+<figure class="my-8 not-prose">
+  <div class="overflow-hidden rounded-xl border border-lab-ink/15 bg-lab-ink shadow-sm aspect-video">
+    <iframe
+      src={embedUrl}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      class="w-full h-full border-0"
+    ></iframe>
+  </div>
+  {
+    caption && (
+      <figcaption class="mt-2.5 font-mono text-xs text-lab-muted">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>
