@@ -94,8 +94,11 @@ const trajectory = [
     role: "Antropólogo · Cátedra e investigación",
     summary:
       "Graduado en Antropología en la Universidad Central de Venezuela (2.º de promoción, 2009). Posteriormente impartí la cátedra de Comportamiento del Consumidor en la UCAB y dirigí proyectos de investigación de mercados en Ipsos Chile.",
-    builtLabel: null,
-    badges: [],
+    builtLabel: "OBRA VERIFICADA",
+    badges: [
+      { name: "Tesis UCV '09", meta: "Zenodo DOI", href: "https://doi.org/10.5281/zenodo.25805317" },
+      { name: "Edición abierta", meta: "GitHub", href: "https://github.com/simonpedro33/antropologia-de-la-muerte" },
+    ],
     photos: [
       { src: "https://assets.simonhl.com/web/trayectoria/origen.webp", caption: "Antropometría y Medicina · UCV" },
       { src: "https://assets.simonhl.com/web/trayectoria/origen-2.webp", caption: "Graduación de Antropología · 2009" },
@@ -103,7 +106,51 @@ const trajectory = [
   },
 ];
 
+const workAndCitationItems = [
+  {
+    tag: "2009 · Obra",
+    title: "Antropología de la muerte (Tesis de grado · UCV)",
+    note: "Tesis de licenciatura en Antropología por la Universidad Central de Venezuela (mayo de 2009; depósito digital en Zenodo el 30/12/2026). Autor: Simon P. Hernandez L.",
+    links: [
+      {
+        label: "Zenodo (DOI)",
+        href: "https://doi.org/10.5281/zenodo.25805317",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/simonpedro33/antropologia-de-la-muerte",
+      },
+      {
+        label: "ORCID",
+        href: "https://orcid.org/0009-0003-0956-6561",
+      },
+    ],
+  },
+  {
+    tag: "Cita",
+    title: "Cita bibliográfica · Ana María García García, «El peso muerto que no la Muerte»",
+    note: "Referencia bibliográfica a la tesis en un trabajo de grado depositado en idUS (p. 60). Registro estrictamente bibliográfico, sin aval institucional.",
+    links: [
+      {
+        label: "PDF (p. 60)",
+        href: "https://idus.us.es/bitstreams/020a3c63-c2a0-46c5-86c3-e3c84b619b70/download#page=60",
+      },
+    ],
+  },
+];
+
 const pressItems = [
+  {
+    year: "2023",
+    title: "Ponencia pública sobre IA generativa y ChatGPT",
+    note: "Intervención divulgativa en la Biblioteca Pública Adolfo Suárez (24/11/2023).",
+    links: [
+      {
+        label: "Crónica de prensa",
+        href: "https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt",
+      },
+    ],
+  },
   {
     year: "2019",
     title: "Premio Fundación Santillana · enlightED Awards (South Summit)",
@@ -138,13 +185,13 @@ const pressItems = [
     ],
   },
   {
-    year: "2023",
-    title: "Ponencia pública sobre IA generativa y ChatGPT",
-    note: "Intervención divulgativa en la Biblioteca Pública Adolfo Suárez (24/11/2023).",
+    year: "2016",
+    title: "Entrevista sobre Giftinion e InterEncuentros · Revista La Panera",
+    note: "Entrevista a Simón y Karina Hernández Leal en Revista La Panera (N.º 68, enero de 2016, pp. 40–41).",
     links: [
       {
-        label: "Crónica de prensa",
-        href: "https://www.laverdaddeceuta.com/tecnologia/noticias/sociedad/tecnologia/la-biblioteca-adolfo-suarez-acoge-una-charla-sobre-inteligencia-artificial-y-chatgpt",
+        label: "La Panera (pp. 40–41)",
+        href: "https://lapanera.cl/sitio/wp-content/uploads/2018/12/Panera-68-baja.pdf#page=40",
       },
     ],
   },
@@ -311,49 +358,95 @@ const pressItems = [
             </div>
           </div>
 
-          <!-- BLOQUE 2 · PRENSA Y FUENTES VERIFICADAS -->
+          <!-- BLOQUE 2 · OBRA, CITAS Y PRENSA VERIFICADA -->
           <div id="prensa" class="scroll-mt-24 lab-card rounded-2xl p-6 sm:p-8">
-            <div class="mb-6">
+            <div id="obra-y-prensa" class="mb-6">
               <div class="font-mono text-lab-cobalt text-xs uppercase tracking-[0.14em] mb-1">
                 02 · Evidencia pública
               </div>
               <h2 class="text-2xl font-bold text-lab-ink m-0">
-                Prensa y fuentes verificadas
+                Obra, citas y prensa verificada
               </h2>
             </div>
 
-            <div class="divide-y divide-lab-ink/8">
-              {
-                pressItems.map((item) => (
-                  <article class="py-4 first:pt-1 last:pb-0 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-                    <div class="max-w-2xl">
-                      <div class="flex flex-wrap items-baseline gap-3">
-                        <span class="font-mono text-xs text-lab-cobalt uppercase tracking-wider w-20 shrink-0">
-                          {item.year}
-                        </span>
-                        <h3 class="text-base font-bold text-lab-ink m-0">
-                          {item.title}
-                        </h3>
+            <!-- Sub-bloque A: Obra académica y citas bibliográficas -->
+            <div class="mb-7">
+              <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-coral-text font-semibold mb-3">
+                Obra y citas bibliográficas
+              </div>
+              <div class="divide-y divide-lab-ink/8">
+                {
+                  workAndCitationItems.map((item) => (
+                    <article class="py-4 first:pt-1 last:pb-0 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+                      <div class="max-w-2xl">
+                        <div class="flex flex-wrap items-baseline gap-3">
+                          <span class="font-mono text-xs text-lab-cobalt uppercase tracking-wider w-24 shrink-0">
+                            {item.tag}
+                          </span>
+                          <h3 class="text-base font-bold text-lab-ink m-0">
+                            {item.title}
+                          </h3>
+                        </div>
+                        <p class="text-[15px] text-lab-muted mt-1 mb-0 md:pl-[108px]">
+                          {item.note}
+                        </p>
                       </div>
-                      <p class="text-[15px] text-lab-muted mt-1 mb-0 md:pl-[92px]">
-                        {item.note}
-                      </p>
-                    </div>
-                    <div class="flex flex-wrap gap-4 font-mono text-xs shrink-0">
-                      {item.links.map((link) => (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="min-h-[40px] inline-flex items-center text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
-                        >
-                          {link.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  </article>
-                ))
-              }
+                      <div class="flex flex-wrap gap-4 font-mono text-xs shrink-0">
+                        {item.links.map((link) => (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="min-h-[40px] inline-flex items-center text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
+                          >
+                            {link.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                    </article>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Sub-bloque B: Prensa y apariciones públicas -->
+            <div class="pt-6 border-t border-lab-ink/10">
+              <div class="font-mono text-xs uppercase tracking-[0.14em] text-lab-muted font-semibold mb-3">
+                Prensa y fuentes verificadas
+              </div>
+              <div class="divide-y divide-lab-ink/8">
+                {
+                  pressItems.map((item) => (
+                    <article class="py-4 first:pt-1 last:pb-0 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+                      <div class="max-w-2xl">
+                        <div class="flex flex-wrap items-baseline gap-3">
+                          <span class="font-mono text-xs text-lab-cobalt uppercase tracking-wider w-24 shrink-0">
+                            {item.year}
+                          </span>
+                          <h3 class="text-base font-bold text-lab-ink m-0">
+                            {item.title}
+                          </h3>
+                        </div>
+                        <p class="text-[15px] text-lab-muted mt-1 mb-0 md:pl-[108px]">
+                          {item.note}
+                        </p>
+                      </div>
+                      <div class="flex flex-wrap gap-4 font-mono text-xs shrink-0">
+                        {item.links.map((link) => (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="min-h-[40px] inline-flex items-center text-lab-cobalt font-semibold uppercase tracking-wider hover:text-lab-ink no-underline"
+                          >
+                            {link.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                    </article>
+                  ))
+                }
+              </div>
             </div>
           </div>
 
